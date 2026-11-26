@@ -1,0 +1,1 @@
+import {siteUrl} from '../../config/site';export function GET(){return new Response('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /media/private/\nSitemap: '+siteUrl+'/sitemap.xml',{headers:{'Content-Type':'text/plain; charset=utf-8'}})}

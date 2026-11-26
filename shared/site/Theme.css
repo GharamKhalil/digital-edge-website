@@ -1,0 +1,16 @@
+/* إصلاحات دلالية مشتركة للوضع الداكن، وليست قلبًا لألوان الصور. */
+body{background:var(--background)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+select option{background:var(--panel);color:var(--text)}
+
+
+[data-theme=dark] .search-field,[data-theme=dark] .small-btn,[data-theme=dark] .icon-button{background:var(--panel);color:var(--text)}
+[data-theme=dark] .lightbox .icon-button{background:var(--white);color:var(--navy)}
+[data-theme=dark] .status-tag{background:var(--surface);color:var(--text)}
+[data-theme=dark] .module-tabs button.active,[data-theme=dark] .service-sidebar>a.active{border-color:var(--accent);color:var(--text);background:var(--surface)}
+[data-theme=dark] .project-visual img,[data-theme=dark] .featured-image img{filter:none}
+:where(button,a,input,textarea,select,summary):focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.home-hero .btn.secondary:hover,.home-contact .btn.secondary:hover{background:color-mix(in srgb,var(--white) 12%,transparent);color:var(--white)}
+.search-field:focus-within,.upload-field:focus-within{outline-color:var(--focus)}

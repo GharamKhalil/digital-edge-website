@@ -1,0 +1,84 @@
+'use client';
+// المعرض: البحث والتصنيفات في الرابط، والبطاقة المشتركة داخل shared.
+import { Search } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { services } from '../../content/services';
+import { filterProjects } from '../../lib/project-display';
+import type { Project } from '../../lib/types';
+import { Button, CTA, PageHero, ProjectCard, useSite } from '../../shared/site/Site';
+import { PortfolioIndex } from '../portfolio/PortfolioPages';
+export function Work({ projects }: {
+  projects: Project[];
+}) {
+  const { t } = useSite();
+  const params = useSearchParams();
+  const router = useRouter();
+  const category = params.get('category') || 'all';
+  const search = params.get('q') || '';
+  const filtered = filterProjects(projects, category, search);
+  const categories = services.filter(service => projects.some(project => project.category === service.slug));
+  const unknown = [...new Set(projects.map(project => project.category))]
+    .filter(value => !services.some(service => service.slug === value));
+  function change(key: string, value: string) {
+    const next = new URLSearchParams(params.toString());
+    if (value && value !== 'all')
+      next.set(key, value);
+    else
+      next.delete(key);
+    router.replace('/work' + (next.size ? '?' + next.toString() : ''), { scroll: false });
+  }
+  function reset() {
+    const next = new URLSearchParams(params.toString());
+    next.delete('q');
+    next.delete('category');
+    router.replace('/work' + (next.size ? '?' + next.toString() : ''), { scroll: false });
+  }
+  return <>
+    <PageHero label={t('معرض الأعمال', 'OUR WORK')} title={t('أعمال تُشاهد. وتجارب تُستخدم.', 'Work to explore. Experiences to try.')} desc={t('مشاريع العملاء وأعمال الفريق والنماذج التطبيقية، مع توضيح دورنا وروابط التجربة حين تتوفر.', 'Client projects, team work and interactive concepts, with our contribution and demos where available.')} />
+    <PortfolioIndex />
+    <section className="section container">
+      <div className="work-tools">
+        <div className="pills" role="group" aria-label={t('تصنيف الأعمال', 'Project category')}>
+          <button aria-pressed={category === 'all'} className={category === 'all' ? 'active' : ''} onClick={() => change('category', 'all')}>
+            {t('الكل', 'All')}
+          </button>
+          {categories.map(service => <button key={service.slug} aria-pressed={category === service.slug} className={category === service.slug ? 'active' : ''} onClick={() => change('category', service.slug)}>
+            {t(service.ar, service.en)}
+          </button>)}
+          {unknown.map(value => <button key={value} aria-pressed={category === value} className={category === value ? 'active' : ''} onClick={() => change('category', value)}>
+            {value.replaceAll('-', ' ')}
+          </button>)}
+        </div>
+        <label className="search-field">
+          <Search size={17} />
+          <span className="sr-only">
+            {t('بحث المشاريع', 'Search projects')}
+          </span>
+          <input type="search" value={search} onChange={event => change('q', event.target.value)} placeholder={t('ابحث عن مشروع', 'Search projects')} />
+        </label>
+      </div>
+      <p className="results-count" role="status">
+        {filtered.length}
+        {t('أعمال معروضة', 'projects')}
+      </p>
+      {filtered.length ? <div className="projects-grid work-grid">
+        {filtered.map(project => <ProjectCard key={project.id} project={project} />)}
+      </div> : <div className="empty-state">
+        <Search size={32} />
+        <h2>
+          {projects.length ? t('لا توجد أعمال تطابق البحث', 'No matching projects') : t('الأعمال الجديدة ستظهر هنا', 'New work will appear here')}
+        </h2>
+        <p>
+          {t('استكشف مركز التجارب أو حدّث خيارات البحث.', 'Explore our experience lab or adjust your search.')}
+        </p>
+        {(search || category !== 'all') && <button className="small-btn" onClick={reset}>
+          {t('إعادة التصفية', 'Reset filters')}
+        </button>}
+        <Button to="/demos" secondary>
+          {t('افتح مركز التجارب', 'Open the experience lab')}
+        </Button>
+      </div>}
+    </section>
+    <CTA />
+  </>;
+}

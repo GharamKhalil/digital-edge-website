@@ -1,0 +1,13 @@
+/* features/solutions/Solutions.css — identity: config/brand.ts */
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.solution-card{border:1px solid var(--border);padding:25px;border-radius:var(--radius)}
+.solution-card:hover{border-color:var(--accent)}
+.solution-image{height:175px;background:var(--surface);margin:-10px -10px 25px;border-radius:14px;display:flex;justify-content:center}
+.solution-image img{height:100%;object-fit:contain}
+.solution-card>small{font-size:10px;color:var(--muted)}
+.solution-card h2{font-size:25px;margin:15px 0 10px}
+.solution-card p{font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.tags span{border:1px solid var(--border);border-radius:var(--pill);font-size:10px;padding:5px 9px}
+@media(max-width:1000px){.solution-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.solution-grid{grid-template-columns:1fr}.solution-image{height:220px}.solution-card h2{font-size:27px}}

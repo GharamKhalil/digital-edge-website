@@ -1,0 +1,6 @@
+/* features/demos/widgets/OrdersDemo.css — identity: config/brand.ts */
+.orders-list{margin-top:20px}
+.orders-list>div{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--border);padding:20px 0}
+.order-id{font:600 12px var(--font-en)}
+.s3{background:color-mix(in srgb,var(--success) 12%,var(--white));color:var(--success)}
+@media(max-width:760px){.orders-list>div{gap:10px;flex-wrap:wrap}.order-id{font-size:10px}.orders-list .small-btn{font-size:10px}.orders-list small{font-size:11px}}

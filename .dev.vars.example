@@ -1,0 +1,2 @@
+# Localhost development only.
+ALLOW_OWNER_BOOTSTRAP=true

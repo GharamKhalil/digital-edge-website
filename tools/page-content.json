@@ -1,0 +1,390 @@
+{
+  "services": [
+    {
+      "slug": "websites",
+      "ar": "المواقع الإلكترونية",
+      "en": "Website development",
+      "heading": "موقع يعكس قيمتك، ويقرّبك من عملائك.",
+      "headingEn": "A website that brings your business closer.",
+      "description": "نصمّم ونطوّر مواقع تعرض هويتك وخدماتك وأعمالك بوضوح، وتسهّل وصول العميل إلى الخطوة التالية.",
+      "descriptionEn": "Purposeful websites that communicate your brand, showcase your expertise and make the next step simple.",
+      "asset": "web",
+      "icon": "Globe",
+      "features": [
+        "مواقع الشركات والمصانع والخدمات",
+        "صفحات الهبوط والمواقع متعددة اللغات",
+        "إدارة المحتوى ونماذج الاستفسار",
+        "تصميم متجاوب وإعدادات الظهور الأساسية"
+      ],
+      "featuresEn": [
+        "Corporate and service websites",
+        "Landing pages and multilingual experiences",
+        "Content management and inquiry forms",
+        "Responsive design and foundational SEO"
+      ],
+      "demo": "website"
+    },
+    {
+      "slug": "ecommerce",
+      "ar": "المتاجر الإلكترونية",
+      "en": "E-commerce",
+      "heading": "منتجاتك تستحق تجربة شراء متقنة.",
+      "headingEn": "Make every step of shopping feel effortless.",
+      "description": "نجهّز متجرك بتجربة واضحة من اكتشاف المنتج إلى إتمام الطلب، ونربطه بخدمات الدفع والشحن المناسبة لنشاطك.",
+      "descriptionEn": "Thoughtful shopping journeys, product organization and the right payment and shipping integrations.",
+      "asset": "store",
+      "icon": "ShoppingBag",
+      "features": [
+        "إنشاء متجر جديد أو تطوير متجر قائم",
+        "تنظيم المنتجات والتصنيفات والخيارات",
+        "ربط بوابات الدفع وخدمات الشحن",
+        "اختبار رحلة الشراء وتدريب التشغيل"
+      ],
+      "featuresEn": [
+        "New stores and store improvements",
+        "Products, categories and variants",
+        "Payment and shipping integrations",
+        "Checkout testing and operational handover"
+      ],
+      "demo": "store"
+    },
+    {
+      "slug": "mobile-apps",
+      "ar": "تطبيقات الجوال",
+      "en": "Mobile applications",
+      "heading": "فكرتك أقرب إلى مستخدميها.",
+      "headingEn": "Bring your idea into your users’ hands.",
+      "description": "نطوّر تطبيقات Android وiOS بواجهات واضحة ووظائف مترابطة، مع لوحات إدارة تناسب طبيعة مشروعك.",
+      "descriptionEn": "Android and iOS experiences with clear interfaces, connected features and practical administration.",
+      "asset": "mobile",
+      "icon": "Smartphone",
+      "features": [
+        "تحليل الفكرة ورحلات المستخدم",
+        "تصميم وتطوير Android وiOS",
+        "الإشعارات والمدفوعات والتكاملات",
+        "اختبار التطبيق والمساعدة في النشر"
+      ],
+      "featuresEn": [
+        "Discovery and user journeys",
+        "Android and iOS design and development",
+        "Notifications, payments and integrations",
+        "Testing and release assistance"
+      ],
+      "demo": "booking"
+    },
+    {
+      "slug": "business-systems",
+      "ar": "أنظمة الأعمال",
+      "en": "Business systems",
+      "heading": "اجمع عملياتك في نظام يناسب منشأتك.",
+      "headingEn": "Bring your operations into one clear system.",
+      "description": "نربط البيانات والمهام والصلاحيات في حلول مصمّمة حول طريقة عملك، لتتابع التفاصيل وتتخذ قراراتك بوضوح.",
+      "descriptionEn": "Connected workflows, data and permissions built around how your organization actually works.",
+      "asset": "systems",
+      "icon": "LayoutDashboard",
+      "features": [
+        "المبيعات والمشتريات والمخزون",
+        "إدارة العملاء والصلاحيات",
+        "الموافقات وبوابات الموظفين",
+        "التقارير وربط الأنظمة"
+      ],
+      "featuresEn": [
+        "Sales, purchasing and inventory",
+        "Customers and access permissions",
+        "Approvals and employee portals",
+        "Reporting and systems integration"
+      ],
+      "demo": "inventory"
+    },
+    {
+      "slug": "accounting",
+      "ar": "المحاسبة والفوترة",
+      "en": "Accounting & invoicing",
+      "heading": "بيانات مالية منظّمة، ومتابعة أوضح.",
+      "headingEn": "Organized financial data. Clearer oversight.",
+      "description": "نهيّئ ونخصّص ونربط الحلول المحاسبية، ونطوّر الوحدات المالية المتفق عليها بالتعاون مع المختصين.",
+      "descriptionEn": "Configuration, customization and integration of financial tools in collaboration with domain specialists.",
+      "asset": "systems",
+      "icon": "Receipt",
+      "features": [
+        "الفواتير والمصروفات",
+        "حسابات العملاء والموردين",
+        "الربط بالمبيعات والمخزون",
+        "متطلبات الربط تحدد حسب النظام والمنشأة"
+      ],
+      "featuresEn": [
+        "Invoices and expenses",
+        "Customer and supplier accounts",
+        "Sales and stock integration",
+        "Requirements scoped for your organization"
+      ],
+      "demo": "finance"
+    },
+    {
+      "slug": "automation-ai",
+      "ar": "الأتمتة والذكاء الاصطناعي",
+      "en": "Automation & AI agents",
+      "heading": "وقت أقل للإجراءات المتكررة.",
+      "headingEn": "Less repetitive work. More room to move.",
+      "description": "نؤتمت الإجراءات ونربط أدواتك، ونطوّر مساعدين ذكيين يعملون ضمن مهام وصلاحيات محددة.",
+      "descriptionEn": "Connected tools, purposeful automations and AI assistants with defined responsibilities and permissions.",
+      "asset": "ai",
+      "icon": "Workflow",
+      "features": [
+        "أتمتة المتابعة والتنبيهات",
+        "معالجة المستندات وربط الأدوات",
+        "مساعدو المعرفة وخدمة العملاء",
+        "مراجعة بشرية للخطوات الحساسة"
+      ],
+      "featuresEn": [
+        "Automated follow-ups and alerts",
+        "Document processing and integrations",
+        "Knowledge and customer assistants",
+        "Human approval for sensitive actions"
+      ],
+      "demo": "automation"
+    },
+    {
+      "slug": "social-media",
+      "ar": "التصميم والتواصل الاجتماعي",
+      "en": "Design & social media",
+      "heading": "حضور متّسق يعكس علامتك.",
+      "headingEn": "A digital presence with a clear point of view.",
+      "description": "نخطّط ونصنع المحتوى وندير نشره وحملاته، بما يتوافق مع هوية نشاطك وأهدافه.",
+      "descriptionEn": "Content strategy, creative design, publishing and campaigns shaped around your brand and audience.",
+      "asset": "social",
+      "icon": "PenTool",
+      "features": [
+        "خطط المحتوى والكتابة والتصميم",
+        "جدولة النشر وإدارة الحملات",
+        "تقارير الأداء والتحسين",
+        "نطاق الإنتاج والإعلان يحدد في الباقة"
+      ],
+      "featuresEn": [
+        "Content planning, copy and design",
+        "Publishing and campaign management",
+        "Performance reviews and improvements",
+        "Production and ad spend scoped separately"
+      ],
+      "demo": "content"
+    },
+    {
+      "slug": "store-operations",
+      "ar": "تشغيل المتاجر الإلكترونية",
+      "en": "Store operations",
+      "heading": "تفاصيل متجرك تحت المتابعة.",
+      "headingEn": "Keep the daily details moving.",
+      "description": "نساعدك في متابعة المنتجات والطلبات والمخزون وخدمة العملاء، مع تقارير توضّح الأداء وما يحتاج إلى معالجة.",
+      "descriptionEn": "Product updates, orders, stock and customer service, with clear operational follow-through.",
+      "asset": "operations",
+      "icon": "PackageCheck",
+      "features": [
+        "تحديث المنتجات والأسعار",
+        "متابعة الطلبات والشحن والمرتجعات",
+        "مراقبة المخزون وخدمة العملاء",
+        "تقارير تشغيل ونطاق خدمة متفق عليه"
+      ],
+      "featuresEn": [
+        "Product and price updates",
+        "Orders, shipping and returns",
+        "Stock and customer service",
+        "Operational reporting and defined coverage"
+      ],
+      "demo": "orders"
+    },
+    {
+      "slug": "maintenance",
+      "ar": "الصيانة والدعم الفني",
+      "en": "Maintenance & support",
+      "heading": "متابعة تقنية بعد الإطلاق.",
+      "headingEn": "Stay supported after launch.",
+      "description": "خطط للصيانة ومعالجة المشكلات والتحديثات والتحسينات، بنطاق وأزمنة استجابة متفق عليها.",
+      "descriptionEn": "Maintenance, issue resolution and ongoing improvements with clear coverage and response expectations.",
+      "asset": "support",
+      "icon": "Headphones",
+      "features": [
+        "معالجة المشكلات التقنية",
+        "تحديثات وتحسين الأداء",
+        "نسخ احتياطية بحسب الخطة",
+        "طلبات دعم موثقة ومتابعة واضحة"
+      ],
+      "featuresEn": [
+        "Technical issue resolution",
+        "Updates and performance improvements",
+        "Backups within the agreed plan",
+        "Documented requests and clear follow-up"
+      ],
+      "demo": "support"
+    }
+  ],
+  "solutions": [
+    {
+      "slug": "logistics",
+      "ar": "النقل والخدمات اللوجستية",
+      "en": "Logistics & transport",
+      "desc": "من استلام الطلب إلى إثبات التسليم.",
+      "descEn": "From order intake to proof of delivery.",
+      "modules": [
+        "الشحنات",
+        "السائقون",
+        "التوزيع",
+        "إثبات التسليم"
+      ],
+      "modulesEn": [
+        "Shipments",
+        "Drivers",
+        "Dispatch",
+        "Proof of delivery"
+      ],
+      "demo": "orders",
+      "asset": "operations"
+    },
+    {
+      "slug": "manufacturing",
+      "ar": "المصانع والإنتاج",
+      "en": "Manufacturing operations",
+      "desc": "رؤية مترابطة للإنتاج والعمليات.",
+      "descEn": "Connected production and operational oversight.",
+      "modules": [
+        "أوامر الإنتاج",
+        "المواد الخام",
+        "المخزون",
+        "الجودة والصيانة"
+      ],
+      "modulesEn": [
+        "Production orders",
+        "Materials",
+        "Stock",
+        "Quality & maintenance"
+      ],
+      "demo": "inventory",
+      "asset": "systems"
+    },
+    {
+      "slug": "retail",
+      "ar": "المحلات والفروع",
+      "en": "Retail & branches",
+      "desc": "تابع المبيعات والمخزون والفروع.",
+      "descEn": "Keep sales, inventory and branches in view.",
+      "modules": [
+        "المبيعات",
+        "المشتريات",
+        "العملاء",
+        "تقارير الفروع"
+      ],
+      "modulesEn": [
+        "Sales",
+        "Purchases",
+        "Customers",
+        "Branch reports"
+      ],
+      "demo": "inventory",
+      "asset": "store"
+    },
+    {
+      "slug": "delivery",
+      "ar": "منصات توصيل الطلبات",
+      "en": "Delivery platforms",
+      "desc": "تجربة تجمع العميل والمتجر والمندوب.",
+      "descEn": "One connected experience for customers, stores and couriers.",
+      "modules": [
+        "تطبيق العميل",
+        "واجهة المتجر",
+        "تطبيق المندوب",
+        "لوحة الإدارة"
+      ],
+      "modulesEn": [
+        "Customer app",
+        "Store portal",
+        "Courier app",
+        "Admin dashboard"
+      ],
+      "demo": "orders",
+      "asset": "mobile"
+    },
+    {
+      "slug": "finance",
+      "ar": "المحاسبة والفوترة",
+      "en": "Finance & invoicing",
+      "desc": "بيانات مالية متصلة بعملياتك.",
+      "descEn": "Financial information connected to your operations.",
+      "modules": [
+        "الفواتير",
+        "المصروفات",
+        "التحصيل",
+        "التقارير"
+      ],
+      "modulesEn": [
+        "Invoices",
+        "Expenses",
+        "Collections",
+        "Reports"
+      ],
+      "demo": "finance",
+      "asset": "systems"
+    },
+    {
+      "slug": "custom-automation",
+      "ar": "الأتمتة حسب الطلب",
+      "en": "Custom automation",
+      "desc": "تدفّق عمل يناسب منشأتك.",
+      "descEn": "A workflow shaped around your business.",
+      "modules": [
+        "ربط الأدوات",
+        "الموافقات",
+        "التنبيهات",
+        "المساعدون الذكيون"
+      ],
+      "modulesEn": [
+        "Integrations",
+        "Approvals",
+        "Alerts",
+        "AI assistants"
+      ],
+      "demo": "automation",
+      "asset": "integrations"
+    }
+  ],
+  "steps": [
+    [
+      "نفهم مشروعك",
+      "Discovery",
+      "نتعرّف على نشاطك ومستخدميك وأهدافك.",
+      "We learn about your business, users and objectives.",
+      "ملخص احتياج ومتطلبات",
+      "A discovery brief"
+    ],
+    [
+      "نحدّد الطريق",
+      "Scope",
+      "نوضّح الوظائف والتسليمات والمدة والتكلفة.",
+      "We define features, deliverables, timing and cost.",
+      "نطاق عمل وخطة تنفيذ",
+      "A scope and delivery plan"
+    ],
+    [
+      "نصمّم التجربة",
+      "Design",
+      "نحوّل المتطلبات إلى واجهات قابلة للمراجعة.",
+      "We turn requirements into reviewable interfaces.",
+      "رحلات مستخدم ونموذج واجهات",
+      "User journeys and an interactive prototype"
+    ],
+    [
+      "نطوّر ونختبر",
+      "Build & test",
+      "ننّفذ على مراحل ونراجع الوظائف والتجربة.",
+      "We build in stages and review usability and functionality.",
+      "وظائف مختبرة ضمن النطاق",
+      "Tested features within scope"
+    ],
+    [
+      "نطلق وندعم",
+      "Launch & support",
+      "نجهّز الإطلاق ونسلّم الوثائق وخيارات الدعم.",
+      "We prepare launch, handover and ongoing support options.",
+      "تسليم موثّق وخطة دعم",
+      "Documented handover and support options"
+    ]
+  ]
+}

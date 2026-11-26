@@ -1,0 +1,22 @@
+/* Goals — تنسيق هذا القسم فقط، والهوية من config/brand.ts. */
+.studio-goals{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.studio-goals h2{font-size:43px;line-height:1.6}
+.studio-goals>div>p{font-size:16px;margin-top:20px}
+.studio-goals>div>button{display:flex;width:100%;text-align:start;align-items:center;gap:18px;padding:25px 0;border:0;border-top:1px solid var(--border);background:none}
+.studio-goals>div>button>span{font:500 11px var(--font-en);color:var(--muted)}
+.studio-goals h3{font-size:21px}
+.studio-goals button p{font-size:14px;margin-top:10px;max-width:380px}
+.studio-goals button>svg{margin-inline-start:auto;flex-shrink:0;color:var(--muted)}
+.studio-goals button.active>svg{color:var(--accent)}
+.studio-goals>div>.btn{margin-top:20px;font-size:13px}
+.en .studio-goals h2{line-height:1.2}
+@media(max-width:1200px){.studio-goals{gap:60px}}
+@media(max-width:1000px){.studio-goals h2{font-size:36px}}
+@media(max-width:760px){.studio-goals{grid-template-columns:1fr;gap:25px}}
+@media(max-width:760px){.studio-goals h2{font-size:34px}}
+@media(max-width:760px){.studio-goals>div>p{font-size:14px;margin-top:15px}}
+@media(max-width:760px){.studio-goals>div>button{padding:24px 0;gap:15px}}
+@media(max-width:760px){.studio-goals h3{font-size:20px}}
+@media(max-width:760px){.studio-goals button p{font-size:13px}}
+@media(max-width:760px){.studio-goals>div>.btn{font-size:12px}}
+@media(max-width:760px){.en .studio-goals h2{font-size:33px;line-height:1.25}}

@@ -1,0 +1,10 @@
+/* features/admin/ProjectEditor.css — identity: config/brand.ts */
+.project-editor{display:grid;grid-template-columns:1fr 330px;gap:35px;align-items:start}
+.editor-main,.editor-aside{display:flex;flex-direction:column;gap:22px;border:1px solid var(--border);padding:30px;border-radius:var(--radius)}
+.editor-aside{position:sticky;top:120px}
+.editor-aside>small{font-size:10px;color:var(--muted)}
+.editor-cover{height:150px;object-fit:contain;background:var(--surface);border-radius:10px}
+.editor-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.editor-gallery img{height:140px;object-fit:contain;background:var(--surface);width:100%;margin-bottom:10px}
+@media(max-width:1000px){.project-editor{grid-template-columns:1fr 270px;gap:20px}.editor-main,.editor-aside{padding:22px}}
+@media(max-width:760px){.project-editor{grid-template-columns:1fr}.editor-aside{position:static}}

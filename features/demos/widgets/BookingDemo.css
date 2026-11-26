@@ -1,0 +1,20 @@
+/* features/demos/widgets/BookingDemo.css — identity: config/brand.ts */
+.booking-shell{background:var(--surface);padding:40px;display:flex;justify-content:center;border-radius:var(--radius)}
+.phone-demo{width:330px;min-height:580px;border:7px solid var(--navy);border-radius:40px;padding:25px 20px;background:var(--panel);position:relative;box-shadow:var(--shadow);overflow:hidden}
+.phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:19px;border-radius:20px;background:var(--navy)}
+.phone-bar{display:flex;justify-content:space-between;font:700 9px var(--font-en);margin-bottom:35px}
+.phone-demo>small{font:600 8px var(--font-en);letter-spacing:1px;color:var(--muted)}
+.phone-demo>h3{font-size:26px;margin:15px 0}
+.phone-demo>p{font-size:14px;margin-bottom:20px}
+.booking-choice{padding:16px;display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);width:100%;margin-bottom:12px;font-size:14px;text-align:start}
+.booking-choice.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.booking-choice>svg:first-child{color:var(--accent)}
+.phone-demo>.btn{width:100%;margin-top:20px}
+.slots{display:flex;gap:8px;margin:20px 0}
+.slots button{flex:1;padding:10px 5px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:600 12px var(--font-en)}
+.slots .selected{background:var(--accent);border-color:var(--accent);color:var(--navy)}
+.booking-done{display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:40px;text-align:center}
+.booking-done>svg{color:var(--success)}
+.booking-done small{font-size:12px;color:var(--muted);line-height:1.8}
+@media(max-width:760px){.booking-shell{padding:22px 15px}.phone-demo{width:310px;max-width:100%}}
+@media(max-width:400px){.booking-shell{padding:15px 7px}.phone-demo{padding-inline:15px}}

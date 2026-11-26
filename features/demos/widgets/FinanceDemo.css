@@ -1,0 +1,7 @@
+/* features/demos/widgets/FinanceDemo.css — identity: config/brand.ts */
+.inline-form{display:flex;gap:12px;align-items:center}
+.inline-form input:first-child{flex:2}
+.inline-form input{flex:1;min-width:0}
+.expense-list>div{display:flex;justify-content:space-between;padding:17px;border-bottom:1px solid var(--border);font-size:14px}
+.expense-list>p{padding:25px;font-size:14px}
+@media(max-width:760px){.inline-form{flex-wrap:wrap}.inline-form input:first-child{flex:1 0 100%}.inline-form input{flex:1}.inline-form .btn{font-size:12px;padding:12px 17px}}

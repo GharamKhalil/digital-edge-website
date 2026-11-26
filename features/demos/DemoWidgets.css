@@ -1,0 +1,16 @@
+/* features/demos/DemoWidgets.css — identity: config/brand.ts */
+.demo-panel{border:1px solid var(--border);background:var(--panel);padding:30px;border-radius:var(--radius);box-shadow:var(--shadow);color:var(--text);max-width:100%;overflow:hidden}
+.demo-panel-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;padding-bottom:18px;border-bottom:1px solid var(--border);font:600 10px var(--font-en);letter-spacing:.8px}
+.demo-panel-top>span{display:flex;align-items:center;gap:8px}
+.demo-panel-top i{width:5px;height:5px;background:var(--accent);border-radius:50%}
+.demo-controls{display:flex;gap:8px;align-items:center}
+.demo-controls .btn{font-size:13px;gap:10px}
+.demo-notice{font-size:12px;margin-top:20px;color:var(--muted)}
+.form-stack{display:flex;flex-direction:column;gap:20px}
+@media(max-width:760px){.automation-layout>.demo-panel{padding:22px 18px}.demo-panel{padding:20px 16px}.demo-panel-top{font-size:8px;letter-spacing:.3px}}
+@media(max-width:760px){.three-toolbar>.demo-controls{justify-content:center}}
+
+/* مساحة محفوظة أثناء جلب حزمة التجربة. */
+.demo-loading{min-height:320px;border:1px solid var(--border);border-radius:var(--radius);display:grid;place-items:center;padding:24px;background:var(--surface);color:var(--muted)}
+.demo-panel,.demo-panel>div{min-width:0}
+

@@ -1,0 +1,24 @@
+/* النظام المشترك للصفحات؛ لا نضع محتوى خاصًا بواجهة هنا. */
+body{background:var(--background);color:var(--text);font-size:var(--type-body)}
+h1,h2,h3,h4{color:inherit;font-weight:700}
+h1{font-size:var(--type-h1);letter-spacing:-.8px}h2{font-size:var(--type-h2);letter-spacing:-.5px}
+.section{padding-block:var(--space-section)}
+.section-heading{margin-bottom:32px;gap:30px}.section-heading h2{font-size:var(--type-h2);line-height:1.5;max-width:800px}.section-heading p{font-size:16px;max-width:700px;margin-top:12px}
+.eyebrow{font-size:11px;letter-spacing:.4px}.btn{font-size:14px;font-weight:600;min-height:46px;border-radius:var(--button-radius);gap:18px;padding:12px 21px}
+.btn.secondary{border-color:var(--border);color:inherit}.btn.secondary:hover{border-color:var(--accent);background:var(--surface)}
+.btn:not(.secondary):hover{background:color-mix(in srgb,var(--accent) 85%,var(--white));color:var(--navy);border-color:var(--accent)}
+.page-hero{background:var(--navy);color:var(--white);padding-block:52px;border:0}.page-hero h1{font-size:var(--type-h1);line-height:1.5}.page-hero p{color:color-mix(in srgb,var(--white) 82%,transparent);font-size:16px;max-width:780px;margin-top:16px}.page-hero .eyebrow{color:color-mix(in srgb,var(--white) 70%,transparent)}
+.page-hero-image{width:30%;height:235px;object-fit:contain;flex-shrink:0}
+.service-card,.text-card,.solution-card,.article-card,.demo-tile{background:var(--panel);border-radius:var(--radius);box-shadow:none}
+.service-card h3{font-size:22px}.service-card p{font-size:14px}
+.project-visual{background:var(--surface);border-radius:var(--radius);height:300px}.project-visual>img{padding:24px}.project-badge{background:var(--panel);color:var(--text)}.project-open{background:var(--panel);color:var(--text)}
+.project-caption small{font:500 12px var(--font-ar);letter-spacing:0}.en .project-caption small{font-family:var(--font-en)}
+.service-sidebar,.deliverables,.project-info{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
+.pills button{background:var(--panel);color:var(--text);font-size:12px;min-height:44px}.pills button.active{background:var(--navy);border-color:var(--accent);color:var(--white)}
+.inquiry-form{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}.inquiry-form label{font-size:14px}.inquiry-form input,.inquiry-form select,.inquiry-form textarea{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--button-radius)}
+.inquiry-form :is(input,select,textarea):focus{background:var(--panel)}.inquiry-form .consent{font-size:12px}.upload-field{background:var(--surface)}
+.faq summary{font-size:19px;font-weight:600;min-height:44px}.faq details{padding:18px 0}.faq details>p{font-size:15px}.faq summary svg{flex-shrink:0;color:var(--muted)}
+.cta{background:var(--surface);color:var(--text);padding:38px;gap:30px;margin-block:0 65px;border:1px solid var(--border);border-radius:var(--radius)}.cta h2{font-size:30px}.cta p{color:var(--muted);font-size:15px}.cta>.btn{background:var(--accent);color:var(--navy);border-color:var(--accent)}
+footer{background:var(--navy);color:var(--white);border:0;padding-top:55px}footer .brand-logo{color:var(--white)}footer .brand-logo img{background:var(--white);padding:4px;width:90px;height:68px;border-radius:var(--button-radius)}footer .brand-logo small{color:color-mix(in srgb,var(--white) 70%,transparent)}footer p,footer .parent-link,footer .footer-bottom{color:color-mix(in srgb,var(--white) 72%,transparent)}footer h4{font-size:15px}.footer-top>div>a:not(.parent-link){color:color-mix(in srgb,var(--white) 85%,transparent);font-size:13px}.footer-top>div>a:hover{color:var(--accent)}.footer-bottom{border-color:color-mix(in srgb,var(--white) 15%,transparent)}.footer-contact{color:var(--white)!important;font-size:23px!important}
+.en .section-heading h2,.en .page-hero h1{line-height:1.25}.en .section-heading h2{font-size:var(--type-h2)}.en .page-hero h1{font-size:var(--type-h1)}
+@media(max-width:760px){.section-heading h2{font-size:28px;line-height:1.5}.section-heading p{font-size:14px}.page-hero{padding-block:38px}.page-hero h1{font-size:32px;line-height:1.5}.page-hero p{font-size:15px}.page-hero-image{width:80%;height:190px}.inquiry-form{padding:25px 20px}.cta{padding:28px 23px;margin-bottom:48px}.cta h2{font-size:27px}.faq summary{font-size:17px}.en .page-hero h1{font-size:32px}.en .section-heading h2{font-size:28px}}

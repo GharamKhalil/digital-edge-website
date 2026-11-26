@@ -1,0 +1,21 @@
+/* features/demos/widgets/AutomationDemo.css — identity: config/brand.ts */
+.flow-nodes{display:flex;gap:8px;justify-content:space-between;position:relative;margin-block:35px}
+.flow-nodes:before{position:absolute;content:'';top:18px;left:15px;right:15px;height:1px;background:var(--border)}
+.flow-node{position:relative;flex:1;text-align:center;min-width:0}
+.flow-node>span{width:36px;height:36px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;border-radius:10px;margin:auto;font:600 12px var(--font-en);transition:background var(--motion)}
+.flow-node p{font-size:11px;margin-top:12px;line-height:1.6}
+.flow-node.complete>span{background:var(--accent);border-color:var(--accent);color:var(--navy)}
+.flow-node.current>span{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 15%,transparent)}
+.flow-result{background:var(--surface);padding:17px;border-radius:10px;margin-bottom:20px}
+.flow-result span{font-weight:700;font-size:15px}
+.flow-result small{display:block;color:var(--muted);font-size:11px;margin-top:8px}
+.compact{background:color-mix(in srgb,var(--white) 4%,var(--navy));color:var(--white);border-color:color-mix(in srgb,var(--white) 12%,transparent);box-shadow:none}
+.compact .demo-panel-top{border-color:color-mix(in srgb,var(--white) 15%,transparent);color:color-mix(in srgb,var(--white) 55%,transparent)}
+.compact .flow-node>span{background:color-mix(in srgb,var(--white) 7%,var(--navy));border-color:color-mix(in srgb,var(--white) 15%,transparent)}
+.compact .flow-node.complete>span{background:var(--accent)}
+.compact .flow-node p{color:color-mix(in srgb,var(--white) 70%,transparent)}
+.compact .flow-nodes:before{background:color-mix(in srgb,var(--white) 15%,transparent)}
+.compact .flow-result{background:color-mix(in srgb,var(--white) 5%,transparent)}
+.compact .flow-result small{color:color-mix(in srgb,var(--white) 45%,transparent)}
+.compact .icon-button{border-color:color-mix(in srgb,var(--white) 20%,transparent)}
+@media(max-width:760px){.flow-node p{font-size:9px}.flow-nodes{gap:4px;margin-block:28px}.flow-node>span{width:31px;height:31px}.flow-nodes:before{top:15px}.flow-result span{font-size:13px}.flow-result small{font-size:10px}.flow-result{padding:14px}}

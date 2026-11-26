@@ -1,0 +1,4 @@
+'use client';
+import {technologyGroups} from './content';
+import {Icon,SectionHeading,useSite} from '../../../shared/site/Site';
+export default function Technologies(){const {t}=useSite();return <section className="home-technologies section"><div className="container"><SectionHeading label={t('الأدوات وراء التجربة','BEHIND THE EXPERIENCE')} title={t('تقنية تخدم الحاجة، لا العكس','Technology shaped around the need')} desc={t('هذه أدوات مستخدمة في موقعنا. نختار تقنيات مشروعك وفق المتطلبات والتكاملات.','These tools power this site. Your project stack depends on its requirements and integrations.')}/><div className="technology-grid">{technologyGroups.map(group=><article key={group.en}><Icon name={group.icon} size={28}/><h3>{t(group.ar,group.en)}</h3><div className="technology-tools">{group.tools.map(tool=><span key={tool} dir="ltr">{tool}</span>)}</div><p>{t(group.benefit,group.benefitEn)}</p></article>)}</div></div></section>}

@@ -1,0 +1,15 @@
+/* features/demos/widgets/WebsiteDemo.css — identity: config/brand.ts */
+.mock-website{margin:25px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;max-width:100%;transition:max-width var(--motion);container-type:inline-size}
+.mock-website.is-mobile{max-width:340px}
+.mock-nav{display:flex;justify-content:space-between;gap:10px;padding:20px;font:700 10px var(--font-en);border-bottom:1px solid var(--border)}
+.mock-hero{display:grid;grid-template-columns:1.3fr 1fr;gap:25px;padding:45px 30px;align-items:center}
+.mock-hero small{font:600 9px var(--font-en);color:var(--muted)}
+.mock-hero h3{font-size:32px;margin:17px 0 23px}
+.mock-cube{width:130px;height:130px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 35%,var(--white)));border-radius:22px;transform:rotate(-15deg);box-shadow:18px 20px 0 color-mix(in srgb,var(--navy) 8%,transparent)}
+.mock-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:20px}
+.mock-columns>div{background:var(--panel);border-radius:10px;padding:20px;font-size:12px}
+.mock-columns span{color:var(--accent);font:600 10px var(--font-en);display:block;margin-bottom:10px}
+.is-mobile .mock-hero{grid-template-columns:1fr;padding:25px}
+.is-mobile .mock-cube{margin:10px auto}
+.is-mobile .mock-columns{grid-template-columns:1fr}
+@media(max-width:760px){.mock-hero{padding:25px 20px;gap:15px}.mock-hero h3{font-size:24px}.mock-cube{width:80px;height:80px;border-radius:16px}.mock-columns{padding:15px;gap:7px}.mock-columns>div{padding:12px;font-size:10px}.mock-nav{padding:15px;font-size:8px}.mock-hero small{font-size:8px}}

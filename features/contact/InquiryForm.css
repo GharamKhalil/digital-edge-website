@@ -1,0 +1,46 @@
+/* features/contact/InquiryForm.css — identity: config/brand.ts */
+.inquiry-form{border:1px solid var(--border);border-radius:var(--radius);padding:38px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:23px;background:var(--panel)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.consent,.check-label{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-size:12px;font-weight:400;line-height:1.8}
+.consent a{border-bottom:1px solid var(--accent)}
+.upload-field{border:1px dashed var(--border);padding:20px;border-radius:10px;display:flex;flex-direction:row;align-items:center;position:relative;cursor:pointer;font-weight:400}
+.upload-field input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-field:focus-within{outline:2px solid var(--accent)}
+.upload-field small{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.upload-field>svg{color:var(--muted);flex-shrink:0}
+.honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-actions{display:flex;justify-content:space-between;gap:15px}
+.form-actions>.btn:last-child{margin-inline-start:auto}
+.form-footnote{font-size:10px;line-height:1.7;text-align:center}
+.form-error{color:var(--error);font-size:13px;line-height:1.8}
+.form-success{color:var(--success);font-size:13px}
+.builder-progress{display:flex;justify-content:space-between;position:relative;margin-bottom:6px}
+.builder-progress:before{content:'';position:absolute;top:17px;left:0;right:0;background:var(--border);height:1px}
+.builder-progress button{position:relative;z-index:1;width:35px;height:35px;border:1px solid var(--border);border-radius:50%;background:var(--panel);font:600 11px var(--font-en);display:grid;place-items:center}
+.builder-progress button.active,.builder-progress button.done{background:var(--accent);border-color:var(--accent)}
+.inquiry-form>small{font-size:12px;color:var(--muted)}
+.inquiry-form>h2{font-size:27px}
+.feature-choices{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.feature-choices label{display:flex;flex-direction:row;align-items:center;font-size:13px;font-weight:400}
+.brief-summary dl{margin:0}
+.brief-summary dt{font-size:12px;color:var(--muted);margin-bottom:9px}
+.brief-summary dd{margin:0 0 20px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.brief-summary>p{font-size:12px;border-top:1px solid var(--border);padding-top:20px}
+.success-form{align-items:center;text-align:center;padding:65px 35px}
+.success-form>svg{color:var(--success)}
+.success-form p{font-size:15px}
+.success-form code{font-size:11px;word-break:break-all}
+@media(max-width:1000px){.inquiry-form{padding:25px}}
+@media(max-width:760px){.inquiry-form{padding:25px 20px;gap:21px}.form-grid{gap:15px}.form-grid>label{font-size:12px}.form-actions .btn{font-size:13px;gap:12px}.inquiry-form h2{font-size:25px}.feature-choices{gap:13px 10px}.feature-choices label{font-size:12px}.upload-field{padding:17px;font-size:12px}.consent{font-size:11px}}
+@media(max-width:400px){.form-grid{grid-template-columns:1fr}}
+.honeypot{position:absolute;left:0;right:auto;top:0;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+
+/* حقول النموذج تُقفل أثناء الحفظ، وتبقى رسائل الخطأ قابلة للتركيز. */
+.inquiry-form:has(>.inquiry-fields){gap:0}
+.inquiry-fields{display:flex;flex-direction:column;gap:23px;min-inline-size:0}
+.inquiry-fields>small{font-size:12px;color:var(--muted)}
+.inquiry-fields>h2{font-size:27px}
+.upload-field>span{min-width:0;overflow-wrap:anywhere}
+.inquiry-fields[disabled]{opacity:.8}
+@media(max-width:760px){.inquiry-fields{gap:21px}.inquiry-fields>h2{font-size:25px}}
+

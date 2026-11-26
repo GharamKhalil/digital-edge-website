@@ -1,0 +1,3 @@
+import {Suspense} from 'react';import {notFound} from 'next/navigation';import {Site} from '../../../../../components/site';import {Admin} from '../../../../../features/admin/Admin';import {isAdmin,listProjects} from '../../../../../lib/server';import {getChatGPTUser} from '../../../../chatgpt-auth';
+export const dynamic='force-dynamic';export const metadata={robots:{index:false,follow:false}};
+export default async function Page({params}:{params:Promise<{id:string}>}){const authorized=await isAdmin();let p;if(authorized){const {id}=await params;p=(await listProjects(true)).find(x=>x.id===id);if(!p)notFound()}return <Suspense><Site><Admin authorized={authorized} authenticated={!!await getChatGPTUser()} mode="editor" initial={p}/></Site></Suspense>}

@@ -1,0 +1,15 @@
+/* components/three/DigitalScene.css — identity: config/brand.ts */
+.three-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:35px}
+@media(max-width:1000px){.three-grid{gap:16px}}
+@media(max-width:760px){.three-grid{grid-template-columns:1fr;margin-top:25px;gap:16px}}
+.three-lab{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.three-stage{height:430px;position:relative;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 5%,var(--white)),var(--surface) 70%)}
+.three-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.three-stage canvas:active{cursor:grabbing}
+.three-stage>img{height:100%;width:100%;object-fit:contain;padding:30px}
+.three-stage>small{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);pointer-events:none}
+.three-toolbar{display:flex;justify-content:space-between;gap:20px;padding:20px;border-top:1px solid var(--border);background:var(--panel)}
+.three-loading{height:430px;background:var(--surface);border-radius:var(--radius)}
+.three-loading img{height:100%;width:100%;object-fit:contain}
+@media(max-width:760px){.three-stage,.three-loading{height:300px}.three-toolbar{flex-direction:column;padding:17px;gap:14px}.three-toolbar .pills button{font-size:10px;flex:1}.three-stage>small{font-size:10px;white-space:nowrap}}
+.three-stage>img{transition:transform var(--motion)}

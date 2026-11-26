@@ -1,0 +1,16 @@
+// إجابات مستندة إلى طريقة التعاون وسياسات التعاقد والدعم الحالية.
+export const faqCategories = [
+  { id: 'start', ar: 'البداية والنطاق', en: 'Getting started & scope' },
+  { id: 'delivery', ar: 'التنفيذ والتسليم', en: 'Delivery & ownership' },
+  { id: 'support', ar: 'التشغيل والدعم', en: 'Operations & support' },
+];
+export const faqs = [
+  { id: 'start', category: 'start', q: 'كيف أبدأ مشروعي؟', qEn: 'How do I start my project?', a: 'أرسل لنا وصف الفكرة ومن سيستخدمها وأهم الوظائف المطلوبة. نراجع الاحتياج معك ثم نحدّد النطاق والخطوة التالية.', aEn: 'Send your idea, who will use it and the essential features. We review the need together, then define scope and the next step.' },
+  { id: 'cost', category: 'start', q: 'كيف تُحدد التكلفة والمدة؟', qEn: 'How are cost and timing determined?', a: 'بحسب الوظائف والتصميم والتكاملات وحجم المحتوى. نوضح التكلفة والمدة والتسليمات في عرض مستقل بعد مراجعة المتطلبات.', aEn: 'They depend on features, design, integrations and content. Cost, timing and deliverables are defined in a separate proposal after reviewing requirements.' },
+  { id: 'existing', category: 'delivery', q: 'هل يمكن تطوير مشروع قائم؟', qEn: 'Can you improve an existing project?', a: 'نراجع المشروع والكود والصلاحيات المتاحة، ثم نحدّد التحسينات والتكاملات الممكنة ونطاق العمل المناسب.', aEn: 'We review the project, available code and access, then define feasible improvements, integrations and scope.' },
+  { id: 'maintenance', category: 'support', q: 'هل تتوفر الصيانة والدعم؟', qEn: 'Is maintenance and support available?', a: 'تتوفر خدمات للصيانة والتحديثات والمتابعة بحسب الاتفاق. تحدد التغطية وقنوات التواصل وأزمنة الاستجابة في الخطة.', aEn: 'Maintenance, updates and follow-up are available as agreed. Coverage, communication channels and response times are defined in the plan.' },
+  { id: 'phases', category: 'start', q: 'هل يمكن التنفيذ على مراحل؟', qEn: 'Can the work be delivered in phases?', a: 'يمكن تحديد نسخة أولى للوظائف الأساسية، ثم ترتيب التحسينات اللاحقة حسب الأولويات ونطاق متفق عليه.', aEn: 'We can define an initial version with essential features, then prioritize further improvements within an agreed scope.' },
+  { id: 'ownership', category: 'delivery', q: 'من يملك الكود والملفات والبيانات؟', qEn: 'Who owns the code, files and data?', a: 'تُوضح ملكية الكود والملفات والحسابات والبيانات وتراخيص المكونات الخارجية في العقد بحسب المشروع.', aEn: 'Ownership of code, files, accounts and data, plus third-party licenses, is defined in the project agreement.' },
+  { id: 'demos', category: 'delivery', q: 'هل التجارب المعروضة منتجات جاهزة؟', qEn: 'Are the demos ready-made products?', a: 'التجارب نماذج توضيحية ببيانات افتراضية. لا تنفّذ دفعًا أو حجزًا فعليًا، ولا تمثّل منتجًا مكتملًا أو مشروع عميل ما لم يذكر ذلك بوضوح.', aEn: 'Demos are illustrative concepts using sample data. They do not perform real payments or bookings, and are not complete products or client projects unless explicitly identified.' },
+  { id: 'changes', category: 'support', q: 'كيف نتعامل مع التعديلات بعد الاتفاق؟', qEn: 'How are changes handled after agreement?', a: 'نراجع أثر التغيير على الوظائف والتكلفة والمدة قبل اعتماده. المزايا الجديدة خارج النطاق تناقش بصورة منفصلة.', aEn: 'We review a change’s impact on scope, cost and timing before approval. New features outside the agreed scope are discussed separately.' },
+];

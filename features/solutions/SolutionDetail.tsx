@@ -1,0 +1,10 @@
+// features/solutions/SolutionDetail.tsx — واجهة مستقلة؛ المحتوى داخل هذا الملف والتنسيق بجانبه.
+'use client';
+import Link from 'next/link';
+import {useState} from 'react';
+import {Check,ArrowUpLeft} from 'lucide-react';
+import {useSite,PageHero,SectionHeading,CTA,Button,Eyebrow} from '../../components/site';
+import {solutions} from '../../content/services';
+import {DemoWidget} from '../demos/DemoWidgets';
+
+export function SolutionDetail({slug}:{slug:string}){const {t}=useSite();const s=solutions.find(x=>x.slug===slug)!;const [module,setModule]=useState(0);return <><PageHero label={t('حلول الأعمال / تطوير حسب الطلب','SOLUTIONS / CUSTOM DEVELOPMENT')} title={t(s.ar,s.en)} desc={t(s.desc,s.descEn)} asset={s.asset}/><section className="container section"><SectionHeading label={t('وحدات تتكامل','CONNECTED MODULES')} title={t('ابدأ بما تحتاجه، وتوسّع بوضوح.','Start with what you need. Grow with clarity.')} desc={t('النطاق النهائي يتحدد بعد تحليل الإجراءات والمستخدمين والتكاملات.','Final scope is defined after reviewing workflows, users and integrations.')}/><div className="module-tabs">{(t('ar','en')==='ar'?s.modules:s.modulesEn).map((m,i)=><button className={module===i?'active':''} key={m} onClick={()=>setModule(i)}><span>0{i+1}</span>{m}</button>)}</div><div className="module-description"><Check/><div><h3>{(t('ar','en')==='ar'?s.modules:s.modulesEn)[module]}</h3><p>{t('واجهة مخصصة للبيانات والمهام والصلاحيات المرتبطة بهذه الوحدة، مع إمكانية ربطها ببقية النظام وفق احتياج المنشأة.','A dedicated interface for this module’s data, tasks and permissions, with integrations defined around your organization.')}</p></div></div><Button to={'/project-builder?solution='+slug}>{t('ناقش حلًا لنشاطك','Discuss your solution')}</Button></section><section className="section surface-section"><div className="container"><SectionHeading label={t('شاهد طريقة العمل','EXPLORE THE WORKFLOW')} title={t('سيناريو يمكنك تجربته.','A scenario you can try.')} desc={t('نموذج توضيحي ببيانات تجريبية؛ لا يمثل منتجًا جاهزًا بكامل الوظائف.','An illustrative sample, not a complete ready-made product.')}/><DemoWidget type={s.demo}/></div></section><CTA/></>}

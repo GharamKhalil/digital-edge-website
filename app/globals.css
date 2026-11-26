@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "../shared/styles/Base.css";
+@import "../shared/site/Layout.css";
+@import "../shared/site/UI.css";
+@import "../features/home/Hero.css";
+@import "../features/services/Services.css";
+@import "../features/services/ServiceDetail.css";
+@import "../features/solutions/Solutions.css";
+@import "../features/solutions/SolutionDetail.css";
+@import "../features/work/Work.css";
+@import "../features/work/ProjectDetail.css";
+@import "../features/demos/Demos.css";
+@import "../features/demos/DemoPage.css";
+@import "../features/demos/DemoWidgets.css";
+@import "../features/demos/widgets/AutomationDemo.css";
+@import "../features/demos/widgets/StoreDemo.css";
+@import "../features/demos/widgets/BookingDemo.css";
+@import "../features/demos/widgets/FinanceDemo.css";
+@import "../features/demos/widgets/OrdersDemo.css";
+@import "../features/demos/widgets/ContentDemo.css";
+@import "../features/demos/widgets/WebsiteDemo.css";
+@import "../features/process/Process.css";
+@import "../shared/three/DigitalScene.css";
+@import "../features/about/About.css";
+@import "../features/contact/Contact.css";
+@import "../features/contact/InquiryForm.css";
+@import "../features/insights/Insights.css";
+@import "../features/admin/Admin.css";
+@import "../features/admin/ProjectEditor.css";
+/* Shared shell and visual system */
+@import "../shared/site/DesignSystem.css";
+@import "../shared/site/Header.css";
+@import "../features/home/sections/HomeSections.css";
+@import "../shared/site/Theme.css";
+@import "../features/assistant/Assistant.css";
+@import "../shared/site/ContactFooter.css";
+@import "../features/home/HomeJourney.css";
+@import "../features/home/middle/HomeMiddle.css";
+html[data-locale-pending] body{visibility:hidden}
+/* الأقسام القديمة محفوظة في ملفاتها، ولا تحمل الرئيسية تنسيقها. */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.hero-art{transform:none!important}}

@@ -1,0 +1,11 @@
+/* features/demos/Demos.css — identity: config/brand.ts */
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.demo-tile{padding:25px;border:1px solid var(--border);border-radius:var(--radius);transition:transform var(--motion)}
+.demo-tile:hover{transform:translateY(-5px);border-color:var(--accent)}
+.demo-tile>img{height:180px;width:100%;object-fit:contain;background:var(--surface);border-radius:14px;margin-bottom:20px}
+.demo-tile>span{font-size:11px;display:flex;gap:7px;align-items:center;color:var(--muted)}
+.demo-tile h3{margin:15px 0 10px}
+.demo-tile p{font-size:14px}
+@media(max-width:1000px){.demo-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.demo-grid{grid-template-columns:1fr 1fr;gap:13px}.demo-tile{padding:15px}.demo-tile>img{height:130px;margin-bottom:15px}.demo-tile>span{font-size:9px;gap:5px}.demo-tile h3{font-size:18px;margin-block:12px 8px}.demo-tile p{font-size:12px}}
+@media(max-width:400px){.demo-grid{grid-template-columns:1fr}.demo-tile>img{height:190px}.demo-tile h3{font-size:22px}}

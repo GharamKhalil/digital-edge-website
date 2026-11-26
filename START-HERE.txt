@@ -1,0 +1,2 @@
+افتحي README-AR.md ثم docs/EDITING-GUIDE-AR.md.
+لا تعيدي تثبيت المكتبات عند كل تعديل.

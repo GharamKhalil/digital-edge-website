@@ -1,0 +1,3 @@
+// محتوى الرئيسية فقط. يمكن تعديل النص العربي والإنجليزي هنا.
+export { serviceGroups as expertiseGroups } from '../../content/service-groups';
+export const homeGoals = [['أبدأ بفكرة جديدة', 'Start a new idea', 'نرتّب احتياجك ونحدّد نسخة أولى تناسب مشروعك.', 'Shape the need and define a practical first version.', '/project-builder'], ['أطوّر موقعًا أو تطبيقًا', 'Improve a website or app', 'نراجع التجربة الحالية ونحدّد فرص التحسين.', 'Review the current experience and identify improvements.', '/services/websites'], ['أنظّم عملي وأؤتمته', 'Organize and automate', 'نربط البيانات والإجراءات لتقليل المتابعة اليدوية.', 'Connect data and processes to reduce manual follow-up.', '/services/automation-ai']];

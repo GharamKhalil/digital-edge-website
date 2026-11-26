@@ -1,0 +1,19 @@
+/* features/process/Process.css — identity: config/brand.ts */
+.process-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:65px}
+.process-tabs{display:flex;flex-direction:column;gap:12px}
+.process-tabs>button{display:flex;gap:20px;align-items:center;text-align:start;padding:24px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.process-tabs>button>span:first-child{color:var(--muted);font:500 12px var(--font-en)}
+.process-tabs>button>span:last-child{margin-inline-start:auto}
+.process-tabs>button.active{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.process-tabs>button.active>span{color:var(--accent)}
+.process-detail{border:1px solid var(--border);border-radius:var(--radius);padding:45px;position:relative;overflow:hidden}
+.huge-number{font:800 180px var(--font-en);color:var(--surface);position:absolute;inset-inline-end:20px;top:0;z-index:-1}
+.process-detail>h2{margin-bottom:20px}
+.process-detail>h3{font-size:18px;margin-top:30px}
+.process-detail>p{font-size:16px;margin-top:12px}
+.delivery-example{display:flex;align-items:center;gap:20px;background:var(--surface);padding:25px;border-radius:12px;margin:30px 0}
+.delivery-example>svg{color:var(--accent);flex-shrink:0}
+.delivery-example>svg:last-child{margin-inline-start:auto}
+.delivery-example small{font-size:10px;color:var(--muted)}
+.delivery-example h3{font-size:18px;margin-top:7px}
+@media(max-width:760px){.process-layout{grid-template-columns:1fr;gap:28px}.process-tabs>button{padding:20px}.process-detail{padding:28px}.process-detail h2{font-size:30px}.process-detail p{font-size:15px}}

@@ -1,0 +1,11 @@
+/* features/demos/widgets/ContentDemo.css — identity: config/brand.ts */
+.content-days{display:flex;gap:7px}
+.content-days button{padding:12px;flex:1;border:1px solid var(--border);border-radius:9px;background:var(--panel);font-size:13px}
+.content-days button.active{border-color:var(--accent);background:var(--surface)}
+.content-preview{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:25px}
+.mock-social{padding:30px;background:var(--navy);color:var(--white);border-radius:12px;aspect-ratio:1;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.mock-social small{font:600 9px var(--font-en);letter-spacing:1px;z-index:1}
+.mock-social h3{font-size:36px;max-width:70%;position:relative;z-index:1}
+.abstract-shape{position:absolute;width:80%;height:80%;background:var(--accent);bottom:-40%;inset-inline-end:-10%;border-radius:25px;transform:rotate(-25deg)}
+.content-preview p{font-size:14px;margin:15px 0}
+@media(max-width:760px){.content-days{gap:4px}.content-days button{font-size:10px;padding:10px 4px}.content-preview{grid-template-columns:1fr;gap:25px}.mock-social{max-width:350px;width:100%;margin:auto}.mock-social h3{font-size:34px}}
