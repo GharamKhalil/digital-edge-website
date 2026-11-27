@@ -145,7 +145,7 @@ export function AboutPage() {
     const el = scroller.current; if (!el) return;
     const fn = () => { const r = sec.current?.getBoundingClientRect(); if (!r) return; const p = 1 - (r.top + r.height * .3) / innerHeight; about.setProgress?.(Math.max(0, Math.min(1, p))); };
     el.addEventListener('scroll', fn, { passive: true }); fn(); return () => el.removeEventListener('scroll', fn);
-  }, [scroller]);
+  }, [scroller, about]);
   const principles: Record<string, [string, string, string, string]> = {
     podium: ['القاعدة الحجرية', 'Stone podium', 'ترسيخ المبنى بالأرض بخامة محلية تقلل الصيانة وتعكس الحرارة.', 'Grounds the building in a local material that reduces maintenance and reflects heat.'],
     courtyard: ['الفناء الداخلي', 'Courtyard', 'قلب المنزل: تهوية طبيعية وخصوصية وضوء غير مباشر.', 'The heart of the home: natural ventilation, privacy and indirect light.'],
@@ -359,6 +359,9 @@ export function UnitsPage() {
 }
 
 // ── Unit details with explodable villa ─────────────────────────────────────
+function useVillaBuild(handle:VillaHandle,onRoom:(room:string|null)=>void,projectId:string){
+  return useMemo(()=>villaScene(handle,onRoom,(projectById(projectId)??projects[0]).palette),[handle,onRoom,projectId]);
+}
 export function UnitPage({ id }: { id?: string }) {
   const { t, l, lang, go, fav, toggleFav, compare, toggleCompare } = useAbaad();
   const u = unitById(id || '');
@@ -369,7 +372,8 @@ export function UnitPage({ id }: { id?: string }) {
   const [hidden, setHidden] = useState<number[]>([]);
   const [view, setView] = useState<'3d' | 'plan'>('3d');
   const p = u ? projectById(u.project)! : projects[0];
-  const build = useMemo(() => villaScene(h, setRoom, p.palette), [p.palette, h]);
+  const projectId = u?.project ?? projects[0].id;
+  const build = useVillaBuild(h,setRoom,projectId);
   if (!u) return <section className="ab-section ab-empty"><h2>{t('الوحدة غير موجودة', 'Unit not found')}</h2><button className="ab-btn" onClick={() => go('units')}>{t('كل الوحدات', 'All units')}</button></section>;
   const r = villaRooms.find(x => x.id === room);
   return <section className="ab-section ab-page">

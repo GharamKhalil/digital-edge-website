@@ -4,7 +4,7 @@ import { Save } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useSite } from '../../components/site';
-import { services } from '../../content/services';
+import { services, portfolioServices } from '../../content/access';
 import type { Project } from '../../lib/types';
 import { demoMeta } from '../demos/demoMeta';
 export function ProjectEditor({ initial }: {
@@ -142,6 +142,7 @@ export function ProjectEditor({ initial }: {
           {services.map(s => <option value={s.slug} key={s.slug}>
             {t(s.ar, s.en)}
           </option>)}
+          {portfolioServices.filter(s=>!services.some(item=>item.slug===s.slug)).map(s=><option value={s.slug} key={s.slug}>{t(s.name.ar,s.name.en)}</option>)}
         </select>
       </label>
       <label>

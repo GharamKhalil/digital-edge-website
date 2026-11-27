@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import postcss from 'postcss';
 const css=postcss.parse(fs.readFileSync('features/home/middle/HomeMiddle.css','utf8'));
-test('hero, footer, robot, header and their original styles match the pre-edit baseline',()=>{
+// البصمة تثبت الحالة المراجعة الحالية؛ اختبارات التفاعل تكمل مقارنة الملفات الثابتة.
+test('hero, footer, robot, header and their styles match the reviewed baseline',()=>{
  const baseline=JSON.parse(fs.readFileSync('scripts/fixtures/preserved-shell.json','utf8').replace(/^\uFEFF/,''));assert.ok(Object.keys(baseline).length>=14);
  for(const [file,hash] of Object.entries(baseline))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').toUpperCase(),hash,file+' changed');
  const home=fs.readFileSync('features/home/Home.tsx','utf8');assert.ok(home.indexOf('<Hero />')<home.indexOf('<HomeMiddle>'));assert.ok(!home.slice(home.indexOf('<HomeMiddle>'),home.indexOf('</HomeMiddle>')).includes('<Hero'));

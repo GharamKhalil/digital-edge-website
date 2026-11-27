@@ -3,16 +3,15 @@ import {notFound} from 'next/navigation';
 import {Site} from '../../../components/site';
 import {ProjectDetail} from '../../../features/work/ProjectDetail';
 import {PortfolioProjectPage} from '../../../features/portfolio/PortfolioPages';
-import {portfolioProjectBySlug} from '../../../content/portfolio/projects';
+import {portfolioProjects,resolvePublicProject} from '../../../content/access';
 import {listProjects} from '../../../lib/server';
 
 export const dynamic='force-dynamic';
 
 export default async function Page({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
-  // Portfolio registry projects first (content/portfolio), then admin/DB projects.
-  if(portfolioProjectBySlug(slug))return <Suspense><Site><PortfolioProjectPage slug={slug}/></Site></Suspense>;
-  const project=(await listProjects()).find(project=>project.slug===slug);
-  if(!project)notFound();
-  return <Suspense><Site><ProjectDetail project={project}/></Site></Suspense>;
+  const result=resolvePublicProject(slug,await listProjects(),portfolioProjects);
+  if(!result)notFound();
+  if(result.source==='portfolio')return <Suspense><Site><PortfolioProjectPage slug={slug}/></Site></Suspense>;
+  return <Suspense><Site><ProjectDetail project={result.project}/></Site></Suspense>;
 }

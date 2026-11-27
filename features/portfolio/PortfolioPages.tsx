@@ -2,15 +2,15 @@
 // Service pages (/services/<slug>), project pages (/work/<slug>) and the portfolio index,
 // all generated from content/portfolio — no per-project page code.
 import Link from 'next/link';
-import { Check, ExternalLink, Info, Play, Send } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Check, Info, Play, Send } from 'lucide-react';
+import { useState } from 'react';
 import { CTA, Eyebrow, Icon, useSite } from '../../shared/site/Site';
 import { InquiryForm } from '../contact/InquiryForm';
-import { portfolioServiceBySlug, portfolioServices } from '../../content/portfolio/services';
-import { portfolioProjects, projectsForService } from '../../content/portfolio/projects';
+import { portfolioServiceBySlug, portfolioServices, portfolioProjects, projectsForService } from '../../content/access';
+import type {Project} from '../../lib/types';
+import {RelatedManagedProjects} from './RelatedManagedProjects';
 import type { PortfolioProject, ProjectStatus, ProjectType } from '../../content/portfolio/types';
 import { ProjectPoster } from './ProjectPoster';
-import './Portfolio.css';
 
 export const statusLabel: Record<ProjectStatus, [string, string]> = {
   live: ['تجربة مباشرة متاحة', 'Live demo available'],
@@ -27,7 +27,7 @@ export function ProjectActions({ project: p, compact = false }: { project: Portf
   const live = p.status === 'live' && p.demo;
   return <div className={'pf-actions ' + (compact ? 'pf-compact' : '')}>
     {live && <Link className="btn" href={href('/demos/' + p.slug)}><Play size={16} />{t('جرّب المشروع', 'Try the project')}</Link>}
-    <Link className="btn secondary" href={href('/work/' + p.slug)}>{t('تفاصيل المشروع', 'Project details')}</Link>
+    <Link className="btn secondary" href={href('/work/concepts/' + p.slug)}>{t('تفاصيل المشروع', 'Project details')}</Link>
     <Link className="pf-link" href={href(`/project-builder?reference=${p.slug}&service=${p.service}`)}><Send size={15} />{t('اطلب مشروعًا مشابهًا', 'Request a similar project')}</Link>
   </div>;
 }
@@ -37,7 +37,7 @@ function StatusBadge({ status }: { status: ProjectStatus }) {
   return <span className={'pf-status ' + status}><i />{t(...statusLabel[status])}</span>;
 }
 
-export function PortfolioServicePage({ slug }: { slug: string }) {
+export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: string; managedProjects?:Project[] }) {
   const s = portfolioServiceBySlug(slug)!;
   const { t, lang, href } = useSite();
   const projects = projectsForService(slug);
@@ -86,7 +86,7 @@ export function PortfolioServicePage({ slug }: { slug: string }) {
         <p>{t('نماذج تطبيقية من تطوير الشركة ببيانات تجريبية، وليست أعمالًا منفذة لعملاء حقيقيين.', 'Concepts built by our team with sample data — not commissioned client work.')}</p></div></div>
       <div className="pf-project-rows">
         {projects.map((p, i) => <article key={p.id} className={'pf-project-row ' + (i % 2 ? 'flip' : '')}>
-          <Link href={href('/work/' + p.slug)} className="pf-row-visual" aria-label={p.name[lang]}><ProjectPoster project={p} lang={lang} large /></Link>
+          <Link href={href('/work/concepts/' + p.slug)} className="pf-row-visual" aria-label={p.name[lang]}><ProjectPoster project={p} lang={lang} large /></Link>
           <div className="pf-row-body">
             <div className="pf-row-meta"><span>{String(p.number).padStart(2, '0')}</span><span>{t(...typeLabel[p.type])}</span><span>{p.sector[lang]}</span></div>
             <h3>{p.name[lang]} <small dir="ltr">{lang === 'ar' ? p.name.en : p.name.ar}</small></h3>
@@ -100,6 +100,7 @@ export function PortfolioServicePage({ slug }: { slug: string }) {
       </div>
     </section>
 
+    <RelatedManagedProjects slug={slug} projects={managedProjects}/>
     <section className="container section pf-other">
       <Eyebrow>{t('خدمات أخرى', 'OTHER SERVICES')}</Eyebrow>
       <div className="pf-service-links">{portfolioServices.filter(x => x.slug !== slug).map(x => <Link key={x.slug} href={href('/services/' + x.slug)}><Icon name={x.icon} size={17} />{x.name[lang]}</Link>)}</div>
@@ -149,50 +150,10 @@ export function PortfolioProjectPage({ slug }: { slug: string }) {
         ? t('هذا نموذج تطبيقي من تطوير الشركة ببيانات تجريبية. لا تُرسل أي مدفوعات أو رسائل أو طلبات حقيقية من داخل التجربة، وتُحفظ بياناتك التجريبية في متصفحك فقط.', 'A concept built by our team with sample data. No real payments, messages or orders are sent; demo data stays in your browser only.')
         : t('هذا المشروع مسجّل في خطة التنفيذ ولم تُطلق تجربته المباشرة بعد. يمكنك طلب مشروع مشابه ومناقشة تفاصيله مع الفريق.', 'This project is on the build roadmap and its live demo is not released yet. You can still request a similar project.')}</p>
       <Eyebrow>{t('مشاريع أخرى في الخدمة نفسها', 'MORE IN THIS SERVICE')}</Eyebrow>
-      <div className="pf-siblings">{siblings.map(x => <Link key={x.id} href={href('/work/' + x.slug)} className="pf-sibling"><ProjectPoster project={x} lang={lang} /><b>{x.name[lang]}</b><StatusBadge status={x.status} /></Link>)}</div>
+      <div className="pf-siblings">{siblings.map(x => <Link key={x.id} href={href('/work/concepts/' + x.slug)} className="pf-sibling"><ProjectPoster project={x} lang={lang} /><b>{x.name[lang]}</b><StatusBadge status={x.status} /></Link>)}</div>
     </section>
     <CTA />
   </div>;
-}
-
-/** Scroll-driven showcase: the visual switches service as the visitor scrolls, previewing its 3 projects. */
-export function PortfolioShowcase() {
-  const { t, lang, href } = useSite();
-  const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLElement | null)[]>([]);
-  useEffect(() => {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index)); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    refs.current.forEach(el => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
-  const s = portfolioServices[active];
-  const projects = projectsForService(s.slug);
-  return <section className="pf-showcase" aria-labelledby="pf-showcase-title">
-    <div className="container">
-      <div className="section-heading"><div><Eyebrow>{t('11 خدمة · 33 مشروعًا تفاعليًا', '11 SERVICES · 33 INTERACTIVE PROJECTS')}</Eyebrow>
-        <h2 id="pf-showcase-title">{t('معرض حي لما نبنيه.', 'A living gallery of what we build.')}</h2>
-        <p>{t('مرّر لاستعراض الخدمات؛ لكل خدمة ثلاثة مشاريع تطبيقية مستقلة بهوية خاصة.', 'Scroll through the services; each has three independent applied projects with their own identity.')}</p></div></div>
-      <div className="pf-showcase-grid">
-        <ol className="pf-showcase-list">
-          {portfolioServices.map((x, i) => <li key={x.slug} ref={el => { refs.current[i] = el; }} data-index={i} className={i === active ? 'active' : ''}>
-            <Link href={href('/services/' + x.slug)}><span>{String(x.order).padStart(2, '0')}</span><div><b>{x.name[lang]}</b><small>{x.tagline[lang]}</small></div></Link>
-          </li>)}
-        </ol>
-        <div className="pf-showcase-stage" style={{ '--svc': s.accent } as React.CSSProperties}>
-          <div className="pf-showcase-sticky">
-            <div key={s.slug} className="pf-showcase-cards">
-              {projects.map((p, i) => <Link key={p.id} href={href('/work/' + p.slug)} className={'pf-showcase-card c' + i}>
-                <ProjectPoster project={p} lang={lang} /><span><b>{p.name[lang]}</b>{p.status === 'live' && <em><Play size={11} />{t('مباشر', 'Live')}</em>}</span>
-              </Link>)}
-            </div>
-            <Link className="btn" href={href('/services/' + s.slug)}>{s.name[lang]}<ExternalLink size={15} /></Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>;
 }
 
 /** Portfolio grouped by service, used at the top of /work. */
@@ -207,7 +168,7 @@ export function PortfolioIndex() {
       if (!list.length) return null;
       return <div key={s.slug} className="pf-index-group">
         <Link href={href('/services/' + s.slug)} className="pf-index-head"><span>{String(s.order).padStart(2, '0')}</span>{s.name[lang]}</Link>
-        <div className="pf-siblings">{list.map(p => <Link key={p.id} href={href('/work/' + p.slug)} className="pf-sibling"><ProjectPoster project={p} lang={lang} /><b>{p.name[lang]}</b><small>{p.sector[lang]}</small><StatusBadge status={p.status} /></Link>)}</div>
+        <div className="pf-siblings">{list.map(p => <Link key={p.id} href={href('/work/concepts/' + p.slug)} className="pf-sibling"><ProjectPoster project={p} lang={lang} /><b>{p.name[lang]}</b><small>{p.sector[lang]}</small><StatusBadge status={p.status} /></Link>)}</div>
       </div>;
     })}
   </section>;

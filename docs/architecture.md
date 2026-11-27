@@ -1,7 +1,23 @@
-# Architecture
+# معمارية المشروع — المرحلة الأولى
 
-App Router routes in app/ compose domain components in features/. Site shell provides Arabic/English selection and layout. Design tokens in config/brand.ts are emitted as CSS variables. Generated raster assets are optimized to alpha WebP under public/assets.
+## ما يعمل حاليًا
 
-Server APIs validate and persist inquiries, projects and files. D1 schema and migrations are tracked. Admin mutations check platform identity against the single enrolled owner in D1. Public requests never read private inquiries or private files. Writes check origin and validate inputs. Inquiry intake limits submissions and checks file signatures. Protected content is marked no-store/noindex.
+- `app/` يستخدم App Router ويجمع صفحات `features/`؛ التشغيل والبناء يستخدمان vinext وVite وCloudflare Workers كما في `scripts/run-framework.mjs` و`vite.config.ts`، مع اعتماد Next وReact في المشروع.
+- القشرة واللغة والمظهر في `shared/site/`؛ النصوص موزعة بين `content/` وملفات محتوى الميزات وبعض المكونات. `config/brand.ts` ينتج متغيرات CSS للوضعين، وهو أساس قائم وليس نظام تصميم مكتملًا.
+- `app/api/` يضم الاستفسارات والمشاريع والوسائط والمساعد وتسجيل المالك. `lib/server.ts` يقرأ المشاريع الثابتة وD1، و`db/schema.ts` يعرف الجداول؛ التخزين R2 للوسائط. `drizzle/` للهجرات. لم تُغيّر الجداول أو البيانات في هذه المرحلة.
+- المصادقة في `app/chatgpt-auth.ts` تعتمد ترويسات هوية توفرها منصة الاستضافة، و`isAdmin` يطابق المستخدم بمالك D1. لا تعد هذه الترويسات موثوقة عند نشر التطبيق مباشرة دون بوابة مصادقة تمنع انتحالها. تفعيل `ALLOW_OWNER_BOOTSTRAP` مخصص للتهيئة الأولية الخاصة فقط ويجب تعطيله قبل إتاحة الموقع للعامة.
+- المساعد الحالي يعتمد معرفة محلية في `features/assistant/knowledge.ts` وله تحديد معدل داخل العملية؛ ليس ضمانًا موزعًا بين نسخ الخادم.
 
-Private initial site enrollment is an explicit owner action and must be disabled before public access. Contact channels are intentionally empty until supplied; the inquiry form works independently.
+## حدود مصدر المحتوى الحالي
+
+`content/access.ts` يوفر واجهة قراءة وعقودًا تميز بين مشروع الإدارة والنموذج التجريبي، ويطبق دمج العينات وسجلات D1 وقواعد أولوية الروابط. تعرض الرئيسية والخدمات المعنية السجلات المنشورة المطابقة للتصنيف، وفق السياسة والقيود في `CONTENT-ARCHITECTURE.md`. لا تزال هذه واجهة انتقالية فوق مصادر متعددة، وليست مصدر تخزين أو ترجمة موحدًا بالكامل.
+
+للتوحيد لاحقًا يلزم جرد المعرفات والروابط والعلاقات بين الخدمة والمشروع والوسائط والترجمات وحالات النشر، ثم نموذج موحد وطبقة قراءة وانتقال متوافق مع الروابط واختبارات وترحيل محلي قابل للمراجعة قبل أي تغيير في الإنتاج. لا تحذف السجلات التجريبية أو تفترض أن جميع أنواع البيانات الحالية متطابقة.
+
+## الاتجاه اللاحق
+
+الخدمات المعتمدة المستهدفة: تطوير المواقع وتطبيقات الويب؛ تطبيقات الجوال؛ المتاجر الإلكترونية؛ الأنظمة ولوحات التحكم؛ UI/UX والهوية؛ الأتمتة والذكاء الاصطناعي؛ التسويق والتواصل الاجتماعي؛ تشغيل المتاجر. السجلات الحالية ومساراتها لم تُستبدل أو تُدمج في هذه المرحلة. يجب تحديد ربط الخدمات والقطاعات القديمة بها قبل تغيير المحتوى.
+
+`animations/motion-tokens.ts` إعداد مقترح للحركة المستقبلية فقط؛ لا يستخدمه العرض الحالي ولم تُضف GSAP. ضع الحركة الجديدة في وحدة قابلة للتنظيف، واختبر تقليل الحركة والجوال. لا تغير معرض `PortfolioShowcase` دون اختبار سلوكه البصري ولوحة المفاتيح.
+
+`config/site.ts` يتحقق من `SITE_URL` المقدم في بيئة Cloudflare؛ عند غيابه يستخدم localhost في التطوير فقط، وفي الإنتاج يعيد sitemap حالة 503 ويحذف robots رابط الخريطة. ملفات `.env.example` و`.dev.vars.example` قوالب فقط؛ لا تحفظ أسرارًا فيها. إعداد `wrangler.local.json` محلي ولا يمثل إعداد إنتاج جاهزًا.

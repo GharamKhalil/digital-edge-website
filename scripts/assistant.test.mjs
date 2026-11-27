@@ -10,6 +10,7 @@ import {portfolioServices} from '../content/portfolio/services.ts';
 import {createChatLimiter,CHAT_LIMIT,CHAT_WINDOW_MS} from '../features/assistant/rate-limit.ts';
 import * as contract from '../features/assistant/contract.ts';
 import {languageInitScript} from '../shared/site/language.ts';
+import * as body from '../lib/request-body.ts';
 function load(path,imports){const exports={};const js=ts.transpileModule(fs.readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;vm.runInNewContext(js,{exports,require:name=>{assert.ok(name in imports,name);return imports[name]},crypto,Response,TextEncoder,URL});return exports}
 const knowledge=load('features/assistant/knowledge.ts',{'../../content/services':{services},'../../content/faqs':{faqs},'../../content/portfolio/projects':{portfolioProjects},'../../content/portfolio/services':{portfolioServices}});
 test('local replies use actual service content and FAQ without invented quotes',()=>{
@@ -21,7 +22,7 @@ test('local replies use actual service content and FAQ without invented quotes',
 });
 test('portfolio projects and sectors route to their service and live demo',()=>{
  const abaad=knowledge.answerQuestion('أريد موقعًا عقاريًا لفلل','ar');assert.ok(abaad.links.some(l=>l.href==='/demos/abaad-real-estate'));
- const named=knowledge.answerQuestion('Tell me about Smile Clinic','en');assert.ok(named.links.some(l=>l.href==='/work/smile-clinic'));
+ const named=knowledge.answerQuestion('Tell me about Smile Clinic','en');assert.ok(named.links.some(l=>l.href==='/work/concepts/smile-clinic'));
  const planned=knowledge.answerQuestion('ما هو مشروع مذاق؟','ar');assert.ok(!planned.links.some(l=>l.href.startsWith('/demos/')));
 });
 test('autoplay pauses for every blocking state and slide indices wrap',()=>{
@@ -42,7 +43,7 @@ test('chat limiter isolates keys, blocks bursts and resets expired windows',()=>
  assert.equal(limit('one',1).allowed,false);assert.equal(limit('two',1).allowed,true);assert.equal(limit('one',CHAT_WINDOW_MS).allowed,true);
 });
 test('chat route validates origin, UTF8 size, schema and usage limits',async()=>{
- const handler=load('app/api/chat/route.ts',{'../../../features/assistant/contract':contract,'../../../features/assistant/knowledge':knowledge,'../../../features/assistant/rate-limit':{createChatLimiter},'../../../lib/server':{sameOrigin:req=>!req.headers.get('origin')||req.headers.get('origin')===new URL(req.url).origin,json:(body,status=200)=>Response.json(body,{status})}});
+ const handler=load('app/api/chat/route.ts',{'../../../features/assistant/contract':contract,'../../../features/assistant/knowledge':knowledge,'../../../features/assistant/rate-limit':{createChatLimiter},'../../../lib/request-body':body,'../../../lib/server':{sameOrigin:req=>!req.headers.get('origin')||req.headers.get('origin')===new URL(req.url).origin,json:(data,status=200)=>Response.json(data,{status})}});
  const request=(body,headers={})=>new Request('http://localhost/api/chat',{method:'POST',headers,body:typeof body==='string'?body:JSON.stringify(body)});
  assert.equal((await handler.POST(request({message:'services'},{origin:'https://other.test'}))).status,403);
  for(const body of ['{bad',{message:'x'},{message:'x'.repeat(601)},{message:'services',lang:'fr'},{message:'services',extra:true}])assert.equal((await handler.POST(request(body))).status,400);

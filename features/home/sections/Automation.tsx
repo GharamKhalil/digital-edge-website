@@ -1,9 +1,9 @@
 'use client';
 // Automation: المكون والتفاعل الخاص بالقسم. التنسيق في Automation.css
-import {useSite,Button,Eyebrow} from '../../../shared/site/Site';
+import {useSite, Button, Eyebrow} from '../../../shared/site/Site';
 import {AutomationDemo} from '../../demos/DemoWidgets';
 export default function Automation(){
-const {t,href}=useSite();
+const {t}=useSite();
 return (<section className="studio-automation">
 <div className="container section automation-layout">
 <div>

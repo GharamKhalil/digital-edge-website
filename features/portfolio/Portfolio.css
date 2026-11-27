@@ -102,6 +102,7 @@
 .pf-showcase-card{position:absolute;width:62%;text-decoration:none;color:var(--text);animation:pfIn .7s cubic-bezier(.2,.8,.2,1) both}
 .pf-showcase-card span{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}.pf-showcase-card em{display:inline-flex;gap:4px;align-items:center;font-style:normal;font-size:11px;font-weight:700;color:#167852;background:color-mix(in srgb,#167852 12%,transparent);padding:2px 8px;border-radius:100px}
 .pf-showcase-card.c0{inset-inline-start:0;top:0;z-index:1}.pf-showcase-card.c1{inset-inline-start:38%;top:14%;z-index:2;animation-delay:.08s}.pf-showcase-card.c2{inset-inline-start:12%;top:50%;z-index:3;animation-delay:.16s}
+.pf-showcase-card>img,.pf-managed-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
 @keyframes pfIn{from{opacity:0;transform:translateY(30px) scale(.96)}}
 /* demo shell */
 .demo-shell{position:fixed;inset:0;display:flex;flex-direction:column;background:#0b0f14;z-index:10}

@@ -1,11 +1,11 @@
 'use client';
 // Journey: المكون والتفاعل الخاص بالقسم. التنسيق في Journey.css
-import { Check } from 'lucide-react';
-import { useState } from 'react';
-import { steps } from '../../../content/services';
-import { Button, Eyebrow, useSite } from '../../../shared/site/Site';
+import {Check} from 'lucide-react';
+import {useState} from 'react';
+import {steps} from '../../../content/services';
+import {Button, Eyebrow, useSite} from '../../../shared/site/Site';
 export default function Journey() {
-  const { t, href } = useSite();
+  const { t } = useSite();
   const [phase, setPhase] = useState(0);
   return (<section className="studio-journey">
     <div className="container section">

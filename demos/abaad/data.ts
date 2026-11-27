@@ -7,7 +7,7 @@ export type ProjectId = 'oasis' | 'ufuq' | 'gardens';
 export type EstateProject = {
   id: ProjectId; name: L; city: L; district: L; status: L; statusKey: 'ready' | 'construction' | 'offplan';
   tagline: L; description: L; architecture: L; kinds: Kind[]; facilities: L[]; delivery: string;
-  palette: [string, string, string]; map: { x: number; y: number };
+  palette: readonly [string, string, string]; map: { x: number; y: number };
   hotspots: { id: string; label: L; info: L; pos: [number, number, number] }[];
 };
 

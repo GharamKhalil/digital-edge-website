@@ -21,7 +21,11 @@ export function InquiryForm({ builder }: {
   const [service, setService] = useState(services.some(s => s.slug === params.get('service')) ? params.get('service')! : '');
   const requestedService=params.get('service');
   // يرافق اقتراح أداة الرئيسية العميل إلى النموذج، بما في ذلك التنقل داخل التطبيق.
-  useEffect(()=>{if(services.some(service=>service.slug===requestedService))setService(requestedService!)},[requestedService]);
+  const [previousRequestedService,setPreviousRequestedService]=useState(requestedService);
+  if(previousRequestedService!==requestedService){
+    setPreviousRequestedService(requestedService);
+    if(services.some(item=>item.slug===requestedService))setService(requestedService!);
+  }
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');

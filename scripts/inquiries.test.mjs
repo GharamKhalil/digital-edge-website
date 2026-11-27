@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import {z} from 'zod';
 import * as validation from '../lib/inquiry-validation.ts';
+import * as body from '../lib/request-body.ts';
 
 function route({insert=async()=>{},recent=[],authorized=false,bucket}={}){
  const exports={};
@@ -17,6 +18,7 @@ function route({insert=async()=>{},recent=[],authorized=false,bucket}={}){
   'drizzle-orm':Object.fromEntries(['eq','and','gte','or'].map(key=>[key,()=>null])),
   '../../../lib/server':{isAdmin:async()=>authorized,json:(body,status=200)=>Response.json(body,{status}),sameOrigin:req=>!req.headers.get('origin')||req.headers.get('origin')===new URL(req.url).origin},
   zod:{z},'../../../lib/inquiry-validation':validation,
+  '../../../lib/request-body':body,
  };
  const js=ts.transpileModule(fs.readFileSync(new URL('../app/api/inquiries/route.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
  const context={exports,require:name=>{assert.ok(name in imports,name);return imports[name]},crypto,Response,File,TextEncoder,console:{error:()=>{}}};
@@ -29,6 +31,12 @@ function request(attachment){
  if(attachment)form.set('attachment',attachment);
  return new Request('http://localhost/api/inquiries',{method:'POST',body:form});
 }
+
+test('oversized inquiry body is rejected without trusting its length header',async()=>{
+ const handler=route();
+ const req=new Request('http://localhost/api/inquiries',{method:'POST',headers:{'content-length':'1'},body:'x'.repeat(2200001)});
+ assert.equal((await handler.POST(req)).status,413);
+});
 
 test('POST waits for database insert before returning a persisted receipt',async()=>{
  let release,inserted;

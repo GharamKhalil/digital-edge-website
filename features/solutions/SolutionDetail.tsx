@@ -1,9 +1,9 @@
 // features/solutions/SolutionDetail.tsx — واجهة مستقلة؛ المحتوى داخل هذا الملف والتنسيق بجانبه.
 'use client';
-import Link from 'next/link';
+
 import {useState} from 'react';
-import {Check,ArrowUpLeft} from 'lucide-react';
-import {useSite,PageHero,SectionHeading,CTA,Button,Eyebrow} from '../../components/site';
+import {Check} from 'lucide-react';
+import {useSite, PageHero, SectionHeading, CTA, Button} from '../../components/site';
 import {solutions} from '../../content/services';
 import {DemoWidget} from '../demos/DemoWidgets';
 

@@ -44,7 +44,7 @@ export function tree(scale = 1, palm = false) {
 }
 
 /** Contemporary Najdi villa massing (used in hero, masterplan and project details). */
-export function villaMass(colors: [string, string, string], floors = 2, scale = 1) {
+export function villaMass(colors: readonly [string, string, string], floors = 2, scale = 1) {
   const g = new THREE.Group();
   const stone = std(colors[0], .85, 0, { map: proceduralTexture('stone', colors[0], '#ffffff', 1) });
   const accent = std(colors[1], .6); const dark = std('#26302C', .3, .2); const glass = std('#9FB8C0', .1, .6, { transparent: true, opacity: .75 });
@@ -61,7 +61,7 @@ export function villaMass(colors: [string, string, string], floors = 2, scale = 
 
 // ── Hero community ───────────────────────────────────────────────────────────
 export type HeroHandle = { setTime?: (t: Time) => void };
-export function heroScene(handle: HeroHandle, palette: [string, string, string]) {
+export function heroScene(handle: HeroHandle, palette: readonly [string, string, string]) {
   return (ctx: StageContext) => {
     const { scene, camera, controls } = ctx;
     const light = makeLighting(ctx, 34); handle.setTime = light.set;
@@ -192,7 +192,7 @@ export function masterplanScene(list: Unit[], handle: MasterHandle, onSelect: (i
 
 // ── Explodable villa ────────────────────────────────────────────────────────
 export type VillaHandle = { setExplode?: (v: number) => void; setRoof?: (on: boolean) => void; setFloor?: (i: number, on: boolean) => void; view?: (v: 'plan' | '3d') => void; highlight?: (id: string | null) => void; reset?: () => void };
-export function villaScene(handle: VillaHandle, onRoom: (id: string | null) => void, palette: [string, string, string]) {
+export function villaScene(handle: VillaHandle, onRoom: (id: string | null) => void, palette: readonly [string, string, string]) {
   return (ctx: StageContext) => {
     const { scene, camera, controls } = ctx;
     const light = makeLighting(ctx, 16); light.set('noon');

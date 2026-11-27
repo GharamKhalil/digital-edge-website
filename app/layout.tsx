@@ -4,6 +4,7 @@ import { themeInitScript } from '../shared/site/theme';
 import { brandThemeCss, brandVars } from '../config/brand';
 import {languageInitScript} from '../shared/site/language';
 import './globals.css';
+import '../features/portfolio/Portfolio.css';
 export const metadata: Metadata = { title: { default: 'DIGITAL EDGE — ديجيتال إيدج | الحلول الرقمية والإبداعية', template: '%s | DIGITAL EDGE' }, description: 'تطوير المواقع والتطبيقات وأنظمة الأعمال، التصميم والتسويق والأتمتة.', icons: { icon: '/assets/digital-edge-logo-vertical.webp' } };
 export default function RootLayout({ children }: {
   children: React.ReactNode;

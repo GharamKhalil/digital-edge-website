@@ -1,14 +1,20 @@
 'use client';
 // يبقى لون الصفحة محددًا قبل hydration؛ الزر يحفظ التفضيل فقط.
-import { useEffect, useState } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { useSite } from './Site';
-import { resolveTheme, THEME_STORAGE_KEY, type Theme } from './theme';
+import { resolveTheme, THEME_STORAGE_KEY } from './theme';
+function subscribeTheme(notify:()=>void){
+  const observer=new MutationObserver(notify);
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  return ()=>observer.disconnect();
+}
+const themeSnapshot=()=>document.documentElement.dataset.theme==='dark'?'dark':'light';
+const serverThemeSnapshot=()=>'light';
 export default function ThemeToggle() {
   const { t } = useSite();
-  const [theme, setTheme] = useState<Theme | null>(null);
+  const theme = useSyncExternalStore(subscribeTheme,themeSnapshot,serverThemeSnapshot);
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const sync = () => {
       let saved: string | null = null;
@@ -19,7 +25,6 @@ export default function ThemeToggle() {
       const next = resolveTheme(saved, media.matches);
       document.documentElement.dataset.theme = next;
       document.documentElement.style.colorScheme = next;
-      setTheme(next);
     };
     media.addEventListener('change', sync);
     window.addEventListener('storage', sync);
@@ -33,7 +38,6 @@ export default function ThemeToggle() {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     }
     catch { }
-    setTheme(next);
   }
   return <button type="button" className="theme-toggle" onClick={toggle} aria-label={theme === 'dark' ? t('تفعيل الوضع الفاتح', 'Use light mode') : t('تفعيل الوضع الداكن', 'Use dark mode')} aria-pressed={theme === 'dark'}>
     <Sun className="theme-sun" size={19} />

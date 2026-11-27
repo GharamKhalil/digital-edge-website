@@ -3,6 +3,7 @@
 import { access, cp, mkdir, rm } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { resolve } from "node:path";
+import { randomBytes } from "node:crypto";
 import type { Plugin } from "vite";
 
 const localUserId = "local_seedy";
@@ -41,6 +42,8 @@ export function sites({ mockAuth = true } = {}): Plugin {
     },
     configureServer(server) {
       if (!mockAuth) return;
+      // Local preview has one synthetic user; bind its cookie to this server process.
+      const localSession = randomBytes(32).toString("hex");
       const secure = Boolean(server.config.server.https);
 
       server.config.logger.info(`Sites local sign-in: ${localEmail}`);
@@ -105,7 +108,7 @@ export function sites({ mockAuth = true } = {}): Plugin {
         const signIn = url.pathname === "/signin-with-chatgpt";
         const signOut = url.pathname === "/signout-with-chatgpt";
         if (!signIn && !signOut) {
-          if (signInCookies.length === 1 && signInCookies[0] === "1") {
+          if (signInCookies.length === 1 && signInCookies[0] === localSession) {
             setHeader(request, "oai-authenticated-user-id", localUserId);
             setHeader(request, "oai-authenticated-user-email", localEmail);
             setHeader(
@@ -163,7 +166,7 @@ export function sites({ mockAuth = true } = {}): Plugin {
         );
         response.setHeader(
           "Set-Cookie",
-          `${localCookieName}=${signIn ? "1" : ""}; Path=/; ${
+          `${localCookieName}=${signIn ? localSession : ""}; Path=/; ${
             signOut ? "Max-Age=0; " : ""
           }HttpOnly; SameSite=Lax${secure ? "; Secure" : ""}`,
         );
@@ -180,7 +183,8 @@ export function sites({ mockAuth = true } = {}): Plugin {
       await rm(outputDirectory, { recursive: true, force: true });
       await mkdir(outputDirectory, { recursive: true });
 
-      await cp(hostingConfig, resolve(outputDirectory, "hosting.json"));
+      // النسخ النظيفة لا تحتوي إعداد المنصة المستبعد من Git.
+      await cp(await exists(hostingConfig) ? hostingConfig : resolve(root, "config", "hosting.local.json"), resolve(outputDirectory, "hosting.json"));
       if (await exists(drizzleSource)) {
         await cp(drizzleSource, resolve(outputDirectory, "drizzle"), {
           recursive: true,

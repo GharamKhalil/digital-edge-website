@@ -47,6 +47,9 @@
     ".vinext",
     ".wrangler",
     ".sites-runtime",
+    "reports",
+    "test-results",
+    "playwright-report",
     "outputs",
     "work"
   ]

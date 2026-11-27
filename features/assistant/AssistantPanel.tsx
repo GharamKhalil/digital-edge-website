@@ -20,7 +20,7 @@ export default function AssistantPanel(){
     const modal=dialog.current;modal?.showModal();
     const previous=document.body.style.overflow;document.body.style.overflow='hidden';
     return()=>{modal?.close();document.body.style.overflow=previous;const target=assistant.returnFocus.current;const fallback=document.querySelector<HTMLButtonElement>('.header-chat');(target?.isConnected?target:fallback)?.focus({preventScroll:true})};
-  },[assistant.open]);
+  },[assistant.open,assistant.returnFocus]);
   useEffect(()=>{
     if(!assistant.open)return;
     if(assistant.mode==='chat')input.current?.focus();

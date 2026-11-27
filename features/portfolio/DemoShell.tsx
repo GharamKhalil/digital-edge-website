@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from 'react';
 import { portfolioProjectBySlug } from '../../content/portfolio/projects';
 import { clearDemo, type DemoLang } from './demoKit';
 import { reactDemos } from './demoRegistry';
-import './Portfolio.css';
 
 export function DemoShell({ slug }: { slug: string }) {
   const project = portfolioProjectBySlug(slug)!;
@@ -46,7 +45,7 @@ export function DemoShell({ slug }: { slug: string }) {
   return <div ref={root} className={'demo-shell ' + (collapsed ? 'bar-collapsed' : '')} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
     <div className="demo-bar" role="toolbar" aria-label={t('شريط التجربة', 'Demo toolbar')}>
       {!collapsed && <>
-        <Link className="demo-bar-brand" href={'/work/' + slug + q}><Back size={15} /><span>DIGITAL EDGE</span></Link>
+        <Link className="demo-bar-brand" href={'/work/concepts/' + slug + q}><Back size={15} /><span>DIGITAL EDGE</span></Link>
         <span className="demo-bar-name"><i style={{ background: project.identity.colors[2] || project.identity.colors[0] }} />{project.name[lang]}<small>{t('نموذج تطبيقي · بيانات تجريبية', 'Concept demo · sample data')}</small></span>
         <div className="demo-bar-actions">
           <button onClick={() => router.replace(`/demos/${slug}${lang === 'ar' ? '?lang=en' : ''}`)} aria-label={t('تبديل اللغة', 'Switch language')}><Languages size={15} /><span>{lang === 'ar' ? 'EN' : 'ع'}</span></button>

@@ -19,6 +19,10 @@ next-env.d.ts
 
 # Test output
 /coverage/
+/test-results/
+/playwright-report/
+/reports/phase01/
+/lint-report.json
 
 # Package-manager logs
 npm-debug.log*

@@ -12,16 +12,17 @@ import WhyEdge from './sections/WhyEdge';
 import Technologies from './sections/Technologies';
 import ServiceFinder from './finder/ServiceFinder';
 import HomeMiddle from './middle/HomeMiddle';
-import { PortfolioShowcase } from '../portfolio/PortfolioPages';
+import { PortfolioShowcase } from '../portfolio/PortfolioShowcase';
 import ServiceGallery from './middle/ServiceGallery';
-export default function Home({ projects }: {
+export default function Home({ projects, managedProjects }: {
   projects: Project[];
+  managedProjects: Project[];
 }) {
   return <>
     <Hero />
     <HomeMiddle>
     <CompanyIntro />
-    <PortfolioShowcase />
+    <PortfolioShowcase managedProjects={managedProjects} />
     <ServicesPreview />
     <ServiceFinder />
     <FeaturedWork projects={projects} />

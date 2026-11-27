@@ -1,2 +1,3 @@
 # Localhost development only.
-ALLOW_OWNER_BOOTSTRAP=true
+ALLOW_OWNER_BOOTSTRAP=false
+# SITE_URL=http://localhost:5173

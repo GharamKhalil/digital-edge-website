@@ -1,11 +1,11 @@
 'use client';
 // Goals: المكون والتفاعل الخاص بالقسم. التنسيق في Goals.css
 import {useState} from 'react';
-import {Check,Plus} from 'lucide-react';
-import {useSite,Button,Eyebrow} from '../../../shared/site/Site';
+import {Check, Plus} from 'lucide-react';
+import {useSite, Button, Eyebrow} from '../../../shared/site/Site';
 import {homeGoals as goals} from '../content';
 export default function Goals(){
-const {t,href}=useSite();
+const {t}=useSite();
 const [goal,setGoal]=useState(0);
 return (<section className="container section studio-goals">
 <div>

@@ -19,7 +19,9 @@ export default function Header(){
   const [open,setOpen]=useState(false);const [mega,setMega]=useState(false);const [mobileServices,setMobileServices]=useState(false);
   const toggle=useRef<HTMLButtonElement>(null);const servicesToggle=useRef<HTMLButtonElement>(null);const mobileToggle=useRef<HTMLButtonElement>(null);const root=useRef<HTMLElement>(null);
   function close(){setOpen(false);setMega(false);setMobileServices(false);setContactOpen(false)}
-  useEffect(close,[path,search]);
+  const route=path+'?'+search;
+  const [previousRoute,setPreviousRoute]=useState(route);
+  if(previousRoute!==route){setPreviousRoute(route);close()}
   useEffect(()=>{
     if(!open&&!mega)return;
     function key(event:KeyboardEvent){
@@ -55,7 +57,7 @@ export default function Header(){
         <Link className="me-language" href={path+'?'+language.toString()} aria-label={t('Switch to English','التبديل إلى العربية')}><Globe size={18}/><span>{lang==='ar'?'EN':'ع'}</span></Link>
         <ThemeToggle/>
         <button ref={contactTrigger} className="header-chat" type="button" aria-haspopup="dialog" aria-controls="contact-options" aria-expanded={contactOpen} onClick={()=>{setOpen(false);setMega(false);setMobileServices(false);setContactOpen(!contactOpen)}} aria-label={t('وسائل التواصل','Contact channels')}><MessageCircle size={21}/></button>
-        {contactOpen&&<ContactPopover onClose={closeContact} trigger={contactTrigger.current}/>}
+        {contactOpen&&<ContactPopover onClose={closeContact} trigger={contactTrigger}/>}
         <Link className="me-project" href={href('/project-builder')}>{t('ابدأ مشروعك','Start a project')}</Link>
         <button ref={toggle} type="button" className="me-menu-toggle" onClick={()=>{setOpen(!open);setMega(false)}} aria-expanded={open} aria-controls="me-mobile-navigation" aria-label={open?t('إغلاق القائمة','Close menu'):t('فتح القائمة','Open menu')}>{open?<X size={23}/>:<Menu size={23}/>}</button>
       </div>

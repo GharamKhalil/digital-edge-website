@@ -21,7 +21,7 @@ const content=load('features/home/slider/content.ts',{'../../../content/services
 const jsx=(type,props)=>({type,props:props||{}});
 const runtime={jsx,jsxs:jsx,Fragment:'fragment'};
 function elements(node){return Array.isArray(node)?node.flatMap(elements):node&&typeof node==='object'?[node,...elements(node.props.children)]:[]}
-const site={useSite:()=>({t:(ar,en)=>ar,lang:'ar',href:path=>path}),Button:'Button'};
+const site={useSite:()=>({t:ar=>ar,lang:'ar',href:path=>path}),Button:'Button'};
 function hooks(){
  let slots=[],index=0,dirty=false,Component,tree,pending=[];
  const api={
@@ -88,7 +88,7 @@ test('contact panel handles Escape, outside pointer, close and direct link activ
   const h=hooks(),document=new EventTarget();let closed=0,focused=0,opened;
   const trigger={focus:()=>focused++,contains:()=>false};
   const panel=load('shared/site/ContactPopover.tsx',{'react':h.api,'react/jsx-runtime':runtime,'lucide-react':{},'../../config/contact':contactConfig,'./Site':site,'../../features/assistant/AssistantProvider':{useAssistant:()=>({openChat:target=>opened=target})},'./ContactIcon':{default:'ContactIcon'}},{document}).default;
-  const tree=h.mount(()=>panel({onClose:()=>closed++,trigger}));
+  const tree=h.mount(()=>panel({onClose:()=>closed++,trigger:{current:trigger}}));
   const options=elements(tree).filter(node=>node.type==='a');assert.equal(options.length,3);assert.ok(!elements(tree).some(node=>node.props.name==='assistant'));
   for(const option of options){assert.ok(option.props['aria-label']);assert.equal(option.props.title,option.props['aria-label']);assert.ok(elements(option).some(node=>node.props.className==='contact-tooltip'))}
   if(action==='escape'){const event=new Event('keydown');Object.defineProperty(event,'key',{value:'Escape'});document.dispatchEvent(event)}
@@ -135,7 +135,7 @@ test('portrait gallery expands selected service and offers its real details link
 });
 test('middle accordion toggles a labelled, inert answer panel',()=>{
  const h=hooks();const Accordion=load('features/home/middle/MiddleAccordion.tsx',{'react':h.api,'react/jsx-runtime':runtime,'lucide-react':{}}).default;
- h.mount(()=>Accordion({items:[{q:'One?',a:'Answer one'},{q:'Two?',a:'Answer two'}]}));let buttons=elements(h.tree).filter(node=>node.type==='button');assert.equal(buttons[0].props['aria-expanded'],true);
+ h.mount(()=>Accordion({idPrefix:'test-faq',items:[{q:'One?',a:'Answer one'},{q:'Two?',a:'Answer two'}]}));let buttons=elements(h.tree).filter(node=>node.type==='button');assert.equal(buttons[0].props.id,'test-faq-question-0');assert.equal(buttons[0].props['aria-expanded'],true);
  buttons[1].props.onClick();h.flush();let regions=elements(h.tree).filter(node=>node.props.role==='region');assert.equal(regions[0].props.inert,true);assert.equal(regions[1].props.inert,false);assert.equal(regions[1].props['aria-labelledby'],buttons[1].props.id);
  elements(h.tree).filter(node=>node.type==='button')[1].props.onClick();h.flush();assert.ok(elements(h.tree).filter(node=>node.props.role==='region').every(node=>node.props.inert));h.unmount();
 });

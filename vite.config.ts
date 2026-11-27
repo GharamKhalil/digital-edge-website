@@ -1,6 +1,6 @@
 import vinext from "vinext";
 import { defineConfig } from "vite";
-import hostingConfig from "./.openai/hosting.json";
+import { readFileSync, existsSync } from "node:fs";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 import { sites } from "./scripts/vite/sites-vite-plugin";
@@ -9,7 +9,9 @@ import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
-const { d1, r2 } = hostingConfig;
+// تستخدم النسخة الجديدة روابط محلية فقط حتى توفر المنصة إعداداتها الخاصة.
+const hostingPath = existsSync(".openai/hosting.json") ? ".openai/hosting.json" : "config/hosting.local.json";
+const { d1, r2 } = JSON.parse(readFileSync(hostingPath, "utf8")) as { d1?: string; r2?: string };
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
@@ -44,6 +46,10 @@ export default defineConfig(async ({ command }) => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    // Keep Vinext's navigation module namespace intact when it is dynamically imported by Link.
+    build: { rolldownOptions: { output: { codeSplitting: { groups: [
+      { name: 'vinext-navigation', test: /vinext[\\/]dist[\\/]shims[\\/]navigation\.js/ },
+    ] } } } },
     server: {
       ...(managedLinux
         ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] }

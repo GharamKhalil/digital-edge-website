@@ -1,16 +1,16 @@
 'use client';
 // ExperienceLab: المكون والتفاعل الخاص بالقسم. التنسيق في ExperienceLab.css
-import { MousePointer2 } from 'lucide-react';
+import {MousePointer2} from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useNearViewport } from '../../../shared/hooks/useNearViewport';
-import { Button, Eyebrow, useSite } from '../../../shared/site/Site';
+import {useNearViewport} from '../../../shared/hooks/useNearViewport';
+import {Button, Eyebrow, useSite} from '../../../shared/site/Site';
 const DigitalScene = dynamic(() => import('../../../shared/three/DigitalScene'), {
   ssr: false, loading: () => <div className="three-loading">
     <img src="/assets/hero.webp" alt="" />
   </div>
 });
 export default function ExperienceLab() {
-  const { t, href } = useSite();
+  const { t } = useSite();
   const { ref, ready } = useNearViewport();
   return (<section className="container section studio-lab-section">
     <div className="lab-heading">
