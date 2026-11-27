@@ -11,6 +11,8 @@
 6. نسخة نظيفة: `node scripts/fresh-check.mjs` ينشئ `git clone` لآخر commit ويشغله بقوالب البيئة فقط. رمز الخروج 0 نجاح من أول تشغيل، 2 نجاح بعد إعادة تشغيل واحدة، 1 فشل (`TECH-DEBT.md` البند 5). يحتاج المنفذ 5185 خاليًا وذاكرة كافية؛ أغلق التطبيقات الثقيلة قبل تشغيله.
 7. **تحذير عند حذف النسخ المعزولة** في `reports/phase01/` (`fresh-clone-*`, `admin-integration-*`, `runtime-*`): فيها `node_modules` على شكل junction يشير إلى اعتماديات المشروع الحقيقية. احذف الـ junction أولًا بـ `cmd /c rmdir <النسخة>\node_modules` (يحذف الرابط فقط)، ثم احذف بقية النسخة. الحذف المتكرر المباشر قد يتبع الرابط ويمسح `node_modules` الأصلي.
 
+8. نظام التصميم: `node --test scripts/design-tokens.test.mjs` (تباين الرموز والسلالم)، و`npx.cmd playwright test --project=<browser> --workers=1 tests/e2e/design-system.spec.ts` مع خادم التطوير (الصفحة المرجعية `/design-system` لا تعمل في الإنتاج). أول `npm.cmd run build` على جهاز جديد يحتاج إنترنت لتنزيل الخطوط إلى `.vinext/fonts/`.
+
 لا ترسل اختبارات بيانات فعلية إلى العملاء. لا تعتبر إتاحة المسار إثباتًا لاكتمال عمل المكون أو موثوقية إعداد الاستضافة. راجع `PHASE-01-REPORT.md` لنتائج التنفيذ الفعلية والقيود.
 
 اختبار `node --test scripts/content-access.test.mjs scripts/projects-route.test.mjs` يفحص سياسة القراءة ودورة الإدارة بمخزن وهمي، ولا يحل محل تكامل D1 أو اختبار واجهة إدارة مصادق عليها. لالتقاط المرجع البصري شغّل `npm.cmd run test:e2e -- --project=chromium --workers=1 tests/e2e/visual-baseline.spec.ts` والخادم المحلي يعمل؛ لا ترفع اللقطات دون مراجعتها. تشمل اللقطات بوابة الإدارة غير المصادق عليها فقط.

@@ -17,10 +17,13 @@ test('client-side navigation, history, slow network and language switch raise no
       await page.waitForTimeout(120);
     }
     await expect(page).toHaveURL(/\/about/);await expectInteractive(page);
+    // A superseded navigation never commits, so it leaves no history entry (same as Next.js). Build history with
+    // completed navigations first, then traverse it.
     state.step='back and forward';
-    await page.goBack();await expect(page).toHaveURL(/\/faq/);await expect(page.locator('main')).toBeVisible();
+    for(const target of ['/work','/faq']){await page.locator(`.me-desktop-nav a[href^="${target}"]`).first().click();await expect(page).toHaveURL(new RegExp(target));await expect(page.locator('main')).toBeVisible();}
     await page.goBack();await expect(page).toHaveURL(/\/work/);await expect(page.locator('main')).toBeVisible();
-    await page.goForward();await expect(page).toHaveURL(/\/faq/);await expectInteractive(page);
+    await page.goBack();await expect(page).toHaveURL(/\/about/);await expect(page.locator('main')).toBeVisible();
+    await page.goForward();await expect(page).toHaveURL(/\/work/);await expectInteractive(page);
     // Slow network: the first navigation is still waiting for the server when the second one starts.
     state.step='slow network supersede';
     await page.route(/[?&]_rsc=/,async route=>{await new Promise(resolve=>setTimeout(resolve,1500));await route.continue().catch(()=>{})});

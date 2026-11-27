@@ -2,7 +2,7 @@
 .sector-editorial{border-top:1px solid var(--border)}
 .sector-editorial>a{display:grid;grid-template-columns:50px 1fr 1fr 30px;align-items:center;gap:25px;padding:29px 6px;border-bottom:1px solid var(--border);transition:padding var(--motion),background var(--motion)}
 .sector-editorial>a:hover{padding-inline:20px;background:var(--surface)}
-.sector-editorial>a>span{font:500 11px var(--font-en);color:var(--accent)}
+.sector-editorial>a>span{font:500 11px var(--font-en);color:var(--accent-text)}
 .sector-editorial h3{font-size:25px}
 .sector-editorial p{font-size:14px}
 .sector-editorial svg{color:var(--muted)}

@@ -13,7 +13,7 @@ h1{font-size:var(--type-h1);letter-spacing:-.8px}h2{font-size:var(--type-h2);let
 .service-card h3{font-size:22px}.service-card p{font-size:14px}
 .project-visual{background:var(--surface);border-radius:var(--radius);height:300px}.project-visual>img{padding:24px}.project-badge{background:var(--panel);color:var(--text)}.project-open{background:var(--panel);color:var(--text)}
 .project-caption small{font:500 12px var(--font-ar);letter-spacing:0}.en .project-caption small{font-family:var(--font-en)}
-.service-sidebar,.deliverables,.project-info{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
+.project-info{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
 .pills button{background:var(--panel);color:var(--text);font-size:12px;min-height:44px}.pills button.active{background:var(--navy);border-color:var(--accent);color:var(--white)}
 .inquiry-form{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}.inquiry-form label{font-size:14px}.inquiry-form input,.inquiry-form select,.inquiry-form textarea{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--button-radius)}
 .inquiry-form :is(input,select,textarea):focus{background:var(--panel)}.inquiry-form .consent{font-size:12px}.upload-field{background:var(--surface)}

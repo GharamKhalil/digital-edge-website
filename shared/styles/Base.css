@@ -15,7 +15,7 @@ h1{font-size:var(--type-h1);letter-spacing:-1.7px}
 h2{font-size:var(--type-h2);letter-spacing:-1px}
 h3{font-size:var(--type-h3)}
 p{line-height:1.95;color:var(--muted)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:5px}
 ::selection{background:var(--accent);color:var(--navy)}
 .en{font-family:var(--font-en);font-size:15px}
 .en h1{letter-spacing:-2.5px;line-height:1.1}

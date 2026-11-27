@@ -4,7 +4,6 @@
 @import "../shared/site/UI.css";
 @import "../features/home/Hero.css";
 @import "../features/services/Services.css";
-@import "../features/services/ServiceDetail.css"; /* مكوّن ServiceDetail حُذف في المرحلة 02؛ يبقى الملف لأن .deliverables يستخدمها Legal وProcess. يُدمج في نظام التصميم بالمرحلة 03. */
 @import "../features/solutions/Solutions.css";
 @import "../features/solutions/SolutionDetail.css";
 @import "../features/work/Work.css";
@@ -29,6 +28,8 @@
 @import "../features/admin/ProjectEditor.css";
 /* Shared shell and visual system */
 @import "../shared/site/DesignSystem.css";
+@import "../shared/components/design-system.css";
+@import "../features/design-system/DesignSystemReference.css"; /* الصفحة المرجعية الداخلية؛ يُستورد هنا لا من المكوّن (راجع RUNTIME-STABILITY-REPORT.md: استيراد CSS من مكوّن أفسد بناء الإنتاج سابقًا). */
 @import "../shared/site/Header.css";
 @import "../features/home/sections/HomeSections.css";
 @import "../shared/site/Theme.css";
