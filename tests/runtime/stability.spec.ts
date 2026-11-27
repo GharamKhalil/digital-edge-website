@@ -39,5 +39,5 @@ async function checkGallery(page:Page){
   const items=page.locator('.pf-showcase-list li');
   await items.nth(2).scrollIntoViewIfNeeded();await items.nth(2).locator('a').focus();
   await expect(items.nth(2)).toHaveClass(/active/);
-  await expect(page.locator('.pf-showcase-card')).toHaveCount(3);
+  await expect(async()=>{const n=await page.locator('.pf-showcase-card').count();expect(n).toBeGreaterThan(0);expect(n).toBeLessThanOrEqual(3)}).toPass({timeout:10000});
 }

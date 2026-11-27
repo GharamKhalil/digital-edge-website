@@ -6,7 +6,8 @@ import { Check, Info, Play, Send } from 'lucide-react';
 import { useState } from 'react';
 import { CTA, Eyebrow, Icon, useSite } from '../../shared/site/Site';
 import { InquiryForm } from '../contact/InquiryForm';
-import { portfolioServiceBySlug, portfolioServices, portfolioProjects, projectsForService } from '../../content/access';
+import { galleryItemsForService, portfolioServiceBySlug, portfolioServices, portfolioProjects, projectsForService } from '../../content/access';
+import { platformDisclaimer } from '../../content/catalog/services';
 import type {Project} from '../../lib/types';
 import {RelatedManagedProjects} from './RelatedManagedProjects';
 import type { PortfolioProject, ProjectStatus, ProjectType } from '../../content/portfolio/types';
@@ -40,49 +41,68 @@ function StatusBadge({ status }: { status: ProjectStatus }) {
 export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: string; managedProjects?:Project[] }) {
   const s = portfolioServiceBySlug(slug)!;
   const { t, lang, href } = useSite();
-  const projects = projectsForService(slug);
+  const projects = projectsForService(s.id);
+  const stack = galleryItemsForService(s.id, managedProjects);
   return <div className="pf" style={{ '--svc': s.accent } as React.CSSProperties}>
     <section className="pf-svc-hero">
       <div className="container pf-svc-hero-grid">
         <div>
-          <Eyebrow>{t('الخدمة ', 'SERVICE ') + String(s.order).padStart(2, '0') + ' / 11'}</Eyebrow>
+          <Eyebrow>{t('الخدمة ', 'SERVICE ') + String(s.order).padStart(2, '0') + ' / ' + String(portfolioServices.length).padStart(2, '0')}</Eyebrow>
           <h1>{s.name[lang]}</h1>
           <p className="pf-tagline">{s.tagline[lang]}</p>
           <p className="lead">{s.intro[lang]}</p>
           <div className="pf-actions">
-            <a className="btn" href="#projects">{t('استكشف المشاريع الثلاثة', 'Explore the three projects')}</a>
+            {stack.length > 0 && <a className="btn" href="#projects">{t('استكشف الأعمال', 'Explore the work')}</a>}
             <Link className="btn secondary" href={href('/project-builder?service=' + slug)}>{t('اطلب الخدمة', 'Request this service')}</Link>
           </div>
         </div>
         <div className="pf-svc-stack" aria-hidden="true">
-          {projects.map((p, i) => <div key={p.id} className={'pf-stack-item s' + i}><ProjectPoster project={p} lang={lang} /></div>)}
+          {stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
         </div>
       </div>
     </section>
 
     <section className="container section pf-editorial">
-      <div className="pf-col">
+      {s.problems[lang].length > 0 && <div className="pf-col">
         <Eyebrow>{t('المشكلات التي نعالجها', 'PROBLEMS WE SOLVE')}</Eyebrow>
         <ol className="pf-problems">{s.problems[lang].map((x, i) => <li key={x}><span>{String(i + 1).padStart(2, '0')}</span>{x}</li>)}</ol>
-      </div>
+      </div>}
       <div className="pf-col">
-        <Eyebrow>{t('الفئات المستهدفة', 'WHO IT IS FOR')}</Eyebrow>
-        <div className="pf-chips">{s.audiences[lang].map(x => <span key={x}>{x}</span>)}</div>
+        {s.audiences[lang].length > 0 && <><Eyebrow>{t('الفئات المستهدفة', 'WHO IT IS FOR')}</Eyebrow>
+        <div className="pf-chips">{s.audiences[lang].map(x => <span key={x}>{x}</span>)}</div></>}
         <Eyebrow>{t('المميزات', 'CAPABILITIES')}</Eyebrow>
         <ul className="pf-checks">{s.features[lang].map(x => <li key={x}><Check size={17} />{x}</li>)}</ul>
       </div>
     </section>
 
+    {s.solutions.length > 0 && <section className="container section pf-solutions" aria-labelledby="pf-solutions-title">
+      <Eyebrow>{t('حلول ضمن الخدمة', 'SOLUTIONS IN THIS SERVICE')}</Eyebrow>
+      <h2 id="pf-solutions-title" className="sr-only">{t('حلول ضمن الخدمة', 'Solutions in this service')}</h2>
+      <div className="pf-solution-list">{s.solutions.map(solution => <article key={solution.id} id={solution.id} className="pf-solution">
+        <h3>{solution.name[lang]}</h3><p>{solution.summary[lang]}</p>
+        <div className="pf-chips">{solution.modules[lang].map(x => <span key={x}>{x}</span>)}</div>
+        {solution.page && <Link className="pf-link" href={href(solution.page)}>{t('تفاصيل الحل', 'Solution details')}</Link>}
+      </article>)}</div>
+    </section>}
+
+    {s.platforms && <section className="container section pf-platforms" aria-labelledby="pf-platforms-title">
+      <Eyebrow>{t('المنصات التي نعمل عليها', 'PLATFORMS WE WORK ON')}</Eyebrow>
+      <h2 id="pf-platforms-title" className="sr-only">{t('المنصات', 'Platforms')}</h2>
+      <div className="pf-chips">{s.platforms.map(platform => <span key={platform.id}>{platform.name[lang]}</span>)}</div>
+      <p className="pf-note">{platformDisclaimer[lang]}</p>
+    </section>}
+
     <section className="pf-phases-band">
       <div className="container">
         <Eyebrow dark>{t('مراحل التنفيذ', 'HOW WE DELIVER')}</Eyebrow>
         <ol className="pf-phases">{s.phases[lang].map((x, i) => <li key={x}><b>{i + 1}</b><span>{x}</span></li>)}</ol>
-        <div className="pf-tech" aria-label={t('التقنيات المستخدمة', 'Technologies')}>{s.tech.map(x => <span key={x}>{x}</span>)}</div>
+        {s.tech.length > 0 && <div className="pf-tech" aria-label={t('التقنيات المستخدمة', 'Technologies')}>{s.tech.map(x => <span key={x}>{x}</span>)}</div>}
       </div>
     </section>
 
-    <section id="projects" className="container section">
-      <div className="section-heading"><div><Eyebrow>{t('ثلاثة مشاريع تطبيقية', 'THREE APPLIED PROJECTS')}</Eyebrow><h2>{t('جرّب قبل أن تطلب.', 'Try before you ask.')}</h2>
+    {projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('أعمال هذه الخدمة قيد التجهيز وستُضاف عند اكتمالها. يمكنك طلب الخدمة ومناقشة احتياجك مع الفريق.', 'Work for this service is being prepared and will be added when ready. You can request the service and discuss your needs with the team.')}</p></section>}
+    {projects.length > 0 && <section id="projects" className="container section">
+      <div className="section-heading"><div><Eyebrow>{t('نماذج تطبيقية', 'APPLIED CONCEPTS')}</Eyebrow><h2>{t('جرّب قبل أن تطلب.', 'Try before you ask.')}</h2>
         <p>{t('نماذج تطبيقية من تطوير الشركة ببيانات تجريبية، وليست أعمالًا منفذة لعملاء حقيقيين.', 'Concepts built by our team with sample data — not commissioned client work.')}</p></div></div>
       <div className="pf-project-rows">
         {projects.map((p, i) => <article key={p.id} className={'pf-project-row ' + (i % 2 ? 'flip' : '')}>
@@ -98,12 +118,12 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
           </div>
         </article>)}
       </div>
-    </section>
+    </section>}
 
-    <RelatedManagedProjects slug={slug} projects={managedProjects}/>
+    <RelatedManagedProjects slug={s.id} projects={managedProjects}/>
     <section className="container section pf-other">
       <Eyebrow>{t('خدمات أخرى', 'OTHER SERVICES')}</Eyebrow>
-      <div className="pf-service-links">{portfolioServices.filter(x => x.slug !== slug).map(x => <Link key={x.slug} href={href('/services/' + x.slug)}><Icon name={x.icon} size={17} />{x.name[lang]}</Link>)}</div>
+      <div className="pf-service-links">{portfolioServices.filter(x => x.id !== s.id).map(x => <Link key={x.slug} href={href('/services/' + x.slug)}><Icon name={x.icon} size={17} />{x.name[lang]}</Link>)}</div>
     </section>
 
     <section className="section surface-section" id="contact"><div className="container pf-contact">
@@ -161,10 +181,10 @@ export function PortfolioIndex() {
   const { t, lang, href } = useSite();
   const [filter, setFilter] = useState<'all' | 'live'>('all');
   return <section className="container section pf-index">
-    <div className="section-heading"><div><Eyebrow>{t('معرض المشاريع التطبيقية', 'APPLIED PROJECTS')}</Eyebrow><h2>{t('33 مشروعًا عبر 11 خدمة', '33 projects across 11 services')}</h2></div>
+    <div className="section-heading"><div><Eyebrow>{t('معرض المشاريع التطبيقية', 'APPLIED PROJECTS')}</Eyebrow><h2>{t(portfolioProjects.length + ' نماذج تطبيقية مبنية', portfolioProjects.length + ' built applied concepts')}</h2></div>
       <div className="pills" role="group">{(['all', 'live'] as const).map(f => <button key={f} className={filter === f ? 'active' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? t('الكل', 'All') : t('التجارب المباشرة', 'Live demos')}</button>)}</div></div>
     {portfolioServices.map(s => {
-      const list = projectsForService(s.slug).filter(p => filter === 'all' || p.status === 'live');
+      const list = projectsForService(s.id).filter(p => filter === 'all' || p.status === 'live');
       if (!list.length) return null;
       return <div key={s.slug} className="pf-index-group">
         <Link href={href('/services/' + s.slug)} className="pf-index-head"><span>{String(s.order).padStart(2, '0')}</span>{s.name[lang]}</Link>

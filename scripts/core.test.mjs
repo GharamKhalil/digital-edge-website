@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {filterProjects,projectKind} from '../lib/project-display.ts';
 import {inquirySchema,inquiryReceiptSchema} from '../lib/inquiry-validation.ts';
-import {serviceGroups} from '../content/service-groups.ts';
+import {loadTs} from './load-ts.mjs';
+const {serviceGroups}=loadTs(new URL('../content/service-groups.ts',import.meta.url));
 
 const projects=[
   {id:'one',slug:'one',title:'مشروع متجر',titleEn:'Store',description:'رحلة شراء',descriptionEn:'Product checkout',category:'ecommerce'},
@@ -23,11 +24,12 @@ test('concepts and team work retain distinct labels',()=>{
   assert.equal(projectKind('client')[1],'Client project');
 });
 
-test('all ten services belong to exactly one group',()=>{
+// المرحلة 02: الخدمات الثماني المعتمدة في الخطة، كل منها في مجموعة واحدة (نبني/نصمم/نشغّل).
+test('all eight services belong to exactly one group',()=>{
   const slugs=serviceGroups.flatMap(group=>group.services);
-  assert.equal(slugs.length,10);
-  assert.equal(new Set(slugs).size,10);
-  assert.deepEqual([...slugs].sort(),['accounting','automation-ai','business-systems','design','ecommerce','maintenance','mobile-apps','social-media','store-operations','websites'].sort());
+  assert.equal(slugs.length,8);
+  assert.equal(new Set(slugs).size,8);
+  assert.deepEqual([...slugs].sort(),['automation-ai','business-systems','design','ecommerce','mobile-apps','social-media','store-operations','websites'].sort());
 });
 
 const valid={name:' QA user ',email:' qa@example.test ',service:'websites',details:'Synthetic inquiry for validation only.',consent:true,website:''};

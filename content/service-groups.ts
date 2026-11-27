@@ -1,9 +1,14 @@
-// الفئات الست المشتركة بين الرئيسية والخدمات؛ تفاصيل الخدمات في services.ts.
-export const serviceGroups = [
-  { id: 'websites', ar: 'تطوير المواقع وتطبيقات الويب', en: 'Websites & web applications', desc: 'موقع واضح يعرض شركتك وخدماتك ويسهّل الوصول إليك.', descEn: 'A clear website that presents your business and makes the next step easy.', asset: 'web', icon: 'Globe', services: ['websites'] },
-  { id: 'ecommerce', ar: 'المتاجر الإلكترونية', en: 'E-commerce', desc: 'تجربة شراء مترابطة من عرض المنتجات إلى الطلب والدفع والشحن.', descEn: 'Connected shopping journeys, from products to checkout, payment and shipping.', asset: 'store', icon: 'ShoppingBag', services: ['ecommerce'] },
-  { id: 'mobile', ar: 'تطبيقات الجوال', en: 'Mobile applications', desc: 'تطبيقات تخدم مستخدميك، مع واجهات ولوحات إدارة مناسبة للمشروع.', descEn: 'Applications shaped around your users, with practical interfaces and administration.', asset: 'mobile', icon: 'Smartphone', services: ['mobile-apps'] },
-  { id: 'systems', ar: 'أنظمة الأعمال والمحاسبة', en: 'Business & accounting systems', desc: 'ربط بيانات المبيعات والمخزون والمهام والفوترة في أدوات تناسب عملك.', descEn: 'Connect sales, inventory, tasks and invoicing in tools that fit your operations.', asset: 'systems', icon: 'LayoutDashboard', services: ['business-systems', 'accounting'] },
-  { id: 'automation', ar: 'الأتمتة والمساعدون الذكيون', en: 'Automation & AI assistants', desc: 'إجراءات أقل تكرارًا وأدوات مترابطة، مع مهام وصلاحيات محددة.', descEn: 'Reduce repetitive steps and connect tools, with defined tasks and permissions.', asset: 'ai', icon: 'Workflow', services: ['automation-ai'] },
-  { id: 'operations', ar: 'التصميم والتسويق والتشغيل الرقمي', en: 'Design, marketing & digital operations', desc: 'محتوى متّسق وتشغيل للمتجر وصيانة تقنية، ضمن نطاق متفق عليه.', descEn: 'Consistent content, store operations and technical support within agreed coverage.', asset: 'social', icon: 'PenTool', services: ['design', 'social-media', 'store-operations', 'maintenance'] },
-];
+import {serviceById, serviceCatalog, type ServiceTrack} from './catalog/services';
+
+// مجموعات صفحة الخدمات والرئيسية: نبني الحل، نصمّمه، نشغّله. الخدمات في كل مجموعة مشتقة من حقل `track`
+// في السجل الموحد content/catalog/services.ts؛ عدّل هنا عناوين المجموعات ووصفها فقط.
+const design = serviceById('design')!;
+const tracks: Record<ServiceTrack, {ar: string; en: string; desc: string; descEn: string; asset: string; icon: string}> = {
+  build: {ar: 'نبني الحل', en: 'Build the solution', desc: 'مواقع وتطبيقات ومتاجر وأنظمة وأتمتة تُبنى حول طريقة عملك.', descEn: 'Websites, apps, stores, systems and automation built around how you work.', asset: 'web', icon: 'Code2'},
+  design: {ar: 'نصمّم التجربة', en: 'Design the experience', desc: design.summary.ar, descEn: design.summary.en, asset: design.asset, icon: design.icon},
+  operate: {ar: 'نشغّل ونسوّق', en: 'Operate & grow', desc: 'حضور رقمي متّسق وتشغيل يومي للمتاجر، ضمن نطاق متفق عليه.', descEn: 'A consistent digital presence and day-to-day store operations, within an agreed scope.', asset: 'operations', icon: 'PackageCheck'},
+};
+
+export const serviceGroups = (['build', 'design', 'operate'] as const).map(id => ({
+  id, ...tracks[id], services: serviceCatalog.filter(service => service.track === id).map(service => service.id as string),
+}));

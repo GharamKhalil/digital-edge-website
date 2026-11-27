@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import fs from 'node:fs';
 import {mainNavigation} from '../content/navigation.ts';
-import {serviceGroups} from '../content/service-groups.ts';
+import {loadTs} from './load-ts.mjs';
+const {serviceGroups}=loadTs(new URL('../content/service-groups.ts',import.meta.url));
 import {faqs,faqCategories} from '../content/faqs.ts';
 import {workflow} from '../content/workflow.ts';
 import {resolveTheme,themeInitScript} from '../shared/site/theme.ts';
@@ -12,7 +13,7 @@ import {brand,brandVars,brandThemeCss} from '../config/brand.ts';
 test('six navigation entries point to actual independent pages in the requested order',()=>{
  assert.deepEqual(mainNavigation.map(item=>item.url),['/','/about','/services','/work','/faq','/contact']);
  for(const item of mainNavigation)assert.ok(fs.existsSync('app'+(item.url==='/'?'':item.url)+'/page.tsx'));
- assert.equal(serviceGroups.length,6);
+ assert.deepEqual(serviceGroups.map(group=>group.id),['build','design','operate']);
  assert.equal(workflow.length,4);
 });
 

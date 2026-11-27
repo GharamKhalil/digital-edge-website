@@ -21,7 +21,7 @@ next-env.d.ts
 /coverage/
 /test-results/
 /playwright-report/
-/reports/phase01/
+/reports/
 /lint-report.json
 
 # Package-manager logs

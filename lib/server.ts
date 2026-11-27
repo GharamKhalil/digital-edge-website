@@ -5,8 +5,10 @@ import {eq} from 'drizzle-orm';
 import {getChatGPTUser} from '../app/chatgpt-auth';
 import {sampleProjects} from '../content/projects';
 import {mergeManagedProjects} from '../content/access';
+import {normalizeServiceId} from '../content/catalog/services';
 import type {Project} from './types';
-export async function listProjectCollections(all=false):Promise<{projects:Project[];managed:Project[]}>{let stored:Project[]=[];try{const rows=await getDb().select().from(projects);stored=rows.map(r=>({...JSON.parse(r.data),published:!!r.published,archived:!!r.archived}));}catch(e){if(all)throw e;}return {projects:mergeManagedProjects(sampleProjects,stored,all),managed:mergeManagedProjects([],stored,all)};}
+export async function listProjectCollections(all=false):Promise<{projects:Project[];managed:Project[]}>{let stored:Project[]=[];try{const rows=await getDb().select().from(projects);// المعرّفات القديمة (مثل accounting) تُعرض تحت خدمتها الحالية دون تعديل السجل المخزن.
+stored=rows.map(r=>{const data=JSON.parse(r.data) as Project;return {...data,category:normalizeServiceId(data.category)??data.category,published:!!r.published,archived:!!r.archived};});}catch(e){if(all)throw e;}return {projects:mergeManagedProjects(sampleProjects,stored,all),managed:mergeManagedProjects([],stored,all)};}
 export async function listProjects(all=false):Promise<Project[]>{return (await listProjectCollections(all)).projects;}
 export async function isAdmin(){const user=await getChatGPTUser();if(!user)return false;const rows=await getDb().select().from(admins).where(eq(admins.slot,1));return rows[0]?.userId===user.userId;}
 /** Initial enrollment is only available during the initial owner-private deployment. Disable bootstrap after enrolling. */

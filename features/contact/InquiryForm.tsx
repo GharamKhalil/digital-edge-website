@@ -6,6 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Button, Eyebrow, useSite } from '../../components/site';
 import { services } from '../../content/services';
+import { normalizeServiceId } from '../../content/catalog/services';
 import { contactSchema, detailsSchema, inquiryErrors, inquiryReceiptSchema, inquirySchema, MAX_ATTACHMENT_BYTES } from '../../lib/inquiry-validation';
 export function InquiryForm({ builder }: {
   builder: boolean;
@@ -18,13 +19,14 @@ export function InquiryForm({ builder }: {
   const sending = useRef(false);
   const params = useSearchParams();
   const [step, setStep] = useState(0);
-  const [service, setService] = useState(services.some(s => s.slug === params.get('service')) ? params.get('service')! : '');
-  const requestedService=params.get('service');
+  // الروابط القديمة (مثل ?service=accounting) تُطبَّع إلى الخدمة الحالية.
+  const requestedService=normalizeServiceId(params.get('service'));
+  const [service, setService] = useState<string>(requestedService ?? '');
   // يرافق اقتراح أداة الرئيسية العميل إلى النموذج، بما في ذلك التنقل داخل التطبيق.
   const [previousRequestedService,setPreviousRequestedService]=useState(requestedService);
   if(previousRequestedService!==requestedService){
     setPreviousRequestedService(requestedService);
-    if(services.some(item=>item.slug===requestedService))setService(requestedService!);
+    if(requestedService)setService(requestedService);
   }
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

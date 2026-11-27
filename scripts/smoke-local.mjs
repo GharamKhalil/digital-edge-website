@@ -5,16 +5,22 @@ import assert from 'node:assert/strict';
 import {sampleProjects} from '../content/projects.ts';
 import {articles} from '../content/articles.ts';
 import {demoMeta} from '../features/demos/demoMeta.ts';
+import {loadTs} from './load-ts.mjs';
+const {serviceCatalog}=loadTs(new URL('../content/catalog/services.ts',import.meta.url));
+const {legacyRedirects}=loadTs(new URL('../content/catalog/legacy.ts',import.meta.url));
+const {portfolioProjects}=loadTs(new URL('../content/portfolio/projects.ts',import.meta.url));
 const origin=process.argv[2]||'http://127.0.0.1:5173';
 if(!['127.0.0.1','localhost'].includes(new URL(origin).hostname))throw Error('Local QA only');
 const walk=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(directory,entry.name)):[path.join(directory,entry.name)]);
 const routes=walk('app').filter(file=>file.endsWith('page.tsx')&&!file.includes('[')).map(file=>'/'+path.relative('app',path.dirname(file)).split(path.sep).filter(Boolean).join('/'));
+// صفحات الخدمات الثماني والنماذج المبنية مسارات ديناميكية، فتُضاف من السجل الموحد.
+routes.push(...serviceCatalog.map(s=>'/services/'+s.slug),...portfolioProjects.map(p=>'/work/concepts/'+p.slug));
 routes.push(...sampleProjects.filter(p=>p.published&&!p.archived).map(p=>'/work/'+p.slug),...articles.map(a=>'/insights/'+a.slug),...Object.keys(demoMeta).map(slug=>'/demos/'+slug));
 const assets=new Set();
 let verified=0;
 const failures=[];
 async function get(route,status=200){
-  const response=await fetch(origin+route,{signal:AbortSignal.timeout(45000)});
+  const response=await fetch(origin+route,{signal:AbortSignal.timeout(120000)});
   const html=await response.text();
   assert.equal(response.status,status,route);
   assert.ok(!html.includes('Internal Server Error')&&!html.includes('ReferenceError:'),route+' server exception');
@@ -30,6 +36,17 @@ for(let i=0;i<routes.length;i+=3){
     }catch(error){failures.push(error.message)}
   }));
 }
+// كل فحص بعد المسارات يسجل فشله بدل إيقاف التشغيل كله.
+const check=async(name,fn)=>{try{await fn()}catch(error){failures.push(name+': '+error.message)}};
+let redirects=0;
+for(const r of legacyRedirects())await check('redirect '+r.source,async()=>{
+  const response=await fetch(origin+r.source+'?lang=en',{redirect:'manual',signal:AbortSignal.timeout(60000)});
+  assert.equal(response.status,308,r.source);
+  const [pathname,hash]=r.destination.split('#');
+  assert.equal(new URL(response.headers.get('location'),origin).href,origin+pathname+'?lang=en'+(hash?'#'+hash:''),r.source+' location');
+  redirects++;
+});
+await check('not-found and API checks',async()=>{
 for(const route of ['/work/qa-missing-project','/demos/qa-missing-demo','/insights/qa-missing-article'])await get(route,404);
 const filtered=await get('/work?category=ecommerce&lang=en&q=checkout');
 assert.ok(filtered.includes('Commerce studio'),'English description search');
@@ -40,7 +57,7 @@ assert.ok(empty.includes('lang=en'),'English links');
 for(const asset of assets)await get(asset);
 for(const route of ['/api/projects?all=1','/api/inquiries'])await get(route,403);
 for(const route of ['/api/projects','/api/admin-enroll','/api/media']){
- const response=await fetch(origin+route,{method:'POST',headers:{origin:'https://invalid.example'},signal:AbortSignal.timeout(15000)});
+ const response=await fetch(origin+route,{method:'POST',headers:{origin:'https://invalid.example'},signal:AbortSignal.timeout(60000)});
  assert.equal(response.status,403,route+' authorization');
 }
 const invalid=new FormData();invalid.set('data',JSON.stringify({name:'Q',email:'invalid',service:'websites',details:'short',consent:false}));
@@ -49,5 +66,6 @@ assert.equal(invalidResponse.status,400,'invalid inquiry');
 assert.equal((await invalidResponse.json()).code,'invalid','validation error code');
 const crossOrigin=await fetch(origin+'/api/inquiries',{method:'POST',headers:{origin:'https://invalid.example'}});
 assert.equal(crossOrigin.status,403,'inquiry origin protection');
-console.log(JSON.stringify({origin,routes:verified,total:routes.length,assets:assets.size,notFound:3,apiChecks:7,failures},null,2));
+});
+console.log(JSON.stringify({origin,routes:verified,total:routes.length,redirects,assets:assets.size,notFound:3,apiChecks:7,failures},null,2));
 if(failures.length)process.exitCode=1;

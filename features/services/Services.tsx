@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { serviceGroups } from '../../content/service-groups';
 import { services, solutions } from '../../content/services';
+import { serviceSupport } from '../../content/catalog/services';
 import { useSite, PageHero, SectionHeading, Icon, Button, CTA } from '../../shared/site/Site';
 export function Services() {
   const { t, href } = useSite();
@@ -14,6 +15,7 @@ export function Services() {
         {serviceGroups.map(group => <a key={group.id} href={'#' + group.id}>
           {t(group.ar, group.en)}
         </a>)}
+        <a href="#support">{t(serviceSupport.name.ar, serviceSupport.name.en)}</a>
       </nav>
       <div>
         {serviceGroups.map(group => <section className="service-group" id={group.id} key={group.id}>
@@ -58,6 +60,20 @@ export function Services() {
             </div>
           </article>)}
         </section>)}
+        {/* الصيانة والدعم مشتركة بين الخدمات؛ الرابط القديم /services/maintenance يحوَّل إلى هنا. */}
+        <section className="service-group" id="support">
+          <div className="service-group-heading">
+            <Icon name={serviceSupport.icon} size={28} />
+            <div>
+              <h2>{t(serviceSupport.name.ar, serviceSupport.name.en)}</h2>
+              <p>{t(serviceSupport.summary.ar, serviceSupport.summary.en)}</p>
+            </div>
+          </div>
+          <article className="service-offering">
+            <div><h3>{t(serviceSupport.heading.ar, serviceSupport.heading.en)}</h3></div>
+            <div><ul>{(t('ar', 'en') === 'ar' ? serviceSupport.features.ar : serviceSupport.features.en).map(feature => <li key={feature}><Check size={16} />{feature}</li>)}</ul></div>
+          </article>
+        </section>
       </div>
     </div>
     <section className="section surface-section">

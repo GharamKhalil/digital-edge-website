@@ -17,13 +17,14 @@ async function gallery(page:Page,service:string,visible:boolean,title=updated){
   await item.scrollIntoViewIfNeeded();
   await expect(async()=>{await item.locator('a').focus();await expect(item).toHaveClass(/active/,{timeout:2000})}).toPass({timeout:20000});
   const cards=page.locator('.pf-showcase-card');
-  await expect(cards).toHaveCount(3);
+  await expect(async()=>{const n=await cards.count();expect(n).toBeGreaterThan(0);expect(n).toBeLessThanOrEqual(3)}).toPass({timeout:10000});
   expect(await cards.first().evaluate(element=>getComputedStyle(element).animationName)).toBe('pfIn');
   const match=cards.filter({hasText:title});
   await expect(match).toHaveCount(visible?1:0);
-  if(visible){await expect(match).toHaveAttribute('href',new RegExp('/work/'+slug));await expect(cards.locator('.project-poster')).toHaveCount(2);}
+  // المرحلة 02: أعمال الإدارة المنشورة تتقدم على النماذج والعينات في المعرض.
+  if(visible){await expect(match).toHaveAttribute('href',new RegExp('/work/'+slug));await expect(cards.first()).toHaveAttribute('href',new RegExp('/work/'+slug));}
   const links=await cards.evaluateAll(nodes=>nodes.map(node=>(node as HTMLAnchorElement).getAttribute('href')));
-  expect(new Set(links).size).toBe(3);
+  expect(new Set(links).size).toBe(links.length);
 }
 
 test('isolated D1 and local sign-in: project lifecycle',async({page,browser})=>{

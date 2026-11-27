@@ -1,18 +1,26 @@
 import type {Project} from '../lib/types';
 import type {PortfolioProject} from './portfolio/types';
+import {normalizeServiceId} from './catalog/services';
+import {retiredConceptServices} from './catalog/legacy';
+import {portfolioProjects} from './portfolio/projects';
+import {sampleProjects} from './projects';
 
 // واجهة قراءة واحدة للسجلات الحالية، دون نقل بيانات أو تعديل مخطط D1.
 export {portfolioServices,portfolioServiceBySlug} from './portfolio/services';
 export {services} from './services';
 export {portfolioProjects,portfolioProjectBySlug,projectsForService} from './portfolio/projects';
+export {serviceCatalog,serviceById,serviceBySlug,normalizeServiceId,isServiceId} from './catalog/services';
 export type PublicProject =
   | {source:'managed';project:Project}
   | {source:'portfolio';project:PortfolioProject};
 
-/** تصنيف مشروع الإدارة هو معرّف الخدمة؛ لا تعرض مسودة أو مؤرشفًا حتى لو مررها مستهلك خطأً. */
+/** مميز أولًا ثم الترتيب ثم الاسم، ليكون الاختيار ثابتًا بين الطلبات. */
+const byFeaturedThenOrder=(a:Project,b:Project)=>Number(!!b.featured)-Number(!!a.featured)||(a.order??100)-(b.order??100)||a.slug.localeCompare(b.slug);
+
+/** تصنيف مشروع الإدارة هو معرّف الخدمة (والمعرّفات القديمة تُطبَّع)؛ لا تعرض مسودة أو مؤرشفًا حتى لو مررها مستهلك خطأً. */
 export function managedProjectsForService(projects:Project[],service:string):Project[]{
-  return projects.filter(project=>project.published&&!project.archived&&project.category===service)
-    .sort((a,b)=>(a.order??100)-(b.order??100));
+  return projects.filter(project=>project.published&&!project.archived&&normalizeServiceId(project.category)===service)
+    .sort(byFeaturedThenOrder);
 }
 
 /** سجلات قاعدة البيانات تستبدل العينة بالمعرّف؛ المنشور منها يتقدم عند تكرار الرابط. */
@@ -36,4 +44,29 @@ export function resolvePublicProject(slug:string,managed:Project[],portfolio:Por
   if(project)return {source:'managed',project};
   const concept=portfolio.find(item=>item.slug===slug);
   return concept?{source:'portfolio',project:concept}:null;
+}
+
+/** روابط لا يجوز لمشروع إدارة جديد أخذها: نماذج المحفظة الحالية وروابط المشاريع المؤرشفة التي تُحوَّل. */
+export function isReservedProjectSlug(slug:string):boolean{
+  return portfolioProjects.some(project=>project.slug===slug)||Object.hasOwn(retiredConceptServices,slug);
+}
+
+export type GalleryItem =
+  | {source:'managed';key:string;href:string;project:Project}
+  | {source:'concept';key:string;href:string;project:PortfolioProject}
+  | {source:'sample';key:string;href:string;project:Project};
+
+/**
+ * قاعدة المعرض الحي (المرحلة 02): حتى `limit` عناصر منشورة لكل خدمة، دون تكرار رابط:
+ * 1) أعمال الإدارة المنشورة (المميز ثم الترتيب)، 2) النماذج التطبيقية المبنية فعلًا (live)،
+ * 3) النماذج التفاعلية الحالية في content/projects.ts. المسودات والمؤرشف والمخطط لا تظهر أبدًا.
+ * عند نقص الأعمال يعيد العدد المتاح فقط؛ تعرض الواجهة حالة فارغة ولا تخترع أعمالًا.
+ */
+export function galleryItemsForService(service:string,managed:Project[],limit=3,concepts:PortfolioProject[]=portfolioProjects,samples:Project[]=sampleProjects):GalleryItem[]{
+  const items:GalleryItem[]=[];const seen=new Set<string>();
+  const add=(item:GalleryItem,slug:string)=>{if(items.length<limit&&!seen.has(slug)){seen.add(slug);items.push(item)}};
+  for(const project of managedProjectsForService(managed,service))add({source:'managed',key:'managed-'+project.id,href:'/work/'+project.slug,project},project.slug);
+  for(const project of concepts.filter(item=>item.service===service&&item.status==='live').sort((a,b)=>a.number-b.number))add({source:'concept',key:'concept-'+project.id,href:'/work/concepts/'+project.slug,project},project.slug);
+  for(const project of managedProjectsForService(samples,service))add({source:'sample',key:'sample-'+project.id,href:'/work/samples/'+project.slug,project},project.slug);
+  return items;
 }

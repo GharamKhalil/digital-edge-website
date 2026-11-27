@@ -1,6 +1,6 @@
 # تحذيرات ESLint في مراجعة الإغلاق
 
-نتيجة الفحص: صفر أخطاء، 29 تحذير `@next/next/no-img-element` وتحذير واحد `@next/next/no-page-custom-font`. لا توجد تحذيرات Hooks أو استيراد أو متغيرات غير مستخدمة في التقرير الحالي. لم تُعطل القواعد. الخط في Root Layout لـ App Router، بينما القاعدة صيغت لصفحات Next؛ يستمر العمل لحين التحقق من طريقة تحميل الخطوط المناسبة. تستخدم الصور أصولًا ثابتة ووسائط محلية أو خارجية، وبعضها ديناميكي من الإدارة؛ استبدالها بمسار تحسين يحتاج اختبار توافق vinext/Cloudflare ومصادر الصور وأبعادها. هذا تفسير للحد الحالي لا اعتماد لكل صورة أو تبرير نهائي للتحذيرات.
+نتيجة الفحص (تحديث المرحلة 02): صفر أخطاء، 30 تحذير `@next/next/no-img-element` وتحذير واحد `@next/next/no-page-custom-font`. لا توجد تحذيرات Hooks أو استيراد أو متغيرات غير مستخدمة في التقرير الحالي. لم تُعطل القواعد. الخط في Root Layout لـ App Router، بينما القاعدة صيغت لصفحات Next؛ يستمر العمل لحين التحقق من طريقة تحميل الخطوط المناسبة. تستخدم الصور أصولًا ثابتة ووسائط محلية أو خارجية، وبعضها ديناميكي من الإدارة؛ استبدالها بمسار تحسين يحتاج اختبار توافق vinext/Cloudflare ومصادر الصور وأبعادها. هذا تفسير للحد الحالي لا اعتماد لكل صورة أو تبرير نهائي للتحذيرات.
 
 ## الخط
 
@@ -18,8 +18,8 @@
 - `features/home/sections/FeaturedCarousel.tsx:21` — غلاف عمل مميز.
 - `features/home/slider/HeroSlider.tsx:30,35` — صور الواجهة.
 - `features/insights/Article.tsx:7`, `features/insights/Insights.tsx:7` — صور المقالات.
-- `features/portfolio/PortfolioPages.tsx:148` — صور تفاصيل النموذج.
-- `features/portfolio/PortfolioShowcase.tsx:55`, `features/portfolio/RelatedManagedProjects.tsx:14` — أغلفة الإدارة الجديدة؛ لها أبعاد ونسبة عرض وتحميل كسول، لكن التحذير قائم.
+- `features/portfolio/PortfolioPages.tsx:60,167` — غلاف أعمال الإدارة والنماذج في رأس صفحة الخدمة (أضيف في المرحلة 02)، وصور تفاصيل النموذج.
+- `features/portfolio/PortfolioShowcase.tsx:57`, `features/portfolio/RelatedManagedProjects.tsx:14` — أغلفة الإدارة الجديدة؛ لها أبعاد ونسبة عرض وتحميل كسول، لكن التحذير قائم.
 - `features/portfolio/ProjectPoster.tsx:22` — صورة النموذج.
 - `features/solutions/Solutions.tsx:9` — صور الحلول.
 - `features/work/ProjectGallery.tsx:31,38,57` — صور المعرض والتكبير.

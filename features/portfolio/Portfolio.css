@@ -103,6 +103,7 @@
 .pf-showcase-card span{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}.pf-showcase-card em{display:inline-flex;gap:4px;align-items:center;font-style:normal;font-size:11px;font-weight:700;color:#167852;background:color-mix(in srgb,#167852 12%,transparent);padding:2px 8px;border-radius:100px}
 .pf-showcase-card.c0{inset-inline-start:0;top:0;z-index:1}.pf-showcase-card.c1{inset-inline-start:38%;top:14%;z-index:2;animation-delay:.08s}.pf-showcase-card.c2{inset-inline-start:12%;top:50%;z-index:3;animation-delay:.16s}
 .pf-showcase-card>img,.pf-managed-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.pf-showcase-empty{position:absolute;inset:12% 6%;display:grid;place-items:center;margin:0;padding:24px;text-align:center;line-height:1.8;color:var(--muted,var(--text));border:1px dashed color-mix(in srgb,var(--text) 22%,transparent);border-radius:16px}
 @keyframes pfIn{from{opacity:0;transform:translateY(30px) scale(.96)}}
 /* demo shell */
 .demo-shell{position:fixed;inset:0;display:flex;flex-direction:column;background:#0b0f14;z-index:10}
@@ -132,3 +133,9 @@
   .demo-bar-name small,.demo-bar-actions span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pf *,.pf-showcase *,.project-poster *{animation:none!important;transition:none!important}}
+/* حلول فرعية ومنصات صفحة الخدمة (المرحلة 02). scroll-margin يمنع الهيدر الثابت من تغطية القسم عند فتح رابط قديم مثل #accounting. */
+.pf-solution-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:14px}
+.pf-solution{border:1px solid var(--border);border-radius:16px;padding:22px;background:var(--panel);scroll-margin-top:120px}
+.pf-solution h3{margin:0 0 8px;font-size:1.15rem}.pf-solution p{margin:0;color:var(--muted);line-height:1.8}.pf-solution .pf-chips{margin:14px 0 4px}
+.pf-solution:target{border-color:var(--svc);box-shadow:0 0 0 2px color-mix(in srgb,var(--svc) 35%,transparent)}
+.pf-note{color:var(--muted);font-size:.92rem;margin:0}

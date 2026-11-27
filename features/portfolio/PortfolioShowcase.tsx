@@ -3,11 +3,12 @@ import Link from 'next/link';
 import {ExternalLink,Play} from 'lucide-react';
 import {useEffect,useRef,useState} from 'react';
 import {Eyebrow,useSite} from '../../shared/site/Site';
-import {managedProjectsForService,portfolioServices,projectsForService} from '../../content/access';
+import {galleryItemsForService,portfolioServices} from '../../content/access';
 import type {Project} from '../../lib/types';
 import {ProjectPoster} from './ProjectPoster';
 
-/** Scroll-driven showcase: the visual switches service as the visitor scrolls, previewing its 3 projects. */
+/** Scroll-driven showcase: the visual switches service as the visitor scrolls, previewing up to 3 published works.
+ * الاختيار من galleryItemsForService (content/access.ts): أعمال الإدارة المنشورة، ثم النماذج المبنية، ثم النماذج التفاعلية. */
 export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project[]}) {
   const { t, lang, href } = useSite();
   const [active, setActive] = useState(0);
@@ -27,14 +28,12 @@ export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project
     return () => {io?.disconnect();media.removeEventListener('change',observe)};
   }, []);
   const s = portfolioServices[active];
-  const projects = projectsForService(s.slug);
-  const managed = managedProjectsForService(managedProjects,s.slug).slice(0,3);
-  const concepts = projects.slice(0,3-managed.length);
+  const items = galleryItemsForService(s.id, managedProjects);
   return <section className="pf-showcase" aria-labelledby="pf-showcase-title">
     <div className="container">
-      <div className="section-heading"><div><Eyebrow>{t('11 خدمة · 33 مشروعًا تفاعليًا', '11 SERVICES · 33 INTERACTIVE PROJECTS')}</Eyebrow>
+      <div className="section-heading"><div><Eyebrow>{t(portfolioServices.length + ' خدمات', portfolioServices.length + ' SERVICES')}</Eyebrow>
         <h2 id="pf-showcase-title">{t('معرض حي لما نبنيه.', 'A living gallery of what we build.')}</h2>
-        <p>{t('مرّر لاستعراض الخدمات؛ لكل خدمة ثلاثة مشاريع تطبيقية مستقلة بهوية خاصة.', 'Scroll through the services; each has three independent applied projects with their own identity.')}</p></div></div>
+        <p>{t('مرّر لاستعراض الخدمات وأعمالها المنشورة؛ النماذج التطبيقية من تطوير الشركة ببيانات تجريبية.', 'Scroll through the services and their published work; applied concepts are built by our team with sample data.')}</p></div></div>
       <div className="pf-showcase-grid">
         <ol className="pf-showcase-list" onScroll={event=>{
           if(!matchMedia('(max-width: 900px)').matches)return;
@@ -50,12 +49,14 @@ export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project
         <div className="pf-showcase-stage" style={{ '--svc': s.accent } as React.CSSProperties}>
           <div className="pf-showcase-sticky">
             <div key={s.slug} className="pf-showcase-cards">
-              {managed.map((p,i)=><Link key={'managed-'+p.id} href={href('/work/'+p.slug)} className={'pf-showcase-card c'+i}>
-                <img src={p.cover} alt="" width={1600} height={1000} loading="lazy" /><span><b>{lang==='en'?(p.titleEn||p.title):p.title}</b></span>
-              </Link>)}
-              {concepts.map((p, i) => <Link key={p.id} href={href('/work/concepts/' + p.slug)} className={'pf-showcase-card c' + (i+managed.length)}>
-                <ProjectPoster project={p} lang={lang} /><span><b>{p.name[lang]}</b>{p.status === 'live' && <em><Play size={11} />{t('مباشر', 'Live')}</em>}</span>
-              </Link>)}
+              {items.map((item,i)=>item.source==='concept'
+                ? <Link key={item.key} href={href(item.href)} className={'pf-showcase-card c'+i}>
+                    <ProjectPoster project={item.project} lang={lang} /><span><b>{item.project.name[lang]}</b>{item.project.status === 'live' && <em><Play size={11} />{t('مباشر', 'Live')}</em>}</span>
+                  </Link>
+                : <Link key={item.key} href={href(item.href)} className={'pf-showcase-card c'+i}>
+                    <img src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" /><span><b>{lang==='en'?(item.project.titleEn||item.project.title):item.project.title}</b>{item.source==='sample'&&<em>{t('نموذج', 'Demo')}</em>}</span>
+                  </Link>)}
+              {!items.length&&<p className="pf-showcase-empty">{t('أعمال هذه الخدمة قيد التجهيز وستُضاف عند اكتمالها. يمكنك الاطلاع على تفاصيل الخدمة أو طلب مشروع.', 'Work for this service is being prepared and will be added when ready. You can explore the service or request a project.')}</p>}
             </div>
             <Link className="btn" href={href('/services/' + s.slug)}>{s.name[lang]}<ExternalLink size={15} /></Link>
           </div>

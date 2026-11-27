@@ -1,11 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import vm from 'node:vm';
-import ts from 'typescript';
-const exports={};
-const js=ts.transpileModule(fs.readFileSync(new URL('../content/access.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
-vm.runInNewContext(js,{exports,require:()=>({})});
+import {loadTs} from './load-ts.mjs';
+// يحمّل access.ts مع السجل الموحد الحقيقي (المرحلة 02) بدل استيرادات فارغة.
+const exports=loadTs(new URL('../content/access.ts',import.meta.url));
 const {resolvePublicProject}=exports;
 
 test('published managed project wins a slug collision; drafts do not',()=>{

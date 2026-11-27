@@ -4,7 +4,7 @@
 @import "../shared/site/UI.css";
 @import "../features/home/Hero.css";
 @import "../features/services/Services.css";
-@import "../features/services/ServiceDetail.css";
+@import "../features/services/ServiceDetail.css"; /* مكوّن ServiceDetail حُذف في المرحلة 02؛ يبقى الملف لأن .deliverables يستخدمها Legal وProcess. يُدمج في نظام التصميم بالمرحلة 03. */
 @import "../features/solutions/Solutions.css";
 @import "../features/solutions/SolutionDetail.css";
 @import "../features/work/Work.css";

@@ -37,7 +37,12 @@ test('home at seven viewport widths',async({page,browserName})=>{
     expect(failedRequests).toEqual([]);
 });
 
-test('desktop live gallery switches its three project links on hover and keyboard focus',async({page})=>{
+// المرحلة 02: لكل خدمة حتى 3 أعمال منشورة فعلًا؛ الخدمات دون أعمال تعرض حالة فارغة بدل بطاقات مختلقة.
+async function expectFilledStage(page:Page){
+  await expect(async()=>{const n=await page.locator('.pf-showcase-card').count();expect(n).toBeGreaterThan(0);expect(n).toBeLessThanOrEqual(3)}).toPass({timeout:10000});
+}
+
+test('desktop live gallery switches its project links on hover and keyboard focus',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
   const list=page.locator('.pf-showcase-list li');
@@ -46,7 +51,7 @@ test('desktop live gallery switches its three project links on hover and keyboar
   const first=await page.locator('.pf-showcase-card').first().getAttribute('href');
   await list.nth(2).evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-350,behavior:'instant'}));
   await expect(async()=>{await list.nth(1).hover();await list.nth(2).hover();await expect(list.nth(2)).toHaveClass(/active/,{timeout:1500})}).toPass({timeout:20000});
-  await expect(page.locator('.pf-showcase-card')).toHaveCount(3);
+  await expectFilledStage(page);
   await expect(page.locator('.pf-showcase-card').first()).not.toHaveAttribute('href',first!);
   await list.nth(3).locator('a').focus();
   await expect(list.nth(3)).toHaveClass(/active/);
@@ -60,8 +65,24 @@ test('mobile gallery changes the preview on touch selection',async({page})=>{
   await expect(async()=>{await items.nth(0).evaluate(el=>el.dispatchEvent(new Event('touchstart',{bubbles:true})));await expect(items.nth(0)).toHaveClass(/active/,{timeout:1500})}).toPass({timeout:20000});
   const initial=await page.locator('.pf-showcase-card').first().getAttribute('href');
   await expect(async()=>{await items.nth(2).evaluate(el=>el.dispatchEvent(new Event('touchstart',{bubbles:true})));await expect(items.nth(2)).toHaveClass(/active/,{timeout:1500})}).toPass({timeout:20000});
-  await expect(page.locator('.pf-showcase-card')).toHaveCount(3);
+  await expectFilledStage(page);
   await expect(page.locator('.pf-showcase-card').first()).not.toHaveAttribute('href',initial!);
+});
+
+test('every one of the eight services shows its published work or an empty state, never both or neither',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
+  const list=page.locator('.pf-showcase-list li');
+  await expect(list).toHaveCount(8);
+  for(let i=0;i<8;i++){
+    await expect(async()=>{await list.nth(i).evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-innerHeight/2+el.clientHeight/2,behavior:'instant'}));await list.nth(i).hover();await expect(list.nth(i)).toHaveClass(/active/,{timeout:1500})}).toPass({timeout:20000});
+    const cards=await page.locator('.pf-showcase-card').count(),empty=await page.locator('.pf-showcase-empty').count();
+    expect(cards<=3,`service ${i+1} shows ${cards} cards`).toBe(true);
+    expect(cards>0!==(empty===1),`service ${i+1}: ${cards} cards, ${empty} empty states`).toBe(true);
+    const links=await page.locator('.pf-showcase-card').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
+    expect(new Set(links).size).toBe(links.length);
+  }
+  await expect(page.getByText(/33 INTERACTIVE|11 SERVICES/)).toHaveCount(0);
 });
 
 test('navigation, themes, language, forms and protected APIs',async({page,request})=>{

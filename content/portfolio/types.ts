@@ -1,31 +1,18 @@
 // Central portfolio registry types. Adding a project = adding one entry in projects.ts
 // (plus, when it becomes interactive, one line in features/portfolio/demoRegistry.ts).
-export type Bi = { ar: string; en: string };
-export type BiList = { ar: string[]; en: string[] };
+import type { Bi, BiList, ServiceDefinition, ServiceId } from '../catalog/services';
+export type { Bi, BiList };
 
-export type PortfolioServiceSlug =
-  | 'websites' | 'ecommerce' | 'mobile-apps' | 'social-media' | 'store-operations'
-  | 'logistics' | 'manufacturing' | 'retail' | 'delivery' | 'accounting' | 'automation-ai';
+/** معرّف الخدمة من السجل الموحد content/catalog/services.ts. */
+export type PortfolioServiceSlug = ServiceId;
 
 export type ProjectType = 'website' | 'store' | 'mobile-app' | 'admin-system' | 'ai-system';
 
 /** live = fully interactive demo tested; in-progress = partially built; planned = registry entry only. */
 export type ProjectStatus = 'live' | 'in-progress' | 'planned';
 
-export type PortfolioService = {
-  slug: PortfolioServiceSlug;
-  order: number;
-  name: Bi;
-  tagline: Bi;
-  intro: Bi;
-  problems: BiList;
-  audiences: BiList;
-  features: BiList;
-  phases: BiList;
-  tech: string[];
-  icon: string;
-  accent: string;
-};
+/** عرض مشتق من السجل الموحد؛ `features` اسم بديل لـ `capabilities` تستخدمه صفحات المحفظة. */
+export type PortfolioService = ServiceDefinition & { features: BiList };
 
 export type PortfolioProject = {
   id: string;
