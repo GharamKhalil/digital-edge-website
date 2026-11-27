@@ -13,6 +13,8 @@
 
 8. نظام التصميم: `node --test scripts/design-tokens.test.mjs` (تباين الرموز والسلالم)، و`npx.cmd playwright test --project=<browser> --workers=1 tests/e2e/design-system.spec.ts` مع خادم التطوير (الصفحة المرجعية `/design-system` لا تعمل في الإنتاج). أول `npm.cmd run build` على جهاز جديد يحتاج إنترنت لتنزيل الخطوط إلى `.vinext/fonts/`.
 
+9. سباق التنقل الملغى: `tests/runtime/superseded-navigation.spec.ts` (السيناريوهات المقيدة بالشبكة تعمل في Chromium فقط). لقياس الاستقرار كرر الاختبار الأخير: `--repeat-each=10`.
+
 لا ترسل اختبارات بيانات فعلية إلى العملاء. لا تعتبر إتاحة المسار إثباتًا لاكتمال عمل المكون أو موثوقية إعداد الاستضافة. راجع `PHASE-01-REPORT.md` لنتائج التنفيذ الفعلية والقيود.
 
 اختبار `node --test scripts/content-access.test.mjs scripts/projects-route.test.mjs` يفحص سياسة القراءة ودورة الإدارة بمخزن وهمي، ولا يحل محل تكامل D1 أو اختبار واجهة إدارة مصادق عليها. لالتقاط المرجع البصري شغّل `npm.cmd run test:e2e -- --project=chromium --workers=1 tests/e2e/visual-baseline.spec.ts` والخادم المحلي يعمل؛ لا ترفع اللقطات دون مراجعتها. تشمل اللقطات بوابة الإدارة غير المصادق عليها فقط.

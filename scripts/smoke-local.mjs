@@ -14,7 +14,7 @@ if(!['127.0.0.1','localhost'].includes(new URL(origin).hostname))throw Error('Lo
 const walk=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(directory,entry.name)):[path.join(directory,entry.name)]);
 // /design-system صفحة داخلية للتطوير فقط (404 في الإنتاج)؛ يغطيها tests/e2e/design-system.spec.ts.
 const devOnly=new Set(['/design-system']);
-const routes=walk('app').filter(file=>file.endsWith('page.tsx')&&!file.includes('[')).map(file=>'/'+path.relative('app',path.dirname(file)).split(path.sep).filter(Boolean).join('/')).filter(route=>!devOnly.has(route));
+const routes=walk('app').filter(file=>file.endsWith('page.tsx')&&!file.includes('[')).map(file=>'/'+path.relative('app',path.dirname(file)).split(path.sep).filter(segment=>segment&&!/^(.+)$/.test(segment)).join('/')).filter(route=>!devOnly.has(route));
 // صفحات الخدمات الثماني والنماذج المبنية مسارات ديناميكية، فتُضاف من السجل الموحد.
 routes.push(...serviceCatalog.map(s=>'/services/'+s.slug),...portfolioProjects.map(p=>'/work/concepts/'+p.slug));
 routes.push(...sampleProjects.filter(p=>p.published&&!p.archived).map(p=>'/work/'+p.slug),...articles.map(a=>'/insights/'+a.slug),...Object.keys(demoMeta).map(slug=>'/demos/'+slug));

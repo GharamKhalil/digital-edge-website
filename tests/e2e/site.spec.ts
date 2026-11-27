@@ -127,6 +127,8 @@ test('reduced motion disables gallery animations',async({page})=>{
 
 test('FAQ and inquiry validation work without sending customer data',async({page})=>{
   await page.goto('/faq?lang=en',{waitUntil:'domcontentloaded'});
+  // A click before hydration can be undone when React takes over the accordion state; wait as the contact step does.
+  await waitForInteractive(page);
   const details=page.locator('.faq-page details').first();
   await details.locator('summary').click();
   await expect(details).toHaveAttribute('open','');

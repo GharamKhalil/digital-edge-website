@@ -12,7 +12,9 @@ import {brand,brandVars,brandThemeCss} from '../config/brand.ts';
 
 test('six navigation entries point to actual independent pages in the requested order',()=>{
  assert.deepEqual(mainNavigation.map(item=>item.url),['/','/about','/services','/work','/faq','/contact']);
- for(const item of mainNavigation)assert.ok(fs.existsSync('app'+(item.url==='/'?'':item.url)+'/page.tsx'));
+ // A page may sit inside a route group folder such as app/work/(gallery)/page.tsx; the URL stays /work.
+ const pageExists=url=>{const dir='app'+(url==='/'?'':url);return fs.existsSync(dir+'/page.tsx')||fs.readdirSync(dir).some(entry=>/^(.+)$/.test(entry)&&fs.existsSync(dir+'/'+entry+'/page.tsx'))};
+ for(const item of mainNavigation)assert.ok(pageExists(item.url),item.url);
  assert.deepEqual(serviceGroups.map(group=>group.id),['build','design','operate']);
  assert.equal(workflow.length,4);
 });
