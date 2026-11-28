@@ -88,8 +88,8 @@ test('every one of the eight services shows its published work or an empty state
 test('navigation, themes, language, forms and protected APIs',async({page,request})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/?lang=ar',{waitUntil:'domcontentloaded'});
-  await expect(async()=>{if(!await page.locator('.me-mobile-nav').count())await page.locator('.me-menu-toggle').click();await expect(page.locator('.me-mobile-nav')).toBeVisible({timeout:1500})}).toPass({timeout:15000});
-  await page.locator('.me-mobile-nav .services-expand').click();
+  await expect(async()=>{if(!await page.locator('.me-mobile-nav').isVisible())await page.locator('.me-menu-toggle').click();await expect(page.locator('.me-mobile-nav')).toBeVisible({timeout:1500})}).toPass({timeout:15000});
+  await page.locator('.me-mobile-nav .menu-expand[data-menu=services]').click();
   await expect(page.locator('#mobile-services-list')).toBeVisible();
   await page.keyboard.press('Escape');
   await page.locator('.theme-toggle').click();
@@ -97,7 +97,7 @@ test('navigation, themes, language, forms and protected APIs',async({page,reques
   expect(['light','dark']).toContain(theme);
   await page.locator('.me-language').click();
   await expect(page.locator('html')).toHaveAttribute('dir','ltr');
-  for(const route of ['/services','/services/websites','/work','/work/concepts/smile-clinic','/work/samples/commerce-studio','/faq','/contact','/project-builder','/admin/login']){
+  for(const route of ['/services','/services/websites','/industries','/work','/work/concepts/smile-clinic','/work/samples/commerce-studio','/faq','/contact','/project-builder','/admin/login']){
     const response=await page.goto(route+'?lang=en',{waitUntil:'domcontentloaded'});
     expect(response?.status(),route).toBe(200);
     await expect(page.locator('main')).toBeVisible();
@@ -112,10 +112,10 @@ test('desktop services menu opens and closes with Escape',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
   await waitForInteractive(page);
-  await page.locator('.me-desktop-nav .services-expand').click();
-  await expect(page.locator('#desktop-services-list')).toBeVisible();
+  await page.locator('.me-desktop-nav .menu-expand[data-menu=services]').click();
+  await expect(page.locator('#desktop-services-menu')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.locator('#desktop-services-list')).not.toBeVisible();
+  await expect(page.locator('#desktop-services-menu')).toBeHidden();
 });
 
 test('reduced motion disables gallery animations',async({page})=>{

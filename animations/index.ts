@@ -5,3 +5,4 @@ export {ScrollReveal, Stagger, ImageReveal, Parallax} from './Reveal';
 export {MagneticButton, PageTransition} from './Interaction';
 export {useStackedGallery} from './stacked-gallery';
 export {useMountedOnClient} from './use-motion';
+export {useMenuMotion, MENU_ITEM} from './menu';

@@ -1,8 +1,8 @@
 import type {Project} from '../lib/types';
 import type {PortfolioProject} from './portfolio/types';
-import {normalizeServiceId} from './catalog/services';
+import {normalizeServiceId,serviceCatalog} from './catalog/services';
 import {retiredConceptServices} from './catalog/legacy';
-import {portfolioProjects} from './portfolio/projects';
+import {portfolioProjects,projectsForService} from './portfolio/projects';
 import {sampleProjects} from './projects';
 
 // واجهة قراءة واحدة للسجلات الحالية، دون نقل بيانات أو تعديل مخطط D1.
@@ -13,6 +13,12 @@ export {serviceCatalog,serviceById,serviceBySlug,normalizeServiceId,isServiceId}
 export type PublicProject =
   | {source:'managed';project:Project}
   | {source:'portfolio';project:PortfolioProject};
+
+/** الخدمات التي لها أعمال منشورة ثابتة (نموذج تطبيقي أو عينة)، بترتيب السجل؛ لقائمة "أعمالنا" في الهيدر.
+ * مشاريع لوحة الإدارة لا تُعرف هنا (تُقرأ من D1 في الخادم)، فتظهر عبر "كل الأعمال" وتصنيفات صفحة الأعمال. */
+export function servicesWithPublicWork(){
+  return serviceCatalog.filter(service=>projectsForService(service.id).length>0||sampleProjects.some(project=>project.published&&!project.archived&&normalizeServiceId(project.category)===service.id));
+}
 
 /** مميز أولًا ثم الترتيب ثم الاسم، ليكون الاختيار ثابتًا بين الطلبات. */
 const byFeaturedThenOrder=(a:Project,b:Project)=>Number(!!b.featured)-Number(!!a.featured)||(a.order??100)-(b.order??100)||a.slug.localeCompare(b.slug);

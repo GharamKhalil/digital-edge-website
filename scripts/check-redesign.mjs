@@ -10,8 +10,9 @@ for(const lang of ['ar','en']){
   const html=await response.text();
   const nav=html.match(/<nav class="me-desktop-nav"[\s\S]*?<\/nav>/)?.[0];
   assert.ok(nav,route+' nav');
-  const links=[...nav.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
-  assert.deepEqual(links,routes.map(path=>path+(lang==='en'?'?lang=en':'')),route+' six links');
+  // الروابط الرئيسية فقط (روابط القوائم المنسدلة داخل nav نفسه مخفية حتى تُفتح).
+  const links=[...nav.matchAll(/<a\b[^>]*\bclass="me-nav-link[^>]*>/g)].map(match=>match[0].match(/href="([^"]+)"/)[1]);
+  assert.deepEqual(links,['/','/about','/services','/industries','/work','/faq'].map(path=>path+(lang==='en'?'?lang=en':'')),route+' six links');
   assert.ok(html.includes('class="site '+lang+'"'),route+' locale');
   assert.ok(html.includes('class="theme-toggle"'),route+' theme control');
   assert.ok(html.includes('data-theme="dark"'),route+' dark palette');

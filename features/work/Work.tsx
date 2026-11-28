@@ -2,6 +2,7 @@
 // المعرض: البحث والتصنيفات في الرابط، والبطاقة المشتركة داخل shared.
 import { Search } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { projectsForService } from '../../content/portfolio/projects';
 import { services } from '../../content/services';
 import { filterProjects } from '../../lib/project-display';
 import type { Project } from '../../lib/types';
@@ -16,7 +17,9 @@ export function Work({ projects }: {
   const category = params.get('category') || 'all';
   const search = params.get('q') || '';
   const filtered = filterProjects(projects, category, search);
-  const categories = services.filter(service => projects.some(project => project.category === service.slug));
+  // التصنيف من الرابط (?category=معرّف الخدمة، كما في قائمة "أعمالنا" في الهيدر) يصفّي النماذج المبنية والمشاريع معًا.
+  const categories = services.filter(service => projects.some(project => project.category === service.slug) || projectsForService(service.slug).length > 0);
+  const onlyConcepts = !filtered.length && !search && category !== 'all' && projectsForService(category).length > 0;
   const unknown = [...new Set(projects.map(project => project.category))]
     .filter(value => !services.some(service => service.slug === value));
   function change(key: string, value: string) {
@@ -35,7 +38,7 @@ export function Work({ projects }: {
   }
   return <>
     <PageHero label={t('معرض الأعمال', 'OUR WORK')} title={t('أعمال تُشاهد. وتجارب تُستخدم.', 'Work to explore. Experiences to try.')} desc={t('مشاريع العملاء وأعمال الفريق والنماذج التطبيقية، مع توضيح دورنا وروابط التجربة حين تتوفر.', 'Client projects, team work and interactive concepts, with our contribution and demos where available.')} />
-    <PortfolioIndex />
+    <PortfolioIndex service={category} />
     <section className="section container">
       <div className="work-tools">
         <div className="pills" role="group" aria-label={t('تصنيف الأعمال', 'Project category')}>
@@ -58,12 +61,14 @@ export function Work({ projects }: {
         </label>
       </div>
       <p className="results-count" role="status">
-        {filtered.length}
-        {t('أعمال معروضة', 'projects')}
+        {onlyConcepts ? t('أعمال هذه الخدمة نماذج تطبيقية معروضة أعلاه.', 'This service’s work is shown above as built concepts.') : <>
+          {filtered.length}
+          {t('أعمال معروضة', 'projects')}
+        </>}
       </p>
       {filtered.length ? <div className="projects-grid work-grid">
         {filtered.map(project => <ProjectCard key={project.id} project={project} />)}
-      </div> : <div className="empty-state">
+      </div> : onlyConcepts ? null : <div className="empty-state">
         <Search size={32} />
         <h2>
           {projects.length ? t('لا توجد أعمال تطابق البحث', 'No matching projects') : t('الأعمال الجديدة ستظهر هنا', 'New work will appear here')}

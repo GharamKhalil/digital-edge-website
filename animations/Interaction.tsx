@@ -36,7 +36,7 @@ export function MagneticButton({children, strength = 0.25}: {children: ReactNode
 
 /**
  * انتقال صفحة: يظهر المحتوى بانزلاق قصير عند الوصول إليه بتنقل داخل الموقع (routeKey يتغير مع المسار).
- * لا يعمل عند التحميل الأول، فلا يتأخر ظهور المحتوى الرئيسي. يُطبَّق على قشرة الموقع في المرحلة 05.
+ * لا يعمل عند التحميل الأول، فلا يتأخر ظهور المحتوى الرئيسي. مطبّق على قشرة الموقع (shared/site/Site.tsx) منذ المرحلة 05.
  */
 export function PageTransition({routeKey, children}: {routeKey: string; children: ReactNode}) {
   const ref = useRef<HTMLDivElement>(null);

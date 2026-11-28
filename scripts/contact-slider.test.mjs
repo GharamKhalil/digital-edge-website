@@ -101,7 +101,7 @@ test('contact panel handles Escape, outside pointer, close and direct link activ
  }
 });
 test('header updates aria-expanded when contact panel opens and closes',()=>{
- const h=hooks();const Header=load('shared/site/Header.tsx',{'react':h.api,'react/jsx-runtime':runtime,'lucide-react':{},'next/link':{default:'Link'},'next/navigation':{usePathname:()=>'/work',useSearchParams:()=>new URLSearchParams()},'../../config/brand':{brand},'../../content/navigation':{mainNavigation},'./ContactPopover':{default:'ContactPopover'},'../../features/services/ServiceMegaMenu':{default:'ServiceMegaMenu'},'./Site':site,'./ThemeToggle':{default:'ThemeToggle'}}).default;
+ const h=hooks();const Header=load('shared/site/Header.tsx',{'react':h.api,'react/jsx-runtime':runtime,'lucide-react':{},'next/link':{default:'Link'},'next/navigation':{usePathname:()=>'/work',useSearchParams:()=>new URLSearchParams()},'../../config/brand':{brand},'../../content/navigation':{mainNavigation},'./ContactPopover':{default:'ContactPopover'},'./header/DesktopMenuPanel':{DesktopMenuPanel:'DesktopMenuPanel'},'./header/MobileMenu':{MobileMenu:'MobileMenu',MOBILE_MENU_ID:'me-mobile-navigation'},'./Site':site,'./ThemeToggle':{default:'ThemeToggle'}},{window:{scrollY:0,addEventListener(){},removeEventListener(){}},requestAnimationFrame:()=>1,cancelAnimationFrame(){}}).default;
  h.mount(Header);const trigger=()=>elements(h.tree).find(node=>node.props.className==='header-chat');
  assert.equal(trigger().props['aria-expanded'],false);assert.equal(trigger().props['aria-controls'],'contact-options');
  assert.equal(trigger().props['aria-label'],'وسائل التواصل');assert.ok(!elements(trigger()).some(node=>node.type==='span'));

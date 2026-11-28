@@ -5,8 +5,9 @@
 ## نقطة الاستئناف
 
 - الفرع: `feature/professional-redesign`. نقطة الاستعادة قبل عمل Claude Code: `c532818`.
-- آخر مرحلة مغلقة: **04 — PASS WITH DOCUMENTED LIMITATIONS** (`PHASE-04-REPORT.md`).
-- التالي: **المرحلة 05 — الشريط العلوي والقوائم**: تطبيق `PageTransition` على القشرة، وحركة القوائم بنظام `animations/`، ومعالجة البند 22 في `TECH-DEBT.md` (الصفحات فارغة دون JavaScript) إن أمكن ضمن القشرة.
+- آخر مرحلة مغلقة: **05 — PASS WITH DOCUMENTED LIMITATIONS** (`PHASE-05-REPORT.md`).
+- التالي: **المرحلة 06 — واجهة البداية Hero**. الهيدر الجديد في `shared/site/Header.tsx` و`shared/site/header/`؛ القوائم من `content/navigation-menus.ts`؛ القطاعات من `content/catalog/sectors.ts`.
+- بعد تعديل مكوّن في القشرة أثناء عمل خادم التطوير: أعد تشغيله قبل الاختبار (البند 24 في `TECH-DEBT.md`).
 - الحركة: `animations/` و`MOTION-SYSTEM.md`؛ لا مكتبة حركة أخرى، ولا CSS يخفي شيئًا مسبقًا.
 - المكونات الجديدة في `shared/components` والرموز في `config/brand.ts`؛ الدليل `DESIGN-SYSTEM.md`. استخدمها في كل صفحة يعاد تصميمها.
 - مصدر الخدمات الوحيد: `content/catalog/services.ts`. لا تضف خدمة أو قائمة خدمات في مكان آخر.
@@ -21,7 +22,7 @@
 | 02 | توحيد الخدمات الثماني والمشاريع | **PASS WITH DOCUMENTED LIMITATIONS** | `PHASE-02-REPORT.md`, `SERVICE-MIGRATION-MAP.md` |
 | 03 | الهوية البصرية ونظام التصميم | **PASS WITH DOCUMENTED LIMITATIONS** | `PHASE-03-REPORT.md`, `DESIGN-SYSTEM.md` |
 | 04 | تأسيس GSAP ونظام الحركات | **PASS WITH DOCUMENTED LIMITATIONS** | `PHASE-04-REPORT.md`, `MOTION-SYSTEM.md` |
-| 05 | الشريط العلوي والقوائم | لم يبدأ | — |
+| 05 | الشريط العلوي والقوائم | **PASS WITH DOCUMENTED LIMITATIONS** | `PHASE-05-REPORT.md` |
 | 06 | واجهة البداية Hero | لم يبدأ | — |
 | 07 | أقسام الصفحة الرئيسية | لم يبدأ | — |
 | 08 | الصفحات الداخلية | لم يبدأ | — |
@@ -75,3 +76,11 @@
 4. إصلاح تحذير hydration في WebKit سببه تسجيل ScrollTrigger قبل hydration.
 5. اكتُشف أن كل الصفحات فارغة دون JavaScript بسبب بث `<Suspense>` (البند 22، P1 قبل الإنتاج).
 6. الفحوص: Node 71/71، e2e 27/26/25، runtime 16/4/4 تطويرًا وإنتاجًا، smoke إنتاج 54/66.
+
+### 2026-11-28 — Claude Code، المرحلة 05
+
+1. البند 22: الصفحات تظهر دون JavaScript (إزالة Suspense على مستوى الصفحات، و`dynamic=force-dynamic` في الجذر، وإزالة `loading.tsx` للأعمال).
+2. تنقل الخطة الستة مع القطاعات، والتواصل خارج الصف. سجل القطاعات وصفحة `/industries`.
+3. قوائم الخدمات والقطاعات والأعمال من السجلات، بالنقر ولوحة المفاتيح وEscape والنقر خارجها؛ قائمة جوال كاملة الشاشة بقفل التمرير أثناء الفتح فقط وإعادة التركيز؛ حركة GSAP قابلة للإلغاء؛ هيدر ثابت بتغير خلفية؛ `PageTransition` على القشرة (البند 23).
+4. إصلاحات: قفز الصفحة عند Escape (focus داخل هيدر sticky)، وزر المساعد فوق القائمة، وقسم خدمات الجوال الضيق.
+5. الفحوص: Node 75/75، e2e 39/38/38 (+1 متخطى عمدًا)، runtime 16/4/4 تطويرًا وإنتاجًا، smoke إنتاج 55/66، lint 0 أخطاء.

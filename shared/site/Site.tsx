@@ -1,14 +1,15 @@
 // العناصر العامة لجميع الصفحات: السياق، الأزرار، الترويسة، التذييل.
 'use client';
-import { ArrowUpLeft, ArrowUpRight, Bike, Code2, Factory, Store, Truck, ExternalLink, Globe, Headphones, Layers, LayoutDashboard, PackageCheck, PenTool, Play, Plus, Receipt, ShieldCheck, ShoppingBag, Smartphone, Workflow } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight, Bike, Building2, Code2, Factory, Store, Truck, ExternalLink, Globe, Headphones, HeartHandshake, Layers, LayoutDashboard, PackageCheck, PenTool, Play, Plus, Receipt, ShieldCheck, ShoppingBag, Smartphone, Workflow } from 'lucide-react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { brand } from '../../config/brand';
 import { services } from '../../content/services';
 import { projectKind } from '../../lib/project-display';
 import type { Lang, Project } from '../../lib/types';
 import Header from './Header';
+import { PageTransition } from '../../animations/Interaction';
 import {AssistantProvider} from '../../features/assistant/AssistantProvider';
 import AssistantWidget from '../../features/assistant/AssistantWidget';
 import {LANGUAGE_STORAGE_KEY} from './language';
@@ -25,6 +26,7 @@ export function Site({ children }: {
   children: React.ReactNode;
 }) {
   const q = useSearchParams();
+  const pathname = usePathname();
   const lang: Lang = q.get('lang') === 'en' ? 'en' : 'ar';
   const t = (a: string, b: string) => lang === 'ar' ? a : b;
   const href = (s: string) => {
@@ -43,7 +45,8 @@ export function Site({ children }: {
       </a>
       <Header />
       <main id="main">
-        {children}
+        {/* انتقال قصير بين الصفحات عند التنقل الداخلي فقط (تغيّر المسار، لا اللغة أو التصفية)؛ لا يعمل عند التحميل الأول. */}
+        <PageTransition routeKey={pathname}>{children}</PageTransition>
       </main>
       <Footer />
       <BackTop />
@@ -54,7 +57,7 @@ export function Site({ children }: {
 export function Icon({ name, size = 24 }: {
   name: string;
   size?: number;
-}) { const all: Record<string, typeof Globe> = { Bike, Factory, Store, Truck, Globe, ShoppingBag, Smartphone, LayoutDashboard, Receipt, Workflow, PenTool, PackageCheck, Headphones, Layers, Code2, ShieldCheck }; const I = all[name] || Layers; return <I size={size} strokeWidth={1.6} />; }
+}) { const all: Record<string, typeof Globe> = { Bike, Building2, HeartHandshake, Factory, Store, Truck, Globe, ShoppingBag, Smartphone, LayoutDashboard, Receipt, Workflow, PenTool, PackageCheck, Headphones, Layers, Code2, ShieldCheck }; const I = all[name] || Layers; return <I size={size} strokeWidth={1.6} />; }
 export function Arrow() { const { lang } = useSite(); return lang === 'ar' ? <ArrowUpLeft size={18} /> : <ArrowUpRight size={18} />; }
 export function Button({ children, to, secondary = false, className = '' }: {
   children: React.ReactNode;

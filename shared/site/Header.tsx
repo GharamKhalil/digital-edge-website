@@ -1,68 +1,111 @@
 'use client';
-// الروابط الأساسية في navigation؛ الخدمات الفعلية في ServiceMegaMenu.
+// الهيدر: الشعار، التنقل الرئيسي وقوائمه المنسدلة، اللغة، الوضع، وسائل التواصل، ابدأ مشروعك، وقائمة الجوال.
+// عناصر التنقل في content/navigation.ts، ومحتوى القوائم في content/navigation-menus.ts (مشتق من السجلات)،
+// واللوحات في ./header، والحركة في animations/menu.ts. القوائم تفتح بالنقر ولوحة المفاتيح لا بالمرور وحده.
 import Link from 'next/link';
 import {usePathname,useSearchParams} from 'next/navigation';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {Globe,Menu,X,ChevronDown,MessageCircle} from 'lucide-react';
 import {brand} from '../../config/brand';
-import {mainNavigation} from '../../content/navigation';
+import {mainNavigation,type NavMenu} from '../../content/navigation';
 import ContactPopover from './ContactPopover';
-import ServiceMegaMenu from '../../features/services/ServiceMegaMenu';
+import {DesktopMenuPanel} from './header/DesktopMenuPanel';
+import {MobileMenu,MOBILE_MENU_ID} from './header/MobileMenu';
 import {useSite} from './Site';
 import ThemeToggle from './ThemeToggle';
+
+/** يطابق نقطة التحول في Header.css: فوقها تنقل الكمبيوتر، وتحتها قائمة الجوال. */
+const DESKTOP='(min-width: 1280px)';
+const menus=mainNavigation.flatMap(item=>item.menu?[item.menu]:[]);
+type MenuState={current:NavMenu|null;previous:NavMenu|null};
+
 export default function Header(){
   const {t,href,lang}=useSite();
+  const path=usePathname();const query=useSearchParams();const search=query.toString();
   const [contactOpen,setContactOpen]=useState(false);
   const contactTrigger=useRef<HTMLButtonElement>(null);
-  const closeContact=useCallback(()=>setContactOpen(false),[]);
-  const path=usePathname();const query=useSearchParams();const search=query.toString();
-  const [open,setOpen]=useState(false);const [mega,setMega]=useState(false);const [mobileServices,setMobileServices]=useState(false);
-  const toggle=useRef<HTMLButtonElement>(null);const servicesToggle=useRef<HTMLButtonElement>(null);const mobileToggle=useRef<HTMLButtonElement>(null);const root=useRef<HTMLElement>(null);
-  function close(){setOpen(false);setMega(false);setMobileServices(false);setContactOpen(false)}
+  const closeContact=useCallback(()=>setContactOpen(false),[setContactOpen]);
+  const [menu,setMenu]=useState<MenuState>({current:null,previous:null});
+  const [mobileOpen,setMobileOpen]=useState(false);
+  const [scrolled,setScrolled]=useState(false);
+  const root=useRef<HTMLElement>(null);const mobileToggle=useRef<HTMLButtonElement>(null);
+  const menuButtons=useRef<Partial<Record<NavMenu,HTMLButtonElement|null>>>({});
+  const openMenu=(next:NavMenu|null)=>setMenu(state=>state.current===next?state:{current:next,previous:state.current});
+  function closeMenus(){openMenu(null);setMobileOpen(false)}
+  function close(){closeMenus();setContactOpen(false)}
+  // أي تنقل (مسار أو لغة أو تصنيف) يغلق القوائم.
   const route=path+'?'+search;
   const [previousRoute,setPreviousRoute]=useState(route);
   if(previousRoute!==route){setPreviousRoute(route);close()}
+  const openKey=menu.current;const anyOpen=openKey!==null||mobileOpen;
   useEffect(()=>{
-    if(!open&&!mega)return;
+    if(!anyOpen)return;
+    const header=root.current;
+    // داخل المؤثر: دوال التعيين ثابتة، فلا يُعاد تسجيل المستمعين مع كل رسم.
+    const closeAll=()=>{setMenu(state=>state.current===null?state:{current:null,previous:state.current});setMobileOpen(false)};
     function key(event:KeyboardEvent){
       if(event.key!=='Escape')return;
-      if(mega){setMega(false);servicesToggle.current?.focus()}
-      else if(mobileServices){setMobileServices(false);mobileToggle.current?.focus()}
-      else{setOpen(false);toggle.current?.focus()}
+      // preventScroll: الهيدر ظاهر دائمًا، وfocus() على عنصر داخل هيدر sticky يحرّك الصفحة في Chromium (كما في ContactPopover).
+      if(openKey){menuButtons.current[openKey]?.focus({preventScroll:true});closeAll()}
+      else{setMobileOpen(false);mobileToggle.current?.focus({preventScroll:true})}
     }
-    function outside(event:PointerEvent){if(!root.current?.contains(event.target as Node))close()}
-    const media=matchMedia('(min-width: 1280px)');const resize=()=>close();
-    document.addEventListener('keydown',key);document.addEventListener('pointerdown',outside);media.addEventListener('change',resize);
-    return()=>{document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',outside);media.removeEventListener('change',resize)};
-  },[open,mega,mobileServices]);
+    function outside(event:PointerEvent){if(!header?.contains(event.target as Node))closeAll()}
+    // خروج التركيز من الهيدر بلوحة المفاتيح يغلق القائمة، فلا تبقى مفتوحة فوق محتوى يتصفحه المستخدم.
+    function focusOut(event:FocusEvent){const next=event.relatedTarget as Node|null;if(next&&!header?.contains(next))closeAll()}
+    const media=matchMedia(DESKTOP);
+    document.addEventListener('keydown',key);document.addEventListener('pointerdown',outside);header?.addEventListener('focusout',focusOut);media.addEventListener('change',closeAll);
+    return()=>{document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',outside);header?.removeEventListener('focusout',focusOut);media.removeEventListener('change',closeAll)};
+  },[anyOpen,openKey]);
+  // تغير خلفية خفيف بعد بدء التمرير؛ الارتفاع ثابت فلا يقفز المحتوى ولا تتغير إزاحة الروابط الداخلية.
+  useEffect(()=>{
+    let frame=0;
+    const update=()=>{frame=0;setScrolled(window.scrollY>8)};
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+    schedule();window.addEventListener('scroll',schedule,{passive:true});
+    return()=>{window.removeEventListener('scroll',schedule);cancelAnimationFrame(frame)};
+  },[]);
   const language=new URLSearchParams(search);language.set('lang',lang==='ar'?'en':'ar');
-  const active=(url:string)=>url==='/'?path==='/':path===url||path.startsWith(url+'/')||(url==='/services'&&path.startsWith('/solutions'))||(url==='/about'&&path==='/process');
-  function focusFirst(id:string){requestAnimationFrame(()=>document.getElementById(id)?.querySelector<HTMLAnchorElement>('a')?.focus())}
-  function servicesButton(mobile:boolean){
-    const expanded=mobile?mobileServices:mega;
-    const id=mobile?'mobile-services-list':'desktop-services-list';
-    return <button ref={mobile?mobileToggle:servicesToggle} type="button" className="services-expand" aria-label={t('عرض قائمة الخدمات','Show services menu')} aria-expanded={expanded} aria-controls={id}
-      onClick={event=>{if(mobile)setMobileServices(!expanded);else setMega(!expanded);if(!expanded&&event.detail===0)focusFirst(id)}}
-      onKeyDown={event=>{if(event.key==='ArrowDown'){event.preventDefault();if(mobile)setMobileServices(true);else setMega(true);focusFirst(id)}}}><ChevronDown size={17}/></button>;
+  const isActive=(url:string)=>url==='/'?path==='/':path===url||path.startsWith(url+'/')||(url==='/services'&&path.startsWith('/solutions'))||(url==='/about'&&path==='/process');
+  /** رابط داخل قائمة يطابق الصفحة الحالية بالضبط (المسار والتصنيف). روابط الأقسام (#) لا تُعلَّم. */
+  const isCurrent=(target:string)=>{
+    if(target.includes('#'))return false;
+    const [pathname,params='']=target.split('?');
+    return pathname===path&&(new URLSearchParams(params).get('category')||null)===(query.get('category')||null);
+  };
+  function focusFirst(id:string){requestAnimationFrame(()=>document.getElementById(id)?.querySelector<HTMLAnchorElement>('a')?.focus({preventScroll:true}))}
+  function toggleMenu(key:NavMenu,keyboard:boolean){
+    const opening=openKey!==key;
+    setContactOpen(false);openMenu(opening?key:null);
+    if(opening&&keyboard)focusFirst('desktop-'+key+'-menu');
   }
-  function links(mobile=false){return mainNavigation.map(item=><div className="main-nav-item" key={item.url}>
-    <div className="nav-item-row"><Link href={href(item.url)} onClick={close} className={active(item.url)?'is-current':''} aria-current={active(item.url)?'page':undefined}>{t(item.ar,item.en)}</Link>{item.url==='/services'&&servicesButton(mobile)}</div>
-    {mobile&&item.url==='/services'&&mobileServices&&<ServiceMegaMenu id="mobile-services-list" onNavigate={close}/>}
-  </div>)}
-  return <header ref={root} className={'me-header me-header--'+brand.headerStyle}>
+  return <header ref={root} className={'me-header me-header--'+brand.headerStyle} data-scrolled={scrolled?'true':undefined}>
     <div className="container me-header-row">
       <Link className="me-header-brand" href={href('/')} aria-label={t('ديجيتال إيدج — الرئيسية','Digital Edge — Home')}><img className="identity-mark" src={brand.logo} width={2172} height={724} alt="DIGITAL EDGE — ديجيتال إيدج"/></Link>
-      <nav className="me-desktop-nav" aria-label={t('التنقل الرئيسي','Main navigation')}>{links()}</nav>
+      <nav className="me-desktop-nav" aria-label={t('التنقل الرئيسي','Main navigation')}>
+        <ul className="me-nav-list">
+          {mainNavigation.map(item=>{
+            const active=isActive(item.url);const expanded=!!item.menu&&openKey===item.menu;
+            return <li key={item.url} className={'me-nav-item'+(item.menu?' has-menu':'')+(expanded?' is-open':'')}>
+              <Link className={'me-nav-link'+(active?' is-current':'')} href={href(item.url)} onClick={close} aria-current={active?(isCurrent(item.url)?'page':'true'):undefined}>{item[lang]}</Link>
+              {item.menu&&<button ref={element=>{menuButtons.current[item.menu!]=element}} type="button" className="menu-expand" data-menu={item.menu}
+                aria-expanded={expanded} aria-controls={'desktop-'+item.menu+'-menu'} aria-label={t('عرض قائمة '+item.ar,'Show '+item.en+' menu')}
+                onClick={event=>toggleMenu(item.menu!,event.detail===0)}
+                onKeyDown={event=>{if(event.key==='ArrowDown'){event.preventDefault();setContactOpen(false);openMenu(item.menu!);focusFirst('desktop-'+item.menu+'-menu')}}}><ChevronDown size={16}/></button>}
+            </li>;
+          })}
+        </ul>
+        {menus.map(key=><DesktopMenuPanel key={key} menu={key} id={'desktop-'+key+'-menu'} open={openKey===key}
+          quiet={openKey===key?menu.previous!==null&&menu.previous!==key:openKey!==null} onNavigate={close} isCurrent={isCurrent}/>)}
+      </nav>
       <div className="me-header-tools">
         <Link className="me-language" href={path+'?'+language.toString()} aria-label={t('Switch to English','التبديل إلى العربية')}><Globe size={18}/><span>{lang==='ar'?'EN':'ع'}</span></Link>
         <ThemeToggle/>
-        <button ref={contactTrigger} className="header-chat" type="button" aria-haspopup="dialog" aria-controls="contact-options" aria-expanded={contactOpen} onClick={()=>{setOpen(false);setMega(false);setMobileServices(false);setContactOpen(!contactOpen)}} aria-label={t('وسائل التواصل','Contact channels')}><MessageCircle size={21}/></button>
+        <button ref={contactTrigger} className="header-chat" type="button" aria-haspopup="dialog" aria-controls="contact-options" aria-expanded={contactOpen} onClick={()=>{closeMenus();setContactOpen(!contactOpen)}} aria-label={t('وسائل التواصل','Contact channels')}><MessageCircle size={21}/></button>
         {contactOpen&&<ContactPopover onClose={closeContact} trigger={contactTrigger}/>}
         <Link className="me-project" href={href('/project-builder')}>{t('ابدأ مشروعك','Start a project')}</Link>
-        <button ref={toggle} type="button" className="me-menu-toggle" onClick={()=>{setOpen(!open);setMega(false)}} aria-expanded={open} aria-controls="me-mobile-navigation" aria-label={open?t('إغلاق القائمة','Close menu'):t('فتح القائمة','Open menu')}>{open?<X size={23}/>:<Menu size={23}/>}</button>
+        <button ref={mobileToggle} type="button" className="me-menu-toggle" onClick={()=>{openMenu(null);setContactOpen(false);setMobileOpen(!mobileOpen)}} aria-expanded={mobileOpen} aria-controls={MOBILE_MENU_ID} aria-label={mobileOpen?t('إغلاق القائمة','Close menu'):t('فتح القائمة','Open menu')}>{mobileOpen?<X size={23}/>:<Menu size={23}/>}</button>
       </div>
     </div>
-    {mega&&<div className="desktop-mega-wrap container"><ServiceMegaMenu id="desktop-services-list" onNavigate={close}/></div>}
-    {open&&<nav id="me-mobile-navigation" className="me-mobile-nav" aria-label={t('قائمة الجوال','Mobile navigation')}>{links(true)}<Link className="me-project-mobile" href={href('/project-builder')} onClick={close}>{t('ابدأ مشروعك','Start a project')}</Link></nav>}
+    <MobileMenu open={mobileOpen} onNavigate={close} isActive={isActive} isCurrent={isCurrent}/>
   </header>;
 }

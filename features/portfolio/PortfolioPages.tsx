@@ -176,14 +176,17 @@ export function PortfolioProjectPage({ slug }: { slug: string }) {
   </div>;
 }
 
-/** Portfolio grouped by service, used at the top of /work. */
-export function PortfolioIndex() {
+/** Portfolio grouped by service, used at the top of /work. `service` (من ?category) يعرض مجموعة خدمة واحدة. */
+export function PortfolioIndex({ service = 'all' }: { service?: string }) {
   const { t, lang, href } = useSite();
   const [filter, setFilter] = useState<'all' | 'live'>('all');
+  const groups = portfolioServices.filter(s => service === 'all' || s.id === service);
+  const total = groups.reduce((sum, s) => sum + projectsForService(s.id).length, 0);
+  if (!total) return null;
   return <section className="container section pf-index">
-    <div className="section-heading"><div><Eyebrow>{t('معرض المشاريع التطبيقية', 'APPLIED PROJECTS')}</Eyebrow><h2>{t(portfolioProjects.length + ' نماذج تطبيقية مبنية', portfolioProjects.length + ' built applied concepts')}</h2></div>
+    <div className="section-heading"><div><Eyebrow>{t('معرض المشاريع التطبيقية', 'APPLIED PROJECTS')}</Eyebrow><h2>{t(total + ' نماذج تطبيقية مبنية', total + ' built applied concepts')}</h2></div>
       <div className="pills" role="group">{(['all', 'live'] as const).map(f => <button key={f} className={filter === f ? 'active' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? t('الكل', 'All') : t('التجارب المباشرة', 'Live demos')}</button>)}</div></div>
-    {portfolioServices.map(s => {
+    {groups.map(s => {
       const list = projectsForService(s.id).filter(p => filter === 'all' || p.status === 'live');
       if (!list.length) return null;
       return <div key={s.slug} className="pf-index-group">

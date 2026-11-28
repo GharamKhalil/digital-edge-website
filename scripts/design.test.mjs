@@ -11,7 +11,7 @@ import {resolveTheme,themeInitScript} from '../shared/site/theme.ts';
 import {brand,brandVars,brandThemeCss} from '../config/brand.ts';
 
 test('six navigation entries point to actual independent pages in the requested order',()=>{
- assert.deepEqual(mainNavigation.map(item=>item.url),['/','/about','/services','/work','/faq','/contact']);
+ assert.deepEqual(mainNavigation.map(item=>item.url),['/','/about','/services','/industries','/work','/faq']);
  // A page may sit inside a route group folder such as app/work/(gallery)/page.tsx; the URL stays /work.
  const pageExists=url=>{const dir='app'+(url==='/'?'':url);return fs.existsSync(dir+'/page.tsx')||fs.readdirSync(dir).some(entry=>/^(.+)$/.test(entry)&&fs.existsSync(dir+'/'+entry+'/page.tsx'))};
  for(const item of mainNavigation)assert.ok(pageExists(item.url),item.url);
