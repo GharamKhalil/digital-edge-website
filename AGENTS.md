@@ -1,6 +1,6 @@
 # قواعد العمل في Digital Edge
 
-هذا الملف هو المرجع الوحيد لقواعد العمل الدائمة لأي وكيل برمجي (Codex أو Claude Code أو غيرهما). `CLAUDE.md` يشير إليه فقط.
+هذا الملف هو المرجع الوحيد لقواعد العمل الدائمة لأي وكيل برمجي (Codex أو Claude Code أو غيرهما). `CLAUDE.md` يستورده، ولا يضيف إلا إعدادات أدوات Claude Code (Skills وPlugins وMCP) دون أن يغيّر هذه القواعد.
 خطة العمل الرسمية بمراحلها الاثنتي عشرة: [`docs/MASTER-PLAN-AR.md`](docs/MASTER-PLAN-AR.md). سجل التقدم الدائم: [`docs/DEVELOPMENT-ROADMAP.md`](docs/DEVELOPMENT-ROADMAP.md) وتقارير `docs/PHASE-XX-REPORT.md`.
 
 ## قبل أي تعديل

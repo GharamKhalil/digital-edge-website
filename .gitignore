@@ -21,6 +21,7 @@ next-env.d.ts
 /coverage/
 /test-results/
 /playwright-report/
+/.playwright-mcp/
 /reports/
 /lint-report.json
 
