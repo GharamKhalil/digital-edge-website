@@ -23,14 +23,16 @@ export function MobileMenu({open, onNavigate, isActive, isCurrent}: {
   // كل فتح جديد يبدأ بالأقسام مطوية.
   const [wasOpen, setWasOpen] = useState(open);
   if (wasOpen !== open) { setWasOpen(open); if (open) setSection(null); }
-  // يمنع تمرير الصفحة خلف القائمة أثناء فتحها فقط. overflow على <html> يحفظ موضع التمرير كما هو،
-  // وscrollbar-gutter يمنع قفز التخطيط حين يختفي شريط التمرير على الأجهزة التي تعرضه.
+  // يمنع تمرير الصفحة خلف القائمة أثناء فتحها فقط. overflow على <html> يحفظ موضع التمرير كما هو.
+  // scrollbar-gutter يُحجز فقط إن كان شريط التمرير يأخذ مساحة فعلًا (أجهزة بشريط ظاهر)؛ مع الأشرطة العائمة
+  // (الجوال وmacOS) يضيف حجزه 15px فيضيق عرض الصفحة وتتحرك (اختبار في header.spec.ts).
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
     const previous = {overflow: root.style.overflow, gutter: root.style.scrollbarGutter};
+    const scrollbarTakesSpace = window.innerWidth - root.clientWidth > 0;
     root.style.overflow = 'hidden';
-    root.style.scrollbarGutter = 'stable';
+    if (scrollbarTakesSpace) root.style.scrollbarGutter = 'stable';
     return () => { root.style.overflow = previous.overflow; root.style.scrollbarGutter = previous.gutter; };
   }, [open]);
   return <nav ref={ref} id={MOBILE_MENU_ID} className="me-mobile-nav" aria-label={t('قائمة الجوال', 'Mobile navigation')} data-menu-panel="" hidden={!shown}>

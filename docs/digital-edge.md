@@ -6,7 +6,7 @@
 
 - `config/brand.ts`: الاسم التسويقي والألوان ومسارات الشعار الأفقي والعمودي والروبوت وخلفية الاستوديو، جميعها داخل `public/assets`.
 - `content/services.ts`: الأسماء والوصف والصور ونطاق الخدمات. أضيفت خدمة التصميم وصفحتها `/services/design`، وحُفظت المسارات السابقة.
-- `features/home/slider/content.ts`: ترتيب الشرائح الست ومدة التبديل `HERO_INTERVAL_MS=5000` والانتقال 350ms مع تحميل الصورة التالية مسبقًا. صور الشرائح من خاصية `asset` للخدمة. منطق التوقف والسحب في `HeroSlider.tsx`.
+- `features/home/hero/content.ts`: نص واجهة البداية وعبارات الخدمات الثماني والنموذج المعروض في المشهد (المرحلة 06).
 - `content/navigation.ts` و`content/navigation-menus.ts`: التنقل الستة وقوائم الخدمات والقطاعات والأعمال المشتقة من السجلات. المكونات في `shared/site/Header.tsx` و`shared/site/header/`، والتنسيق في `shared/site/Header.css`.
 - `features/assistant/knowledge.ts`: اقتراحات الأسئلة وقواعد مطابقتها. الردود من `content/services.ts` و`content/faqs.ts`؛ الأسعار والمدة من الإجابة المعتمدة، دون أرقام مخترعة.
 - `features/assistant/AssistantPanel.tsx` و`TeamMessageForm.tsx` و`Assistant.css`: واجهة المحادثة والنموذج. تحميل النافذة عند أول فتح، والرسائل والحقول تبقى في ذاكرة الجلسة عند التصغير فقط.

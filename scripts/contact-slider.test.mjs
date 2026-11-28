@@ -18,7 +18,7 @@ function load(file,imports,globals={}){
  const exports={};const js=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  vm.runInNewContext(js,{exports,URLSearchParams,require:name=>{assert.ok(name in imports,name);return imports[name]},...globals});return exports;
 }
-const content=load('features/home/slider/content.ts',{'../../../content/services':{services}});
+const homeContent=loadTs(new URL('../features/home/content.ts',import.meta.url));
 const jsx=(type,props)=>({type,props:props||{}});
 const runtime={jsx,jsxs:jsx,Fragment:'fragment'};
 function elements(node){return Array.isArray(node)?node.flatMap(elements):node&&typeof node==='object'?[node,...elements(node.props.children)]:[]}
@@ -46,28 +46,7 @@ test('contact configuration hides absent data and creates correct, safe protocol
  for(const [channel,value] of [['x','javascript:alert(1)'],['instagram','https://instagram.com.evil.test/account'],['phone','bad'],['email','qa@example.test?subject=spam'],['whatsapp','https://other.test/12025550123']])assert.equal(contactConfig.contactHref(channel,value),'');
  for(const channel of ['whatsapp','instagram','tiktok','snapchat','x','linkedin','facebook'])assert.match(fs.readFileSync('public/assets/social/'+channel+'.svg','utf8'),/<svg/);
 });
-test('hero changes only name and image every 10000 ms, restarts after selection and cleans up',()=>{
- const h=hooks();let now=0,id=0;const timers=new Map(),images=[];
- const document=new EventTarget();document.hidden=false;const media=new EventTarget();media.matches=false;
- const slider=load('features/home/slider/HeroSlider.tsx',{'react':h.api,'react/jsx-runtime':runtime,'lucide-react':{},'../../../config/brand':{brand},'../../../shared/site/Site':site,'./content':content},{document,matchMedia:()=>media,Image:class{set src(value){images.push(value)}},setTimeout:(fn,delay)=>{const key=++id;timers.set(key,{at:now+delay,fn});return key},clearTimeout:key=>timers.delete(key)}).default;
- h.mount(slider);
- const current=()=>elements(h.tree).find(node=>node.props.className==='hero-art is-active');
- function verify(index){const nodes=elements(h.tree),service=content.heroSlides[index];assert.ok(nodes.some(node=>node.type==='h1'&&node.props.children===content.heroCopy.title[0]));assert.ok(nodes.some(node=>node.props.className==='hero-service-name is-active'&&node.props.children===service.ar));assert.ok(elements(current()).some(node=>node.type==='img'&&node.props.src==='/assets/'+service.asset+'.webp'));assert.deepEqual(nodes.filter(node=>node.type==='Button').map(node=>node.props.to),['/project-builder','/services'])}
- function advance(duration){const end=now+duration;while(true){const next=[...timers].sort((a,b)=>a[1].at-b[1].at)[0];if(!next||next[1].at>end)break;now=next[1].at;timers.delete(next[0]);next[1].fn();h.flush()}now=end}
- verify(0);assert.equal(content.HERO_TRANSITION_MS,450);assert.ok(images.includes('/assets/'+content.heroSlides[1].asset+'.webp'));
- advance(9999);verify(0);advance(1);verify(1);
- for(let i=2;i<=12;i++){advance(10000);verify(i%6)}
- advance(9000);verify(0);elements(h.tree).find(node=>node.type==='button'&&node.props['aria-current']==='true').props.onClick();h.flush();advance(9999);verify(0);advance(1);verify(1);
- h.tree.props.onPointerEnter({pointerType:'mouse'});h.flush();advance(12000);verify(1);
- h.tree.props.onPointerLeave();h.flush();advance(10000);verify(2);
- h.tree.props.onPointerDown({pointerType:'touch',target:{closest:()=>true}});h.flush();advance(12000);verify(2);
- h.tree.props.onPointerUp({});h.flush();advance(10000);verify(3);
- document.hidden=true;document.dispatchEvent(new Event('visibilitychange'));h.flush();advance(12000);verify(3);
- document.hidden=false;document.dispatchEvent(new Event('visibilitychange'));h.flush();advance(10000);verify(4);
- media.matches=true;media.dispatchEvent(new Event('change'));h.flush();advance(12000);verify(4);
- h.unmount();assert.equal(timers.size,0);
- h.mount(slider);advance(12000);verify(4);h.unmount();assert.equal(timers.size,0);
-});
+// اختبار شرائح واجهة البداية القديمة حُذف في المرحلة 06 مع المكوّن؛ الواجهة الجديدة يغطيها scripts/hero.test.mjs وtests/e2e/hero.spec.ts.
 test('finder validates all three questions and passes a real service to the inquiry form',()=>{
  for(const [goal] of finderQuestions[0].options)for(const [audience] of finderQuestions[1].options)for(const [stage] of finderQuestions[2].options){const slug=recommendService({goal,audience,stage});assert.ok(services.some(service=>service.slug===slug))}
  assert.equal(recommendService({goal:'help',audience:'team',stage:'existing'}),'business-systems');assert.equal(recommendService({goal:'ecommerce',audience:'customers',stage:'new'}),'ecommerce');assert.equal(recommendService({goal:'bad',audience:'team',stage:'new'}),null);assert.equal(recommendService({goal:'websites',audience:'',stage:'new'}),null);
@@ -129,7 +108,7 @@ test('middle workflow changes the selected stage with click and RTL keyboard nav
  tabs=elements(h.tree).filter(node=>node.props.role==='tab');tabs[2].props.onKeyDown({key:'ArrowRight',preventDefault(){}});h.flush();assert.equal(elements(h.tree).find(node=>node.props.id==='process-panel-1').props['aria-hidden'],false);h.unmount();
 });
 test('portrait gallery expands selected service and offers its real details link',()=>{
- const h=hooks();const Gallery=load('features/home/middle/ServiceGallery.tsx',{'react':h.api,'react/jsx-runtime':runtime,'next/link':{default:'Link'},'../slider/content':content,'../../../shared/site/Site':site}).default;
+ const h=hooks();const Gallery=load('features/home/middle/ServiceGallery.tsx',{'react':h.api,'react/jsx-runtime':runtime,'next/link':{default:'Link'},'../content':homeContent,'../../../shared/site/Site':site}).default;
  h.mount(Gallery);const tabs=elements(h.tree).filter(node=>node.props.role==='tab');assert.equal(tabs.length,6);tabs[3].props.onClick();h.flush();
  const selected=elements(h.tree).find(node=>node.props.role==='tabpanel'&&!node.props.hidden);assert.equal(selected.props.id,'gallery-panel-business-systems');assert.ok(elements(selected).some(node=>node.props.href==='/services/business-systems'));
  elements(h.tree).find(node=>node.props.id==='gallery-tab-business-systems').props.onKeyDown({key:'End',preventDefault(){}});h.flush();assert.equal(elements(h.tree).find(node=>node.props.role==='tab'&&node.props['aria-selected']).props.id,'gallery-tab-automation-ai');h.unmount();

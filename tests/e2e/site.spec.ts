@@ -169,9 +169,12 @@ test('English pages hydrate without console errors',async({page})=>{
   const errors:string[]=[];
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+  // كل صفحة خطوة باسمها، فيحدد تقرير الفشل والـ trace الصفحة المتسببة بدقة.
   for(const route of ['/?lang=en','/services/websites?lang=en','/work?lang=en','/faq?lang=en','/contact?lang=en','/project-builder?lang=en']){
-    await page.goto(route,{waitUntil:'domcontentloaded'});
-    await waitForInteractive(page);
+    await test.step('hydrate '+route,async()=>{
+      await page.goto(route,{waitUntil:'domcontentloaded'});
+      await waitForInteractive(page);
+    });
   }
   expect(errors).toEqual([]);
 });

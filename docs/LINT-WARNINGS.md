@@ -1,6 +1,6 @@
 # تحذيرات ESLint في مراجعة الإغلاق
 
-نتيجة الفحص (تحديث المرحلة 04): صفر أخطاء، 31 تحذير `@next/next/no-img-element` (أُضيف واحد في الصفحة المرجعية الداخلية `features/design-system/MotionReference.tsx` لعرض كشف الصورة). أُغلق تحذير الخط `@next/next/no-page-custom-font` بالانتقال إلى `next/font`. لا توجد تحذيرات Hooks أو استيراد أو متغيرات غير مستخدمة في التقرير الحالي. لم تُعطل القواعد. الخط في Root Layout لـ App Router، بينما القاعدة صيغت لصفحات Next؛ يستمر العمل لحين التحقق من طريقة تحميل الخطوط المناسبة. تستخدم الصور أصولًا ثابتة ووسائط محلية أو خارجية، وبعضها ديناميكي من الإدارة؛ استبدالها بمسار تحسين يحتاج اختبار توافق vinext/Cloudflare ومصادر الصور وأبعادها. هذا تفسير للحد الحالي لا اعتماد لكل صورة أو تبرير نهائي للتحذيرات.
+نتيجة الفحص (تحديث المرحلة 06): صفر أخطاء، 34 تحذير `@next/next/no-img-element` (31 حتى المرحلة 05، وثلاثة لصور واجهة البداية الجديدة: الخلفية وشاشة النموذج وتفاصيله؛ لها أبعاد صريحة، والتفاصيل بتحميل كسول). لا تحذيرات من نوع آخر.
 
 ## الخط
 
@@ -16,7 +16,7 @@
 - `features/home/sections/ExperienceLab.tsx:9,35` — صورة التجربة وحالة التحميل.
 - `features/home/sections/Expertise.tsx:39` — صورة الخبرة.
 - `features/home/sections/FeaturedCarousel.tsx:21` — غلاف عمل مميز.
-- `features/home/slider/HeroSlider.tsx:30,35` — صور الواجهة.
+- `features/home/hero/HomeHero.tsx` — خلفية الواجهة وشاشة النموذج وتفصيلاه وبديل الهوية (المرحلة 06)؛ لها أبعاد صريحة، والتفصيلان بتحميل كسول، والشاشة بأولوية عالية.
 - `features/insights/Article.tsx:7`, `features/insights/Insights.tsx:7` — صور المقالات.
 - `features/portfolio/PortfolioPages.tsx:60,167` — غلاف أعمال الإدارة والنماذج في رأس صفحة الخدمة (أضيف في المرحلة 02)، وصور تفاصيل النموذج.
 - `features/portfolio/PortfolioShowcase.tsx:57`, `features/portfolio/RelatedManagedProjects.tsx:14` — أغلفة الإدارة الجديدة؛ لها أبعاد ونسبة عرض وتحميل كسول، لكن التحذير قائم.

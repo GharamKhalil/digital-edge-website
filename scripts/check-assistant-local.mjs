@@ -4,8 +4,8 @@ import {chatReplySchema} from '../features/assistant/contract.ts';
 const origin=process.argv[2]||'http://127.0.0.1:5180';
 assert.ok(['127.0.0.1','localhost'].includes(new URL(origin).hostname));
 const html=await (await fetch(origin)).text();
-for(const text of ['digital-edge-logo-horizontal.webp','digital-edge-logo-vertical.webp','digital-studio-background.webp','digital-edge-language','header-chat','hero-autoplay'])assert.ok(html.includes(text),text);
-assert.equal((html.match(/class="hero-service-name /g)||[]).length,6);
+for(const text of ['digital-edge-logo-horizontal.webp','digital-edge-logo-vertical.webp','digital-studio-background.webp','digital-edge-language','header-chat','motion-rotating'])assert.ok(html.includes(text),text);
+assert.equal((html.match(/data-rotating-item=""/g)||[]).length,8);
 for(const name of ['digital-edge-logo-horizontal','digital-edge-logo-vertical','digital-edge-robot','digital-studio-background']){
  const response=await fetch(origin+'/assets/'+name+'.webp');assert.equal(response.status,200);assert.ok(response.headers.get('content-type').includes('image/'));
 }

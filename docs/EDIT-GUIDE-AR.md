@@ -6,7 +6,7 @@
 | --- | --- |
 | الشريط العلوي والتنقل | عناصر التنقل `content/navigation.ts`؛ محتوى القوائم المنسدلة `content/navigation-menus.ts` (مشتق من سجلي الخدمات والقطاعات)؛ المكونات `shared/site/Header.tsx` و`shared/site/header/`؛ التنسيق `shared/site/Header.css`؛ الحركة `animations/menu.ts` |
 | القطاعات | `content/catalog/sectors.ts` (الأسماء والوصف والأمثلة)؛ الخدمات المرتبطة من حقل `sectors` في `content/catalog/services.ts`؛ الصفحة `features/industries/Industries.tsx` |
-| ترتيب الرئيسية | `features/home/Home.tsx`؛ الأقسام في `features/home/sections/` والافتتاحية في `features/home/Hero.tsx` |
+| ترتيب الرئيسية | `features/home/Home.tsx`؛ الأقسام في `features/home/sections/` والافتتاحية في `features/home/hero/` (النص والعبارات والنموذج المعروض في `content.ts`) |
 | المعرض الحي ثلاثي الصور | `features/portfolio/PortfolioShowcase.tsx`، وتنسيقه `features/portfolio/Portfolio.css`؛ بياناته في `content/portfolio/` عبر `content/access.ts` |
 | من نحن | `features/about/About.tsx`, `features/about/About.css` |
 | الخدمات وفئاتها | `features/services/Services.tsx`, `content/services.ts`, `content/service-groups.ts` |

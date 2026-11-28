@@ -1,3 +1,3 @@
-// غلاف البداية؛ المكونات والمحتوى والتوقيت داخل slider/.
-import HeroSlider from './slider/HeroSlider';
-export default function Hero(){return <HeroSlider/>}
+// غلاف واجهة البداية؛ المكوّن والمحتوى والتنسيق داخل hero/.
+import HomeHero from './hero/HomeHero';
+export default function Hero(){return <HomeHero/>}

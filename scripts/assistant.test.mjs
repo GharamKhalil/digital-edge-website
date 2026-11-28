@@ -26,12 +26,10 @@ test('portfolio projects and sectors route to their service and live demo',()=>{
  const named=knowledge.answerQuestion('Tell me about Smile Clinic','en');assert.ok(named.links.some(l=>l.href==='/work/concepts/smile-clinic'));
  const planned=knowledge.answerQuestion('ما هو مشروع مذاق؟','ar');assert.ok(!planned.links.some(l=>l.href.startsWith('/demos/')));
 });
-test('autoplay pauses for every blocking state and slide indices wrap',()=>{
- const slider=load('features/home/slider/content.ts',{'../../../content/services':{services}});
- assert.equal(slider.heroSlides.length,6);assert.equal(new Set(slider.heroSlides.map(s=>s.asset)).size,6);
- assert.equal(slider.HERO_INTERVAL_MS,10000);assert.equal(slider.slideIndex(0,-1,6),5);assert.equal(slider.slideIndex(5,1,6),0);
- const state={paused:false,hovered:false,focused:false,hidden:false,reduced:false};assert.equal(slider.canAutoplay(state),true);
- for(const key in state)assert.equal(slider.canAutoplay({...state,[key]:true}),false);
+test('home featured services stay six distinct services with their own illustrations',()=>{
+ const home=loadTs(new URL('../features/home/content.ts',import.meta.url));
+ assert.equal(home.featuredServices.length,6);assert.equal(new Set(home.featuredServices.map(s=>s.asset)).size,6);
+ for(const service of home.featuredServices)assert.ok(services.some(item=>item.slug===service.slug),service.slug);
 });
 test('language bootstrap respects explicit URLs, saved choice, hash and denied storage',()=>{
  for(const [search,saved,expected,redirect] of [['','en','en',true],['?lang=ar','en','ar',false],['?lang=en','ar','en',false],['',null,'ar',false],['','denied','ar',false]]){

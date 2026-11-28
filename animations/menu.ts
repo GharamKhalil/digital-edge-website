@@ -2,6 +2,7 @@
 import {useRef, useState} from 'react';
 import {ensureGsap, gsap, MOTION_OK, useGSAP} from './gsap';
 import {motionTokens as m} from './motion-tokens';
+import {settleOnTime} from './settle';
 
 /** العناصر التي تتتابع داخل لوحة القائمة. اللوحة نفسها تحمل data-menu-panel، فلا تتحرك معها عناصر لوحة متداخلة. */
 export const MENU_ITEM = '[data-menu-item]';
@@ -24,16 +25,23 @@ export function useMenuMotion<T extends HTMLElement>(open: boolean, quiet = fals
   const [shown, setShown] = useState(open);
   if (open && !shown) setShown(true);
   const timeline = useRef<gsap.core.Timeline | null>(null);
+  // موعد نهائي بالزمن الحقيقي لكل حركة (animations/settle.ts): الإخفاء والإظهار لا يتأخران على جهاز مُجهد.
+  const cancelSettle = useRef<(() => void) | null>(null);
   const hidden = useRef(!open);
   useGSAP(() => {
     const panel = ref.current;
     if (!panel || (!open && hidden.current)) return;
     ensureGsap();
+    cancelSettle.current?.();
     timeline.current?.kill();
     const items = [...panel.querySelectorAll<HTMLElement>(MENU_ITEM)].filter(item => item.closest(PANEL) === panel);
     const animate = window.matchMedia(MOTION_OK).matches;
-    const done = () => { hidden.current = true; setShown(false); };
+    // الإخفاء في DOM لحظة انتهاء الحركة، ثم تلحق حالة React بالقيمة نفسها؛ لا انتظار لرسم React التالي على جهاز مُجهد.
+    const done = () => { hidden.current = true; panel.hidden = true; setShown(false); };
     if (open) {
+      // done() يكتب hidden في DOM مباشرة؛ إن أُعيد الفتح قبل أن تلحق حالة React فقد ترى React القيمة دون تغيير فلا تكتبها،
+      // لذا يُكتب الإظهار هنا أيضًا فتبقى DOM وReact متطابقين (اختبار النقر السريع في WebKit كشف ذلك).
+      panel.hidden = false;
       const fromHidden = hidden.current;
       hidden.current = false;
       if (!animate) { gsap.set([panel, ...items], {clearProps: RESET}); return; }
@@ -53,13 +61,17 @@ export function useMenuMotion<T extends HTMLElement>(open: boolean, quiet = fals
           .to(items, {...SHOWN, duration: m.duration.interaction}, 0);
       }
       timeline.current = tl;
-      return;
+      cancelSettle.current = settleOnTime(tl);
+      return () => cancelSettle.current?.();
     }
     if (!animate || quiet) { gsap.set([panel, ...items], {clearProps: RESET}); done(); return; }
     // قيم الإخفاء تبقى بعد نهاية الحركة حتى تُخفى اللوحة فعلًا (لا وميض قبل سمة hidden)؛ الفتح التالي يبدأ بقيمه.
-    timeline.current = gsap.timeline({defaults: {ease: m.ease.inOut}, onComplete: done})
+    const tl = gsap.timeline({defaults: {ease: m.ease.inOut}, onComplete: done})
       .to(items, {opacity: 0, y: -4, duration: m.duration.instant})
       .to(panel, {opacity: 0, clipPath: 'inset(0% 0% 100% 0%)', duration: m.duration.interaction}, 0.04);
+    timeline.current = tl;
+    cancelSettle.current = settleOnTime(tl);
+    return () => cancelSettle.current?.();
   }, {dependencies: [open, quiet], scope: ref});
   return {ref, shown};
 }

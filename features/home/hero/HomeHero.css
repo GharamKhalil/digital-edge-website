@@ -1,0 +1,76 @@
+/* واجهة البداية (المرحلة 06). الألوان من رموز الهوية؛ الخلفية كحلية في الوضعين لثبات الهوية والتباين.
+   التكوين: النص في عمود واسع، والمشهد (شاشة نموذج مبني حقيقي) يرتفع من الحافة السفلية للواجهة.
+   لا ارتفاع ثابت بالشاشة: الحد الأدنى بوحدات svh الآمنة على الكمبيوتر فقط، والجوال يتبع محتواه. */
+.home-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:var(--white)}
+.home-hero .hero-backdrop{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.22}
+.home-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,color-mix(in srgb,var(--navy) 96%,transparent) 30%,color-mix(in srgb,var(--navy) 72%,transparent))}
+/* توهج زخرفي بلون الهوية خلف المشهد؛ يظهر مع حركة الدخول. */
+.hero-glow{position:absolute;z-index:0;inset-inline-end:-12%;bottom:-38%;width:min(70vw,900px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 20%,transparent),transparent);pointer-events:none}
+[dir=rtl] .home-hero::after{background:linear-gradient(255deg,color-mix(in srgb,var(--navy) 96%,transparent) 30%,color-mix(in srgb,var(--navy) 72%,transparent))}
+
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(32px,4.5vw,80px);align-items:end;padding-top:clamp(56px,6vw,96px);min-height:clamp(560px,calc(100svh - var(--header-height)),720px)}
+.hero-copy{align-self:center;min-width:0;padding-bottom:clamp(48px,6vw,96px)}
+.hero-title{margin:0;max-width:13ch;font-size:clamp(2.5rem,1.3rem + 3.7vw,4.75rem);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--white)}
+.en .hero-title{max-width:12ch;line-height:1.06;letter-spacing:-.035em}
+/* كلمات العنوان عناصر مستقلة للحركة؛ الفصل عند المسافات فقط فتبقى الحروف العربية متصلة. */
+.hero-word{display:inline-block}
+
+/* سطر الخدمات الدوّار: مقاسه ثابت (أطول عبارة) فلا يقفز ما تحته. */
+.hero-services{margin-top:clamp(18px,2vw,28px);font-size:clamp(1.125rem,.8rem + 1vw,1.75rem);font-weight:700;line-height:1.5}
+/* زر الإيقاف يظهر بعد hydration فقط؛ مساحته محجوزة من البداية وهو خارج تدفق النص، فلا يتغير عرض السطر أو ارتفاعه عند ظهوره. */
+.home-hero .motion-rotating{position:relative;max-width:100%;padding-inline-end:48px}
+.home-hero .motion-rotating__toggle{position:absolute;inset-inline-end:0;top:50%;translate:0 -50%}
+.home-hero .motion-rotating__item{color:var(--accent);white-space:normal}
+.home-hero .motion-rotating__toggle{inline-size:36px;block-size:36px;background:transparent;color:var(--white);border-color:color-mix(in srgb,var(--white) 35%,transparent)}
+.home-hero .motion-rotating__toggle:hover{background:color-mix(in srgb,var(--white) 10%,transparent)}
+
+.hero-description{margin:clamp(14px,1.6vw,20px) 0 0;max-width:46ch;font-size:clamp(1rem,.94rem + .3vw,1.1875rem);line-height:1.9;color:#D1DCE5}
+.en .hero-description{line-height:1.6}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vw,36px)}
+.home-hero .btn.secondary{color:var(--white);border-color:color-mix(in srgb,var(--white) 50%,transparent);background:transparent}
+
+/* المشهد: شاشة النموذج تلامس الحافة السفلية، وتفصيلان من صوره الحقيقية حولها.
+   التعريف بالنموذج في الزاوية السفلية من بداية السطر: زاوية النهاية يشغلها زر المساعد الثابت. */
+.hero-scene{position:relative;margin:0;min-width:0;align-self:end}
+.hero-parallax{perspective:1400px}
+.hero-stage{position:relative}
+.hero-screen{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--white) 16%,transparent);border-bottom:0;border-radius:14px 14px 0 0;background:#0B2233;box-shadow:0 -12px 60px rgb(0 0 0 / .35)}
+.hero-screen-bar{display:flex;align-items:center;gap:6px;height:34px;padding-inline:14px;background:color-mix(in srgb,var(--white) 7%,transparent);font-size:12px;color:#AEBFCE}
+.hero-screen-bar i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--white) 28%,transparent)}
+.hero-screen-bar span{margin-inline-start:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-screen img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+/* .hero-detail يتحرك مع المؤشر، و.hero-detail-card داخله يحمل حركة الدخول، فلا تتعارض الحركتان. */
+.hero-detail{position:absolute}
+.hero-detail-card{overflow:hidden;border:1px solid color-mix(in srgb,var(--white) 22%,transparent);border-radius:12px;box-shadow:0 22px 44px rgb(0 0 0 / .45);background:#0B2233}
+.hero-detail img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-detail--1{inset-inline-start:-8%;top:14%;width:34%}
+.hero-detail--2{inset-inline-end:-4%;top:-18%;width:28%}
+.hero-scene-caption{position:absolute;inset-inline-start:16px;bottom:16px;display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 32px);padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--navy) 86%,transparent);font-size:12px;line-height:1.6;color:#D1DCE5}
+.hero-scene-caption strong{font-size:14px;color:var(--white)}
+.hero-scene--brand img{display:block;width:100%;height:auto}
+
+/* حالة بداية الدخول: منذ أول إطار حين يعلن سكربت ما قبل الرسم أن الحركة مسموحة (animations/motion-init.ts)، وحتى
+   تضبط الحركة data-entered. إزاحة وخفوت جزئي فقط: النص الأساسي لا يقل عن 0.6 والأزرار تعمل (scripts/hero.test.mjs). */
+[data-motion=ready] .home-hero:not([data-entered]) .hero-backdrop{transform:scale(1.08)}
+[data-motion=ready] .home-hero:not([data-entered]) .hero-glow{opacity:0}
+[data-motion=ready] .home-hero:not([data-entered]) .hero-word{transform:translateY(.24em);opacity:.68}
+[data-motion=ready] .home-hero:not([data-entered]) .hero-services,[data-motion=ready] .home-hero:not([data-entered]) .hero-description{transform:translateY(14px);opacity:.7}
+[data-motion=ready] .home-hero:not([data-entered]) .hero-actions{transform:translateY(14px)}
+[data-motion=ready] .home-hero:not([data-entered]) .hero-scene{transform:translateY(64px)}
+[data-motion=ready] .home-hero:not([data-entered]) .hero-detail-card{transform:translateY(28px) scale(.94);opacity:.35}
+[data-motion=ready] .home-hero:not([data-entered]) .hero-scene-caption{transform:translateY(10px);opacity:.6}
+
+@media(max-width:999px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);min-height:0;gap:8px;padding-top:clamp(36px,7vw,56px)}
+  .hero-copy{padding-bottom:28px}
+  .hero-title,.en .hero-title{max-width:16ch}
+  .hero-scene{max-width:640px;width:100%;justify-self:center}
+  .hero-detail{display:none}
+}
+@media(max-width:600px){
+  .hero-title{font-size:clamp(2.125rem,1.4rem + 3.6vw,2.625rem);line-height:1.35}
+  .en .hero-title{line-height:1.1}
+  .hero-services{font-size:1.1875rem}
+  .home-hero .btn{flex:1 1 auto;justify-content:center}
+  .hero-scene-caption{inset-inline-start:10px;bottom:10px;padding:8px 10px}
+}

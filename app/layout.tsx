@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import { themeInitScript } from '../shared/site/theme';
 import { brandThemeCss, brandVars } from '../config/brand';
 import {languageInitScript} from '../shared/site/language';
+import {motionInitScript} from '../animations/motion-init';
 import './globals.css';
 import '../features/portfolio/Portfolio.css';
 // الخطوط (ترخيص SIL OFL 1.1): في بناء الإنتاج تنزّلها أداة البناء مرة واحدة وتُستضاف مع الموقع بصيغة WOFF2،
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: {
       <style dangerouslySetInnerHTML={{ __html: brandThemeCss() }} />
       <script dangerouslySetInnerHTML={{ __html: languageInitScript }} />
       <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
     </head>
     <body style={brandVars() as CSSProperties}>
       {children}

@@ -127,12 +127,16 @@ test('mobile menu keeps the scroll position, locks the background only while ope
   await page.evaluate(()=>window.scrollTo({top:900,behavior:'instant'}));
   await expect.poll(()=>page.evaluate(()=>Math.round(window.scrollY))).toBe(900);
   const toggle=page.locator('.me-menu-toggle');
+  const bodyWidth=()=>page.evaluate(()=>document.body.getBoundingClientRect().width);
+  const widthBefore=await bodyWidth();
   await tap(page,'.me-menu-toggle');
   const menu=page.locator('.me-mobile-nav');
   await expect(menu).toBeVisible();
   await expect(toggle).toHaveAttribute('aria-expanded','true');
   await expect(toggle).toHaveAttribute('aria-controls','me-mobile-navigation');
   expect(await page.evaluate(()=>document.documentElement.style.overflow)).toBe('hidden');
+  // قفل التمرير لا يغيّر عرض الصفحة خلف القائمة (لا إعادة تدفق ولا قفز)، سواء كان شريط التمرير يأخذ مساحة أم لا.
+  expect(await bodyWidth()).toBe(widthBefore);
   await page.mouse.wheel(0,600);
   await page.waitForTimeout(300);
   expect(await page.evaluate(()=>Math.round(window.scrollY))).toBe(900);
@@ -261,4 +265,23 @@ test('a navigation link clicked right after load works before and after hydratio
   await page.locator('.me-desktop-nav .me-nav-link[href^="/faq"]').click();
   await expect(page).toHaveURL(/\/faq\?lang=en$/);
   await expect(page.locator('main h1')).toBeVisible();
+});
+
+// حالات الواجهة لا تعتمد على معدل الإطارات: على جهاز مُجهد (إطار كل ~700ms) يخفف GSAP التأخر فتتباطأ الحركة،
+// لكن القائمة يجب أن تُغلق خلال زمن حقيقي قريب من مدة حركتها (السبب الجذري لإخفاقات WebKit في المرحلة 06).
+test('menus close on time even when frames are heavily delayed',async({page,browserName})=>{
+  test.skip(browserName!=='chromium','one engine is enough for the timing guarantee');
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
+  await desktopReady(page);
+  await expand(page,'desktop','services').click();
+  await expect(page.locator('#desktop-services-menu')).toBeVisible();
+  const ms=await page.evaluate(async()=>{
+    let block=true;const burn=()=>{if(!block)return;const t=performance.now();while(performance.now()-t<700){}requestAnimationFrame(burn)};requestAnimationFrame(burn);
+    const panel=document.getElementById('desktop-services-menu')!;const t0=performance.now();
+    document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+    while(!panel.hidden&&performance.now()-t0<15000)await new Promise(r=>setTimeout(r,50));
+    block=false;return Math.round(performance.now()-t0);
+  });
+  expect(ms,'close time under heavy jank').toBeLessThan(2500);
 });
