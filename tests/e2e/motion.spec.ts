@@ -75,12 +75,12 @@ test('without JavaScript the motion code hides nothing (element styles stay visi
   await context.close();
 });
 
-// TECH-DEBT البند 22: كل صفحة تُبث داخل حد Suspense، فيأتي محتواها في عنصر مخفي يكشفه سكربت React.
-// دون JavaScript تبقى الصفحة فارغة. ليس من نظام الحركة؛ يُفعَّل هذا الاختبار عند إصلاحه.
-test.fixme('pages show their content without JavaScript',async({browser})=>{
+// TECH-DEBT البند 22 (أُصلح في المرحلة 05): كانت كل صفحة تغلف Site في <Suspense> فيُبث محتواها مخفيًا حتى يكشفه سكربت React.
+// يضمن هذا الاختبار أن المحتوى يصل في HTML الأول ويظهر دون JavaScript.
+test('pages show their content without JavaScript',async({browser})=>{
   const context=await browser.newContext({javaScriptEnabled:false});
   const page=await context.newPage();
-  for(const route of ['/','/services','/work','/about','/faq','/contact']){
+  for(const route of ['/','/services','/services/business-systems','/work','/work/concepts/smile-clinic','/about','/faq','/contact','/project-builder']){
     await page.goto(route+'?lang=ar',{waitUntil:'load'});
     expect(await page.locator('main').evaluate(main=>main.getBoundingClientRect().height),route).toBeGreaterThan(200);
   }

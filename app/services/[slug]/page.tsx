@@ -1,4 +1,3 @@
-import {Suspense} from 'react';
 import {notFound} from 'next/navigation';
 import {Site} from '../../../components/site';
 import {PortfolioServicePage} from '../../../features/portfolio/PortfolioPages';
@@ -17,5 +16,5 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   const service=serviceBySlug((await params).slug);
   if(!service)notFound();
   const {managed}=await listProjectCollections();
-  return <Suspense><Site><PortfolioServicePage slug={service.slug} managedProjects={managed}/></Site></Suspense>;
+  return <Site><PortfolioServicePage slug={service.slug} managedProjects={managed}/></Site>;
 }

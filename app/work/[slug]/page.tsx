@@ -1,4 +1,3 @@
-import {Suspense} from 'react';
 import {notFound} from 'next/navigation';
 import {Site} from '../../../components/site';
 import {ProjectDetail} from '../../../features/work/ProjectDetail';
@@ -12,6 +11,6 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;
   const result=resolvePublicProject(slug,await listProjects(),portfolioProjects);
   if(!result)notFound();
-  if(result.source==='portfolio')return <Suspense><Site><PortfolioProjectPage slug={slug}/></Site></Suspense>;
-  return <Suspense><Site><ProjectDetail project={result.project}/></Site></Suspense>;
+  if(result.source==='portfolio')return <Site><PortfolioProjectPage slug={slug}/></Site>;
+  return <Site><ProjectDetail project={result.project}/></Site>;
 }

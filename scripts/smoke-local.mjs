@@ -33,6 +33,9 @@ for(let i=0;i<routes.length;i+=3){
     try{
       const html=await get(route);
       assert.ok(html.includes('<main'),route+' missing page content');
+      // Every page reads ?lang; a page-level Suspense with Vinext's static-cache gate once hid or broke these (TECH-DEBT 22).
+      const english=await get(route+(route.includes('?')?'&':'?')+'lang=en');
+      assert.ok(english.includes('<main')&&!/<div hidden id="S:\d+">\s*<div[^>]*class="site/.test(english),route+'?lang=en content missing or hidden');
       for(const match of html.matchAll(/(?:src|href)="(\/(?:assets\/[^"?]+|parent-logo\.png|favicon\.svg))"/g))assets.add(match[1]);
       verified++;
     }catch(error){failures.push(error.message)}

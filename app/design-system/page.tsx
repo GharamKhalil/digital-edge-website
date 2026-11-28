@@ -1,4 +1,3 @@
-import {Suspense} from 'react';
 import {notFound} from 'next/navigation';
 import {Site} from '../../components/site';
 import {DesignSystemReference} from '../../features/design-system/DesignSystemReference';
@@ -8,5 +7,5 @@ export const metadata = {title: 'نظام التصميم', robots: {index: false
 
 export default function Page() {
   if (process.env.NODE_ENV === 'production') notFound();
-  return <Suspense><Site><DesignSystemReference /></Site></Suspense>;
+  return <Site><DesignSystemReference /></Site>;
 }
