@@ -1,0 +1,85 @@
+import {test,expect} from '@playwright/test';
+
+// المرحلة 07: أقسام الرئيسية — الروابط تعمل، المحتوى من السجلات، الحركة لا تعيق، والترتيب صحيح على الجوال.
+
+test('services section lists the eight services in three tracks, and every row opens its service page',async({page,request})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
+  const section=page.locator('.home-services');
+  await expect(section.locator('.services-track-title')).toHaveText(['Build the solution','Design the experience','Operate & grow']);
+  const rows=section.locator('.service-row');
+  await expect(rows).toHaveCount(8);
+  const hrefs=await rows.evaluateAll(links=>links.map(link=>link.getAttribute('href')!));
+  expect(new Set(hrefs).size).toBe(8);
+  for(const href of hrefs){expect(href).toMatch(/^\/services\/[a-z-]+\?lang=en$/);expect((await request.get(href)).status(),href).toBe(200)}
+  await expect(section.locator('a[href="/services?lang=en"]')).toBeVisible();
+});
+
+test('desktop: hovering a service row shows its illustration beside the pointer; mobile shows no preview',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('.home-hero')).toHaveAttribute('data-entered','',{timeout:20000});
+  const row=page.locator('.service-row').nth(2);
+  await row.scrollIntoViewIfNeeded();
+  await expect(async()=>{
+    const box=(await row.boundingBox())!;
+    await page.mouse.move(box.x+box.width*0.3,box.y+box.height/2);
+    await page.mouse.move(box.x+box.width*0.35,box.y+box.height/2,{steps:4});
+    await expect(page.locator('.services-index')).toHaveAttribute('data-active','',{timeout:1500});
+  }).toPass({timeout:20000});
+  const active=page.locator('.services-preview img.is-active');
+  await expect(active).toHaveCount(1);
+  await expect(active).toHaveAttribute('src','/assets/store.webp');
+  await page.mouse.move(5,5);
+  await expect(page.locator('.services-index')).not.toHaveAttribute('data-active','');
+  await page.setViewportSize({width:390,height:844});
+  await expect(page.locator('.services-preview')).toBeHidden();
+});
+
+test('industries section shows the four sectors and links each to its section on the industries page',async({page,request})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/?lang=ar',{waitUntil:'domcontentloaded'});
+  const cards=page.locator('.home-industries .industry-card');
+  await expect(cards).toHaveCount(4);
+  await expect(cards.locator('h3')).toHaveText(['المصانع','المتاجر','الشركات','المنشآت الخدمية']);
+  expect(await cards.evaluateAll(links=>links.map(link=>link.getAttribute('href')))).toEqual(['/industries#factories','/industries#stores','/industries#companies','/industries#service-organizations']);
+  expect((await request.get('/industries')).status()).toBe(200);
+  await expect(page.locator('.home-industries a[href="/industries"]')).toBeVisible();
+});
+
+test('closing call to action and footer links work',async({page,request})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/?lang=ar',{waitUntil:'domcontentloaded'});
+  const cta=page.locator('.home-contact');
+  await expect(cta.locator('h2')).toHaveText('مشروعك القادم يبدأ هنا');
+  await expect(cta.locator('a[href="/project-builder"]')).toBeVisible();
+  const footerLinks=await page.locator('#site-footer a[href^="/"]').evaluateAll(links=>[...new Set(links.map(link=>link.getAttribute('href')!))]);
+  expect(footerLinks.filter(href=>href.startsWith('/services/'))).toHaveLength(8);
+  expect(footerLinks).toContain('/industries');
+  for(const href of footerLinks)expect((await request.get(href)).status(),href).toBe(200);
+  await expect(page.locator('#site-footer')).toContainText(String(new Date().getFullYear()));
+});
+
+test('mobile: sections keep the journey order with no horizontal overflow',async({page})=>{
+  for(const lang of ['ar','en']){
+    await page.setViewportSize({width:390,height:844});
+    await page.goto('/?lang='+lang,{waitUntil:'domcontentloaded'});
+    const order=await page.locator('main section').evaluateAll(sections=>sections.map(section=>section.className.split(' ').find((name:string)=>name.startsWith('home-')||name==='pf-showcase')).filter(Boolean));
+    const expected=['home-hero','home-intro','home-services','home-industries','home-finder','home-featured','home-why','home-process','home-technologies','home-faq','home-contact'];
+    expect(order.filter(name=>expected.includes(name!))).toEqual(expected);
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+    expect(overflow,lang).toBeLessThanOrEqual(1);
+  }
+});
+
+test('section reveals leave every card visible after scrolling, also with reduced motion',async({page})=>{
+  for(const reduce of [false,true]){
+    await page.emulateMedia({reducedMotion:reduce?'reduce':'no-preference'});
+    await page.setViewportSize({width:1440,height:900});
+    await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
+    for(const selector of ['.home-services','.home-industries']){
+      await page.locator(selector).scrollIntoViewIfNeeded();
+      await expect.poll(()=>page.locator(selector+' li').evaluateAll(items=>items.every(item=>Number(getComputedStyle(item).opacity)===1&&getComputedStyle(item).visibility==='visible')),{timeout:8000}).toBe(true);
+    }
+  }
+});

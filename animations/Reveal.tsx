@@ -3,6 +3,7 @@ import {useRef, type ReactElement, type ReactNode} from 'react';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {ensureGsap, FINE_POINTER_DESKTOP, gsap, MOTION_OK, useGSAP} from './gsap';
 import {motionTokens as m} from './motion-tokens';
+import {settleOnTime} from './settle';
 import {isBelowRevealPoint, useMountedOnClient} from './use-motion';
 
 // حركات التمرير: كشف مرة واحدة، تتابع، كشف صورة، وحركة موازية خفيفة. لا تحكّم في التمرير نفسه (no scroll hijacking).
@@ -23,7 +24,10 @@ export function ScrollReveal({children, stagger = false, className, as: Tag = 'd
       if (!below && !mountedOnClient) return;
       const targets = stagger ? Array.from(element.children) : [element];
       const tween = gsap.from(targets, {autoAlpha: 0, y: m.distance.reveal, duration: m.duration.reveal, ease: m.ease.out, stagger: stagger ? m.stagger.standard : 0, paused: below});
-      if (below) ScrollTrigger.create({trigger: element, start: m.revealStart, once: true, onEnter: () => tween.play()});
+      // موعد نهائي بالزمن الحقيقي (animations/settle.ts): المحتوى المخفي لا يبقى مخفيًا إن تأخرت الإطارات.
+      let cancelSettle = below ? null : settleOnTime(tween);
+      if (below) ScrollTrigger.create({trigger: element, start: m.revealStart, once: true, onEnter: () => { tween.play(); cancelSettle = settleOnTime(tween); }});
+      return () => cancelSettle?.();
     });
     return () => mm.revert();
   }, {scope: ref});

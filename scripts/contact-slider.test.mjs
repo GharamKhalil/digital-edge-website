@@ -18,7 +18,6 @@ function load(file,imports,globals={}){
  const exports={};const js=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  vm.runInNewContext(js,{exports,URLSearchParams,require:name=>{assert.ok(name in imports,name);return imports[name]},...globals});return exports;
 }
-const homeContent=loadTs(new URL('../features/home/content.ts',import.meta.url));
 const jsx=(type,props)=>({type,props:props||{}});
 const runtime={jsx,jsxs:jsx,Fragment:'fragment'};
 function elements(node){return Array.isArray(node)?node.flatMap(elements):node&&typeof node==='object'?[node,...elements(node.props.children)]:[]}
@@ -107,12 +106,7 @@ test('middle workflow changes the selected stage with click and RTL keyboard nav
  tabs[2].props.onClick();h.flush();assert.equal(elements(h.tree).find(node=>node.props.id==='process-panel-2').props['aria-hidden'],false);
  tabs=elements(h.tree).filter(node=>node.props.role==='tab');tabs[2].props.onKeyDown({key:'ArrowRight',preventDefault(){}});h.flush();assert.equal(elements(h.tree).find(node=>node.props.id==='process-panel-1').props['aria-hidden'],false);h.unmount();
 });
-test('portrait gallery expands selected service and offers its real details link',()=>{
- const h=hooks();const Gallery=load('features/home/middle/ServiceGallery.tsx',{'react':h.api,'react/jsx-runtime':runtime,'next/link':{default:'Link'},'../content':homeContent,'../../../shared/site/Site':site}).default;
- h.mount(Gallery);const tabs=elements(h.tree).filter(node=>node.props.role==='tab');assert.equal(tabs.length,6);tabs[3].props.onClick();h.flush();
- const selected=elements(h.tree).find(node=>node.props.role==='tabpanel'&&!node.props.hidden);assert.equal(selected.props.id,'gallery-panel-business-systems');assert.ok(elements(selected).some(node=>node.props.href==='/services/business-systems'));
- elements(h.tree).find(node=>node.props.id==='gallery-tab-business-systems').props.onKeyDown({key:'End',preventDefault(){}});h.flush();assert.equal(elements(h.tree).find(node=>node.props.role==='tab'&&node.props['aria-selected']).props.id,'gallery-tab-automation-ai');h.unmount();
-});
+// اختبار المعرض الرأسي للخدمات حُذف في المرحلة 07 مع المكوّن (دُمج في قسم الخدمات الثماني؛ يغطيه scripts/home.test.mjs وtests/e2e/home.spec.ts).
 test('middle accordion toggles a labelled, inert answer panel',()=>{
  const h=hooks();const Accordion=load('features/home/middle/MiddleAccordion.tsx',{'react':h.api,'react/jsx-runtime':runtime,'lucide-react':{}}).default;
  h.mount(()=>Accordion({idPrefix:'test-faq',items:[{q:'One?',a:'Answer one'},{q:'Two?',a:'Answer two'}]}));let buttons=elements(h.tree).filter(node=>node.type==='button');assert.equal(buttons[0].props.id,'test-faq-question-0');assert.equal(buttons[0].props['aria-expanded'],true);

@@ -6,7 +6,7 @@ export default function HomeMiddle({children}:{children:ReactNode}){
  useEffect(()=>{
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   if(!root.current||typeof IntersectionObserver==='undefined')return;
-  const elements=[...root.current.querySelectorAll<HTMLElement>('.home-intro>div,.home-service,.finder-form,.work-carousel,.why-grid>article,.process-band,.technology-grid>article,.faq-side,.middle-accordion,.home-contact-inner')];
+  const elements=[...root.current.querySelectorAll<HTMLElement>('.home-intro>div,.finder-form,.work-carousel,.why-grid>article,.process-band,.technology-grid>article,.faq-side,.middle-accordion,.home-contact-inner')];
   let observer:IntersectionObserver|null=null;
   function showAll(){observer?.disconnect();for(const element of elements)delete element.dataset.middleReveal}
   if(!media.matches){

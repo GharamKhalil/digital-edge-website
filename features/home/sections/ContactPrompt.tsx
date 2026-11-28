@@ -6,7 +6,7 @@ export default function ContactPrompt() {
     <div className="container home-contact-inner">
       <div>
         <h2>
-          {t('لنناقش مشروعك القادم', 'Let’s discuss your next project')}
+          {t('مشروعك القادم يبدأ هنا', 'Your next project starts here')}
         </h2>
         <p>
           {t('شاركنا الفكرة أو التحدي. نرتّب معك الاحتياج والخطوة التالية.', 'Tell us about your idea or challenge. We’ll shape the need and the next step together.')}

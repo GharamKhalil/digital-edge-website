@@ -1,0 +1,16 @@
+/* قسم القطاعات (المرحلة 07): أربع بطاقات من سجل القطاعات، كل بطاقة رابط إلى قسمها في /industries. */
+.home-industries{background:var(--surface)}
+.industries-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--space-5);margin-bottom:clamp(28px,3.5vw,48px)}
+.industries-head h2{margin:0;font-size:var(--text-h2);line-height:1.35}
+.en .industries-head h2{line-height:1.12}
+.industries-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);list-style:none;margin:0;padding:0}
+.industry-card{display:flex;flex-direction:column;height:100%;padding:clamp(20px,2vw,28px);border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);color:var(--text);transition:border-color .2s,translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.industry-card:hover,.industry-card:focus-visible{border-color:var(--accent);translate:0 -4px;box-shadow:0 18px 36px rgb(1 30 47 / .1)}
+.industry-card-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:var(--space-4);border-radius:12px;background:var(--surface);color:var(--accent-text)}
+.industry-card h3{margin:0;font-size:var(--text-h3)}
+.industry-card p{margin:var(--space-2) 0 0;color:var(--muted);font-size:var(--text-small);line-height:1.8}
+.industry-card-examples{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:var(--space-4) 0 0;padding:0}
+.industry-card-examples li{padding:4px 10px;border-radius:999px;background:var(--surface);font-size:var(--text-caption);color:var(--text)}
+.industry-card-link{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-top:auto;padding-top:var(--space-5);font-size:var(--text-small);font-weight:700;color:var(--accent-text)}
+@media(max-width:1099px){.industries-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.industries-cards{grid-template-columns:1fr}}

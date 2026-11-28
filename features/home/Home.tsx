@@ -1,9 +1,10 @@
 'use client';
-// ترتيب الرئيسية فقط؛ النصوص والتنسيق بجانب مكونات الأقسام.
+// ترتيب الرئيسية فقط (المرحلة 07): تعريف ← إثبات ← خدمات ← قطاعات ← اختيار ← ثقة ← طلب. النصوص والتنسيق بجانب مكونات الأقسام.
 import type { Project } from '../../lib/types';
 import Hero from './Hero';
 import CompanyIntro from './sections/CompanyIntro';
-import ServicesPreview from './sections/ServicesPreview';
+import ServicesShowcase from './sections/ServicesShowcase';
+import IndustriesPreview from './sections/IndustriesPreview';
 import FeaturedWork from './sections/FeaturedWork';
 import ProcessSummary from './sections/ProcessSummary';
 import FaqPreview from './sections/FaqPreview';
@@ -13,7 +14,6 @@ import Technologies from './sections/Technologies';
 import ServiceFinder from './finder/ServiceFinder';
 import HomeMiddle from './middle/HomeMiddle';
 import { PortfolioShowcase } from '../portfolio/PortfolioShowcase';
-import ServiceGallery from './middle/ServiceGallery';
 export default function Home({ projects, managedProjects }: {
   projects: Project[];
   managedProjects: Project[];
@@ -23,12 +23,12 @@ export default function Home({ projects, managedProjects }: {
     <HomeMiddle>
     <CompanyIntro />
     <PortfolioShowcase managedProjects={managedProjects} />
-    <ServicesPreview />
+    <ServicesShowcase />
+    <IndustriesPreview />
     <ServiceFinder />
     <FeaturedWork projects={projects} />
     <WhyEdge />
     <ProcessSummary />
-    <ServiceGallery />
     <Technologies />
     <FaqPreview />
     <ContactPrompt />

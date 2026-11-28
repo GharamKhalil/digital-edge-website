@@ -26,11 +26,6 @@ test('portfolio projects and sectors route to their service and live demo',()=>{
  const named=knowledge.answerQuestion('Tell me about Smile Clinic','en');assert.ok(named.links.some(l=>l.href==='/work/concepts/smile-clinic'));
  const planned=knowledge.answerQuestion('ما هو مشروع مذاق؟','ar');assert.ok(!planned.links.some(l=>l.href.startsWith('/demos/')));
 });
-test('home featured services stay six distinct services with their own illustrations',()=>{
- const home=loadTs(new URL('../features/home/content.ts',import.meta.url));
- assert.equal(home.featuredServices.length,6);assert.equal(new Set(home.featuredServices.map(s=>s.asset)).size,6);
- for(const service of home.featuredServices)assert.ok(services.some(item=>item.slug===service.slug),service.slug);
-});
 test('language bootstrap respects explicit URLs, saved choice, hash and denied storage',()=>{
  for(const [search,saved,expected,redirect] of [['','en','en',true],['?lang=ar','en','ar',false],['?lang=en','ar','en',false],['',null,'ar',false],['','denied','ar',false]]){
   const element={dataset:{}};let destination;vm.runInNewContext(languageInitScript,{URL,location:{href:'https://example.test/work'+search+'#projects',replace:value=>destination=value},document:{documentElement:element},localStorage:{getItem:()=>{if(saved==='denied')throw Error();return saved},setItem:()=>{}}});

@@ -34,6 +34,8 @@
 @import "../features/design-system/DesignSystemReference.css"; /* الصفحة المرجعية الداخلية؛ يُستورد هنا لا من المكوّن (راجع RUNTIME-STABILITY-REPORT.md: استيراد CSS من مكوّن أفسد بناء الإنتاج سابقًا). */
 @import "../shared/site/Header.css";
 @import "../features/home/sections/HomeSections.css";
+@import "../features/home/sections/ServicesShowcase.css";
+@import "../features/home/sections/IndustriesPreview.css";
 @import "../shared/site/Theme.css";
 @import "../features/assistant/Assistant.css";
 @import "../shared/site/ContactFooter.css";
