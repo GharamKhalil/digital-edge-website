@@ -18,7 +18,8 @@ async function gallery(page:Page,service:string,visible:boolean,title=updated){
   await expect(async()=>{await item.locator('a').focus();await expect(item).toHaveClass(/active/,{timeout:2000})}).toPass({timeout:20000});
   const cards=page.locator('.pf-showcase-card');
   await expect(async()=>{const n=await cards.count();expect(n).toBeGreaterThan(0);expect(n).toBeLessThanOrEqual(3)}).toPass({timeout:10000});
-  expect(await cards.first().evaluate(element=>getComputedStyle(element).animationName)).toBe('pfIn');
+  // المرحلة 04: حركة المعرض يديرها GSAP (animations/stacked-gallery.ts) بدل حركة CSS pfIn.
+  await expect(page.locator('.pf-showcase-cards[data-motion="gsap"]')).toHaveCount(1);
   const match=cards.filter({hasText:title});
   await expect(match).toHaveCount(visible?1:0);
   // المرحلة 02: أعمال الإدارة المنشورة تتقدم على النماذج والعينات في المعرض.

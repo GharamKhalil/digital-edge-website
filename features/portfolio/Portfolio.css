@@ -99,12 +99,12 @@
 .pf-showcase-list b{display:block;font-size:clamp(19px,1.8vw,24px)}.pf-showcase-list small{color:var(--muted)}
 .pf-showcase-sticky{position:sticky;top:110px;display:grid;gap:18px;justify-items:start}
 .pf-showcase-cards{position:relative;width:100%;aspect-ratio:1.25;}
-.pf-showcase-card{position:absolute;width:62%;text-decoration:none;color:var(--text);animation:pfIn .7s cubic-bezier(.2,.8,.2,1) both}
-.pf-showcase-card span{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}.pf-showcase-card em{display:inline-flex;gap:4px;align-items:center;font-style:normal;font-size:11px;font-weight:700;color:#167852;background:color-mix(in srgb,#167852 12%,transparent);padding:2px 8px;border-radius:100px}
-.pf-showcase-card.c0{inset-inline-start:0;top:0;z-index:1}.pf-showcase-card.c1{inset-inline-start:38%;top:14%;z-index:2;animation-delay:.08s}.pf-showcase-card.c2{inset-inline-start:12%;top:50%;z-index:3;animation-delay:.16s}
-.pf-showcase-card>img,.pf-managed-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+/* الدخول والخروج يحركهما GSAP عبر animations/stacked-gallery.ts (المرحلة 04)؛ كانت هنا حركة CSS باسم pfIn. */
+:is(.pf-showcase-card,.pf-showcase-ghost-card){position:absolute;width:62%;text-decoration:none;color:var(--text)}
+.pf-showcase-ghost-card span,.pf-showcase-card span{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}.pf-showcase-card em{display:inline-flex;gap:4px;align-items:center;font-style:normal;font-size:11px;font-weight:700;color:#167852;background:color-mix(in srgb,#167852 12%,transparent);padding:2px 8px;border-radius:100px}
+:is(.pf-showcase-card,.pf-showcase-ghost-card).c0{inset-inline-start:0;top:0;z-index:1}:is(.pf-showcase-card,.pf-showcase-ghost-card).c1{inset-inline-start:38%;top:14%;z-index:2}:is(.pf-showcase-card,.pf-showcase-ghost-card).c2{inset-inline-start:12%;top:50%;z-index:3}
+.pf-showcase-ghost-card>img,.pf-showcase-card>img,.pf-managed-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
 .pf-showcase-empty{position:absolute;inset:12% 6%;display:grid;place-items:center;margin:0;padding:24px;text-align:center;line-height:1.8;color:var(--muted,var(--text));border:1px dashed color-mix(in srgb,var(--text) 22%,transparent);border-radius:16px}
-@keyframes pfIn{from{opacity:0;transform:translateY(30px) scale(.96)}}
 /* demo shell */
 .demo-shell{position:fixed;inset:0;display:flex;flex-direction:column;background:#0b0f14;z-index:10}
 .demo-bar{display:flex;align-items:center;gap:10px;padding:6px 10px;background:rgba(10,14,20,.92);backdrop-filter:blur(10px);color:#e9eef3;font-size:13px;border-bottom:1px solid rgba(255,255,255,.08);min-height:42px;font-family:var(--font-ar),var(--font-en),sans-serif}

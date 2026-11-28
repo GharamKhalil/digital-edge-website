@@ -5,8 +5,9 @@
 ## نقطة الاستئناف
 
 - الفرع: `feature/professional-redesign`. نقطة الاستعادة قبل عمل Claude Code: `c532818`.
-- آخر مرحلة مغلقة: **03 — PASS WITH DOCUMENTED LIMITATIONS** (`PHASE-03-REPORT.md`).
-- التالي: **المرحلة 04 — تأسيس GSAP ونظام الحركات**. سباق تنقل Vinext أُصلح بالترقية إلى 1.4.6 (`RUNTIME-STABILITY-REPORT.md`).
+- آخر مرحلة مغلقة: **04 — PASS WITH DOCUMENTED LIMITATIONS** (`PHASE-04-REPORT.md`).
+- التالي: **المرحلة 05 — الشريط العلوي والقوائم**: تطبيق `PageTransition` على القشرة، وحركة القوائم بنظام `animations/`، ومعالجة البند 22 في `TECH-DEBT.md` (الصفحات فارغة دون JavaScript) إن أمكن ضمن القشرة.
+- الحركة: `animations/` و`MOTION-SYSTEM.md`؛ لا مكتبة حركة أخرى، ولا CSS يخفي شيئًا مسبقًا.
 - المكونات الجديدة في `shared/components` والرموز في `config/brand.ts`؛ الدليل `DESIGN-SYSTEM.md`. استخدمها في كل صفحة يعاد تصميمها.
 - مصدر الخدمات الوحيد: `content/catalog/services.ts`. لا تضف خدمة أو قائمة خدمات في مكان آخر.
 - لا push أو merge أو نشر أو تعديل لبيانات الإنتاج دون موافقة المالكة.
@@ -19,7 +20,7 @@
 | 01 | البنية البرمجية وتنظيم الملفات | **PASS WITH DOCUMENTED LIMITATIONS** | `PHASE-01-REPORT.md` |
 | 02 | توحيد الخدمات الثماني والمشاريع | **PASS WITH DOCUMENTED LIMITATIONS** | `PHASE-02-REPORT.md`, `SERVICE-MIGRATION-MAP.md` |
 | 03 | الهوية البصرية ونظام التصميم | **PASS WITH DOCUMENTED LIMITATIONS** | `PHASE-03-REPORT.md`, `DESIGN-SYSTEM.md` |
-| 04 | تأسيس GSAP ونظام الحركات | لم يبدأ | — |
+| 04 | تأسيس GSAP ونظام الحركات | **PASS WITH DOCUMENTED LIMITATIONS** | `PHASE-04-REPORT.md`, `MOTION-SYSTEM.md` |
 | 05 | الشريط العلوي والقوائم | لم يبدأ | — |
 | 06 | واجهة البداية Hero | لم يبدأ | — |
 | 07 | أقسام الصفحة الرئيسية | لم يبدأ | — |
@@ -65,3 +66,12 @@
 2. الإصلاح upstream في Vinext 1.4.x؛ ترقية منسقة إلى `vinext 1.4.6` وReact 19.3.1 وplugin-rsc 0.5.39 في فرع `experiment/vinext-1.4`.
 3. بعد الترقية: السباق 20/20، و`stability` 10/10، وكل المجموعات ناجحة تطويرًا وإنتاجًا، وتكامل الإدارة 1/1. اعتماديات الإنتاج دون تنبيهات أمنية.
 4. نقل قائمة الأعمال إلى `app/work/(gallery)/` لاستعادة حالة 404 لصفحات التفاصيل غير الموجودة.
+
+### 2026-11-28 — Claude Code، المرحلة 04
+
+1. GSAP 3.15.1 و`@gsap/react` 2.1.2 (ترخيص مجاني بإضافاته). إعداد من مكان واحد، بعد hydration، وبالإضافات اللازمة لكل مكوّن فقط.
+2. رموز حركة ضمن حدود الخطة، و8 مكونات حركة، ومحوّل للمعرض الحي بدخول وخروج وإلغاء آمن عند التبديل السريع.
+3. لا إخفاء قبل hydration أو دون JavaScript، والعربية بالكلمات أو الأسطر فقط، وتقليل الحركة مختبر.
+4. إصلاح تحذير hydration في WebKit سببه تسجيل ScrollTrigger قبل hydration.
+5. اكتُشف أن كل الصفحات فارغة دون JavaScript بسبب بث `<Suspense>` (البند 22، P1 قبل الإنتاج).
+6. الفحوص: Node 71/71، e2e 27/26/25، runtime 16/4/4 تطويرًا وإنتاجًا، smoke إنتاج 54/66.

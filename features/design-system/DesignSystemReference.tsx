@@ -5,6 +5,7 @@ import {brand} from '../../config/brand';
 import {AA_LARGE_OR_UI, AA_TEXT, contrastRatio} from '../../config/contrast';
 import {useSite} from '../../shared/site/Site';
 import {Accordion, Badge, Button, ButtonLink, Card, Checkbox, Dialog, EmptyState, Input, SectionHeading, Select, Skeleton, SkeletonText, Tabs, Textarea, TextLink, ToastProvider, useToast} from '../../shared/components';
+import {MotionReference} from './MotionReference';
 
 // مرجع داخلي: كل رمز ومكوّن وحالة في مكان واحد، باللغتين والوضعين (من أزرار الهيدر). يُحدَّث عند إضافة مكوّن.
 type ThemeName = keyof typeof brand.themes;
@@ -124,6 +125,8 @@ export function DesignSystemReference() {
           <EmptyState icon={<Inbox size={32} aria-hidden="true" />} title={t('لا توجد أعمال منشورة بعد', 'No published work yet')} description={t('ستظهر الأعمال هنا عند نشرها من لوحة الإدارة.', 'Work appears here once it is published from the admin.')} action={<Button variant="secondary" size="sm">{t('طلب مشروع', 'Request a project')}</Button>} />
         </div>
       </Section>
+
+      <MotionReference />
     </div>
   </ToastProvider>;
 }

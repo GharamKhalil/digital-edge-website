@@ -14,3 +14,4 @@
 .dsr-space { display: grid; gap: var(--space-2); }
 .dsr-space div { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-caption); }
 .dsr-space span { block-size: var(--space-4); background: var(--accent); border-radius: 2px; }
+.dsr-motion { display: grid; gap: var(--space-7); }

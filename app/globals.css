@@ -29,6 +29,7 @@
 /* Shared shell and visual system */
 @import "../shared/site/DesignSystem.css";
 @import "../shared/components/design-system.css";
+@import "../animations/motion.css";
 @import "../features/design-system/DesignSystemReference.css"; /* الصفحة المرجعية الداخلية؛ يُستورد هنا لا من المكوّن (راجع RUNTIME-STABILITY-REPORT.md: استيراد CSS من مكوّن أفسد بناء الإنتاج سابقًا). */
 @import "../shared/site/Header.css";
 @import "../features/home/sections/HomeSections.css";

@@ -6,6 +6,7 @@ import {Eyebrow,useSite} from '../../shared/site/Site';
 import {galleryItemsForService,portfolioServices} from '../../content/access';
 import type {Project} from '../../lib/types';
 import {ProjectPoster} from './ProjectPoster';
+import {useStackedGallery} from '../../animations/stacked-gallery';
 
 /** Scroll-driven showcase: the visual switches service as the visitor scrolls, previewing up to 3 published works.
  * الاختيار من galleryItemsForService (content/access.ts): أعمال الإدارة المنشورة، ثم النماذج المبنية، ثم النماذج التفاعلية. */
@@ -29,6 +30,8 @@ export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project
   }, []);
   const s = portfolioServices[active];
   const items = galleryItemsForService(s.id, managedProjects);
+  const stage = useRef<HTMLDivElement>(null);
+  useStackedGallery(stage, s.id, lang);
   return <section className="pf-showcase" aria-labelledby="pf-showcase-title">
     <div className="container">
       <div className="section-heading"><div><Eyebrow>{t(portfolioServices.length + ' خدمات', portfolioServices.length + ' SERVICES')}</Eyebrow>
@@ -47,8 +50,8 @@ export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project
           </li>)}
         </ol>
         <div className="pf-showcase-stage" style={{ '--svc': s.accent } as React.CSSProperties}>
-          <div className="pf-showcase-sticky">
-            <div key={s.slug} className="pf-showcase-cards">
+          <div className="pf-showcase-sticky" ref={stage}>
+            <div key={s.slug} className="pf-showcase-cards" data-motion="gsap">
               {items.map((item,i)=>item.source==='concept'
                 ? <Link key={item.key} href={href(item.href)} className={'pf-showcase-card c'+i}>
                     <ProjectPoster project={item.project} lang={lang} /><span><b>{item.project.name[lang]}</b>{item.project.status === 'live' && <em><Play size={11} />{t('مباشر', 'Live')}</em>}</span>

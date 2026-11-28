@@ -1,0 +1,22 @@
+/* أنماط نظام الحركة (المرحلة 04). الحالة الابتدائية للكشف لا تُكتب هنا أبدًا: GSAP يضبطها بعد hydration فقط،
+   فيبقى المحتوى ظاهرًا دون JavaScript أو قبل التحميل. الدليل: docs/MOTION-SYSTEM.md */
+
+/* النص الدوّار: كل العبارات في خلية واحدة، فيأخذ السطر عرض أطولها وارتفاعه ولا يقفز التخطيط. */
+.motion-rotating { display: inline-flex; align-items: center; gap: var(--space-2); }
+.motion-rotating__stack { display: inline-grid; overflow: hidden; vertical-align: bottom; }
+.motion-rotating__item { grid-area: 1 / 1; white-space: nowrap; color: var(--accent-text); }
+.motion-rotating__toggle { display: inline-grid; place-items: center; inline-size: var(--touch); block-size: var(--touch); flex-shrink: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--panel); color: var(--text); cursor: pointer; }
+.motion-rotating__toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* كشف الصورة: القناع على الغلاف والتصغير على الصورة نفسها. */
+.motion-image-reveal { overflow: hidden; border-radius: var(--radius); }
+.motion-image-reveal > img { display: block; inline-size: 100%; block-size: auto; }
+
+.motion-magnetic { display: inline-block; will-change: transform; }
+
+/* المعرض الحي: طبقة البطاقات السابقة أثناء خروجها، تحت البطاقات الجديدة ودون تفاعل. */
+.pf-showcase-ghost { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-magnetic { will-change: auto; }
+}

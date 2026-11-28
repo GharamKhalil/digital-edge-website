@@ -1,3 +1,6 @@
-# Motion foundation
+# Motion system
 
-`motion-tokens.ts` contains proposed values for new GSAP work. It is not wired into existing animations and GSAP is not installed. Keep the current CSS and interaction behavior until a separate motion phase is approved. New motion work must handle `prefers-reduced-motion`, mobile performance, cleanup and keyboard access. The three-poster live gallery is in `features/portfolio/PortfolioShowcase.tsx` and `features/portfolio/Portfolio.css`.
+GSAP-based motion for Digital Edge (Phase 04). Read `docs/MOTION-SYSTEM.md` before adding motion: it covers the rules
+(never hide server-rendered content before hydration, whole words or lines only for Arabic, reduced motion, cleanup),
+the tokens in `motion-tokens.ts`, every component exported from `index.ts`, and the live gallery adapter
+(`stacked-gallery.ts`, used by `features/portfolio/PortfolioShowcase.tsx`). Live demos: the Motion section of `/design-system` (development only).
