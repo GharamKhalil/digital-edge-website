@@ -243,8 +243,8 @@ test('sticky header changes background on scroll and does not cover anchored hea
   }).toPass({timeout:5000});
   // رابط قطاع من القائمة يصل إلى قسمه.
   await expand(page,'desktop','industries').click();
-  await page.locator('#desktop-industries-menu a[href="/industries?lang=en#factories"]').click();
-  await expect(page).toHaveURL(/#factories$/);
+  await page.locator('#desktop-industries-menu a[href="/industries/factories?lang=en"]').click();
+  await expect(page).toHaveURL(/\/industries\/factories\?lang=en$/);
   await expect(page.locator('#desktop-industries-menu')).toBeHidden();
 });
 

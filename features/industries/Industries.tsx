@@ -2,7 +2,7 @@
 // صفحة القطاعات العامة: كل قطاع قسم له رابط ثابت (/industries#id) تستخدمه قائمة الهيدر.
 // النصوص من content/catalog/sectors.ts، والخدمات المرتبطة من حقل sectors في سجل الخدمات. صفحات التفاصيل في المرحلة 08.
 import Link from 'next/link';
-import {sectorCatalog, servicesForSector} from '../../content/catalog/sectors';
+import {sectorCatalog, sectorHref, servicesForSector} from '../../content/catalog/sectors';
 import {Arrow, CTA, Icon, PageHero, useSite} from '../../shared/site/Site';
 
 export function Industries() {
@@ -25,6 +25,7 @@ export function Industries() {
           <ul className="industry-examples" aria-label={t('أمثلة من القطاع', 'Examples in this sector')}>
             {sector.examples[lang].map(example => <li key={example}>{example}</li>)}
           </ul>
+          <Link className="industry-more" href={href(sectorHref(sector.id))}>{t('تفاصيل القطاع', 'Sector details')}<Arrow/></Link>
         </div>
         <div className="industry-services">
           <h3>{t('خدمات تناسب هذا القطاع', 'Services that fit this sector')}</h3>

@@ -9,6 +9,7 @@ import {loadTs} from './load-ts.mjs';
 const {serviceCatalog}=loadTs(new URL('../content/catalog/services.ts',import.meta.url));
 const {legacyRedirects}=loadTs(new URL('../content/catalog/legacy.ts',import.meta.url));
 const {portfolioProjects}=loadTs(new URL('../content/portfolio/projects.ts',import.meta.url));
+const {sectorCatalog}=loadTs(new URL('../content/catalog/sectors.ts',import.meta.url));
 const origin=process.argv[2]||'http://127.0.0.1:5173';
 if(!['127.0.0.1','localhost'].includes(new URL(origin).hostname))throw Error('Local QA only');
 const walk=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(directory,entry.name)):[path.join(directory,entry.name)]);
@@ -16,7 +17,7 @@ const walk=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(ent
 const devOnly=new Set(['/design-system']);
 const routes=walk('app').filter(file=>file.endsWith('page.tsx')&&!file.includes('[')).map(file=>'/'+path.relative('app',path.dirname(file)).split(path.sep).filter(segment=>segment&&!/^(.+)$/.test(segment)).join('/')).filter(route=>!devOnly.has(route));
 // صفحات الخدمات الثماني والنماذج المبنية مسارات ديناميكية، فتُضاف من السجل الموحد.
-routes.push(...serviceCatalog.map(s=>'/services/'+s.slug),...portfolioProjects.map(p=>'/work/concepts/'+p.slug));
+routes.push(...serviceCatalog.map(s=>'/services/'+s.slug),...sectorCatalog.map(s=>'/industries/'+s.id),...portfolioProjects.map(p=>'/work/concepts/'+p.slug));
 routes.push(...sampleProjects.filter(p=>p.published&&!p.archived).map(p=>'/work/'+p.slug),...articles.map(a=>'/insights/'+a.slug),...Object.keys(demoMeta).map(slug=>'/demos/'+slug));
 const assets=new Set();
 let verified=0;
@@ -52,7 +53,7 @@ for(const r of legacyRedirects())await check('redirect '+r.source,async()=>{
   redirects++;
 });
 await check('not-found and API checks',async()=>{
-for(const route of ['/work/qa-missing-project','/demos/qa-missing-demo','/insights/qa-missing-article'])await get(route,404);
+for(const route of ['/work/qa-missing-project','/demos/qa-missing-demo','/insights/qa-missing-article','/industries/qa-missing-sector'])await get(route,404);
 const filtered=await get('/work?category=ecommerce&lang=en&q=checkout');
 assert.ok(filtered.includes('Commerce studio'),'English description search');
 assert.equal((filtered.match(/class="project-card"/g)||[]).length,1,'category filter');
@@ -72,5 +73,5 @@ assert.equal((await invalidResponse.json()).code,'invalid','validation error cod
 const crossOrigin=await fetch(origin+'/api/inquiries',{method:'POST',headers:{origin:'https://invalid.example'}});
 assert.equal(crossOrigin.status,403,'inquiry origin protection');
 });
-console.log(JSON.stringify({origin,routes:verified,total:routes.length,redirects,assets:assets.size,notFound:3,apiChecks:7,failures},null,2));
+console.log(JSON.stringify({origin,routes:verified,total:routes.length,redirects,assets:assets.size,notFound:4,apiChecks:7,failures},null,2));
 if(failures.length)process.exitCode=1;

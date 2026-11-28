@@ -146,3 +146,12 @@ select.ds-control { padding-inline-end: var(--space-7); }
   .ds-btn, .ds-control, .ds-accordion__trigger svg { transition: none; }
   .ds-spinner, .ds-skeleton, .ds-toast { animation: none; }
 }
+
+/* مسار الصفحة (المرحلة 08): نص صغير هادئ فوق رأس الصفحة؛ الفاصل يتبع اتجاه اللغة. */
+.ds-breadcrumbs{padding-block:var(--space-3);background:var(--navy);color:#AEBFCE;font-size:var(--text-caption)}
+.ds-breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);list-style:none;margin:0 auto;padding-inline:max(20px,calc((100% - var(--max))/2))}
+.ds-breadcrumbs li{display:flex;align-items:center;gap:var(--space-2)}
+.ds-breadcrumbs li+li::before{content:'/';opacity:.5}
+.ds-breadcrumbs a{color:#D1DCE5;text-decoration:underline;text-underline-offset:3px}
+.ds-breadcrumbs a:hover{color:var(--white)}
+.ds-breadcrumbs [aria-current=page]{color:var(--white);font-weight:600}

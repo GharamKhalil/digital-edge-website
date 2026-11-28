@@ -4,3 +4,14 @@
 .about-process{padding:0;margin:0;list-style:none}.about-process li{display:grid;grid-template-columns:55px 1fr .8fr;gap:25px;align-items:center;border-top:1px solid var(--border);padding-block:25px}.about-process h3{font-size:22px}.about-process p{font-size:14px;margin-top:8px}.about-deliverable{background:var(--surface);padding:18px;border-radius:var(--button-radius)}.about-deliverable small{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}.about-deliverable strong{font-size:15px}.about-scope-note{font-size:14px;margin:25px 0}
 @media(max-width:900px){.about-intro{gap:30px}.about-process li{grid-template-columns:45px 1fr}.about-deliverable{grid-column:2}.about-principles{gap:20px}}
 @media(max-width:600px){.about-intro,.about-principles{grid-template-columns:1fr}.about-intro h2{font-size:28px}.about-principles article{padding-inline-start:18px}.about-process li{gap:15px}.about-process h3{font-size:20px}}
+/* المرحلة 08: الرؤية والرسالة والقيم — بيانان كبيران ثم قائمة قيم مختصرة. */
+.about-purpose{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(32px,5vw,72px);align-items:start;border-top:1px solid var(--border)}
+.about-purpose-statements{display:grid;gap:var(--space-6)}
+.about-purpose-statements h3,.about-values h3{margin:0 0 var(--space-2);font-size:var(--text-small);font-weight:700;color:var(--accent-text)}
+.about-purpose-statements p{margin:0;font-size:clamp(1.25rem,1rem + .9vw,1.75rem);font-weight:600;line-height:1.6;color:var(--text)}
+.en .about-purpose-statements p{line-height:1.35}
+.about-values ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4)}
+.about-values li{display:grid;gap:4px;padding-block:var(--space-3);border-bottom:1px solid var(--border)}
+.about-values strong{font-size:var(--text-body)}
+.about-values span{color:var(--muted);font-size:var(--text-small)}
+@media(max-width:900px){.about-purpose{grid-template-columns:1fr}}

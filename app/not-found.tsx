@@ -1,1 +1,8 @@
-import Link from 'next/link';export default function NotFound(){return <main dir="rtl" className="not-found"><span>404</span><h1>هذه الصفحة غير موجودة.</h1><p>يمكنك العودة للرئيسية أو استكشاف خدماتنا.</p><Link className="btn" href="/">العودة للرئيسية ↖</Link></main>}
+import {Site} from '../components/site';
+import NotFoundView from '../features/errors/NotFound';
+
+export const metadata = {title: 'الصفحة غير موجودة', description: 'الرابط المطلوب غير موجود في موقع ديجيتال إيدج.', robots: {index: false, follow: true}};
+
+export default function NotFound() {
+  return <Site><NotFoundView/></Site>;
+}

@@ -26,6 +26,29 @@ export default function About() {
         </a>
       </div>
     </section>
+    {/* المرحلة 08: الرؤية والرسالة والقيم. صياغة من رسائل الموقع القائمة دون وعود جديدة؛ تراجعها المالكة في المرحلة 10. */}
+    <section className="container section about-purpose" aria-labelledby="about-purpose-title">
+      <h2 id="about-purpose-title" className="sr-only">{t('رؤيتنا ورسالتنا وقيمنا', 'Our vision, mission and values')}</h2>
+      <div className="about-purpose-statements">
+        <article>
+          <h3>{t('رؤيتنا', 'Our vision')}</h3>
+          <p>{t('أن تدير كل منشأة نخدمها عملها وتعرض قيمتها رقميًا بوضوح.', 'Every organisation we serve runs its work and shows its value digitally, with clarity.')}</p>
+        </article>
+        <article>
+          <h3>{t('رسالتنا', 'Our mission')}</h3>
+          <p>{t('نصمم ونطور ونشغّل حلولًا رقمية مفهومة وقابلة للنمو، تبدأ من احتياج حقيقي وتُسلَّم بنطاق واضح.', 'We design, build and run digital solutions that are easy to understand and ready to grow, starting from a real need and delivered with a clear scope.')}</p>
+        </article>
+      </div>
+      <div className="about-values">
+        <h3>{t('قيمنا', 'Our values')}</h3>
+        <ul>
+          {[['الوضوح', 'Clarity', 'نطاق ومسؤوليات مكتوبة قبل البدء.', 'Scope and responsibilities written down before work starts.'], ['الصدق', 'Honesty', 'لا نعد بما لا نستطيع تقديمه.', 'We do not promise what we cannot deliver.'], ['الإتقان', 'Craft', 'عناية بتفاصيل التجربة والأداء.', 'Care for the details of experience and performance.'], ['الشراكة', 'Partnership', 'نعمل معك ونراجع التقدم معًا.', 'We work with you and review progress together.']].map(([ar, en, desc, descEn]) => <li key={en}>
+            <strong>{t(ar, en)}</strong>
+            <span>{t(desc, descEn)}</span>
+          </li>)}
+        </ul>
+      </div>
+    </section>
     <section className="section surface-section">
       <div className="container">
         <SectionHeading label={t('أسلوب التعاون', 'HOW WE COLLABORATE')} title={t('وضوح في كل مرحلة', 'Clarity at every stage')} />

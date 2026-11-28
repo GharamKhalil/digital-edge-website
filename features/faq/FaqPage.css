@@ -7,3 +7,10 @@
 .faq-category h2{font-size:26px}
 .faq-category .faq{margin-top:20px}
 @media(max-width:900px){.faq-page{grid-template-columns:1fr;gap:30px}.faq-categories{position:static;flex-direction:row;flex-wrap:wrap}.faq-categories a{font-size:13px}.faq-category h2{font-size:24px}}
+/* المرحلة 08: البحث والعدد والتصنيفات في عمود واحد ثابت على الكمبيوتر. */
+.faq-tools{display:grid;gap:12px;position:sticky;top:120px;align-self:start}
+.faq-tools .faq-categories{position:static}
+.faq-search{width:100%}
+.faq-count{margin:0;font-size:var(--text-caption);color:var(--muted)}
+.faq-empty{margin-top:0}
+@media(max-width:900px){.faq-tools{position:static}}

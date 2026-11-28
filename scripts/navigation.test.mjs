@@ -33,7 +33,7 @@ test('four sectors with stable ids, bilingual text and at least one service each
     bilingual(sector.summary, sector.id);
     assert.ok(sector.examples.ar.length > 0 && sector.examples.ar.length === sector.examples.en.length, sector.id + ' examples match in both languages');
     assert.ok(servicesForSector(sector.id).length > 0, sector.id + ' has services');
-    assert.equal(sectorHref(sector.id), '/industries#' + sector.id);
+    assert.equal(sectorHref(sector.id), '/industries/' + sector.id);
     assert.equal(sectorById(sector.id), sector);
   }
   for (const service of serviceCatalog) for (const sector of service.sectors) assert.ok(SECTOR_IDS.includes(sector), service.id + ' uses unknown sector ' + sector);
@@ -61,7 +61,7 @@ test('services menu lists the eight services once, grouped by track, from the re
 
 test('industries menu links the four sectors; work menu only lists services with public work', () => {
   const sectors = navigationMenus.industries.groups.flatMap(group => group.links);
-  assert.deepEqual(sectors.map(link => link.href), sectorCatalog.map(sector => '/industries#' + sector.id));
+  assert.deepEqual(sectors.map(link => link.href), sectorCatalog.map(sector => '/industries/' + sector.id));
   assert.equal(navigationMenus.industries.all.href, '/industries');
 
   const withWork = serviceCatalog.filter(service => projectsForService(service.id).length || sampleProjects.some(project => project.category === service.id && project.published && !project.archived));

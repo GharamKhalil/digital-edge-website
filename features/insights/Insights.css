@@ -11,3 +11,6 @@
 .legal-body{max-width:900px}
 .legal-body p,.article-body p{font-size:19px}
 @media(max-width:760px){.article-body h2,.legal-body h2{font-size:25px}.article-body p,.legal-body p{font-size:17px}.article-card h2{font-size:26px}}
+/* المرحلة 08: علامة مسودة السياسات (تُحذف بعد اعتماد المالكة والمراجعة القانونية). */
+.legal-draft{margin:0 0 40px;padding:16px 20px;border:1px solid var(--accent);border-inline-start-width:4px;border-radius:var(--radius);background:var(--surface);font-size:var(--text-small);line-height:1.8}
+.legal-draft strong{color:var(--accent-text)}

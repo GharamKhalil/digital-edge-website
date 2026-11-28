@@ -12,6 +12,7 @@ import type {Project} from '../../lib/types';
 import {RelatedManagedProjects} from './RelatedManagedProjects';
 import type { PortfolioProject, ProjectStatus, ProjectType } from '../../content/portfolio/types';
 import { ProjectPoster } from './ProjectPoster';
+import { Breadcrumbs } from '../../shared/components/Breadcrumbs';
 
 export const statusLabel: Record<ProjectStatus, [string, string]> = {
   live: ['تجربة مباشرة متاحة', 'Live demo available'],
@@ -44,6 +45,7 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
   const projects = projectsForService(s.id);
   const stack = galleryItemsForService(s.id, managedProjects);
   return <div className="pf" style={{ '--svc': s.accent } as React.CSSProperties}>
+    <Breadcrumbs label={t('مسار الصفحة', 'Breadcrumb')} items={[{ label: t('الرئيسية', 'Home'), href: href('/') }, { label: t('خدماتنا', 'Services'), href: href('/services') }, { label: s.name[lang] }]} />
     <section className="pf-svc-hero">
       <div className="container pf-svc-hero-grid">
         <div>

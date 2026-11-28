@@ -36,13 +36,13 @@ test('desktop: hovering a service row shows its illustration beside the pointer;
   await expect(page.locator('.services-preview')).toBeHidden();
 });
 
-test('industries section shows the four sectors and links each to its section on the industries page',async({page,request})=>{
+test('industries section shows the four sectors and links each to its detail page',async({page,request})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/?lang=ar',{waitUntil:'domcontentloaded'});
   const cards=page.locator('.home-industries .industry-card');
   await expect(cards).toHaveCount(4);
   await expect(cards.locator('h3')).toHaveText(['المصانع','المتاجر','الشركات','المنشآت الخدمية']);
-  expect(await cards.evaluateAll(links=>links.map(link=>link.getAttribute('href')))).toEqual(['/industries#factories','/industries#stores','/industries#companies','/industries#service-organizations']);
+  expect(await cards.evaluateAll(links=>links.map(link=>link.getAttribute('href')))).toEqual(['/industries/factories','/industries/stores','/industries/companies','/industries/service-organizations']);
   expect((await request.get('/industries')).status()).toBe(200);
   await expect(page.locator('.home-industries a[href="/industries"]')).toBeVisible();
 });
@@ -78,7 +78,10 @@ test('section reveals leave every card visible after scrolling, also with reduce
     await page.setViewportSize({width:1440,height:900});
     await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
     for(const selector of ['.home-services','.home-industries']){
-      await page.locator(selector).scrollIntoViewIfNeeded();
+      // يمر على كل عنصر كما يفعل الزائر: الكشف يحدث عند وصول العنصر إلى نقطة الكشف، لا قبله.
+      // (WebKit يضع القسم الطويل بمحاذاة أعلاه فيبقى آخره تحت الشاشة، فلا يُعد ظاهرًا دون الوصول إليه.)
+      const items=page.locator(selector+' li');
+      for(let index=0;index<await items.count();index++){await items.nth(index).scrollIntoViewIfNeeded();await page.waitForTimeout(120)}
       await expect.poll(()=>page.locator(selector+' li').evaluateAll(items=>items.every(item=>Number(getComputedStyle(item).opacity)===1&&getComputedStyle(item).visibility==='visible')),{timeout:8000}).toBe(true);
     }
   }

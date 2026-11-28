@@ -36,7 +36,9 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;flex-shri
 input[type=file]{font-size:12px;padding:12px}
 fieldset{border:0;padding:0;margin:0}
 legend{font-size:14px;font-weight:600;margin-bottom:13px}
-.not-found{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:100vh;gap:25px;padding:30px;text-align:center;background:var(--surface)}
+.not-found{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:60vh;gap:20px;text-align:center}
+.not-found p{max-width:52ch;color:var(--muted)}
+.not-found-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .not-found>span{font:800 120px var(--font-en);color:var(--accent)}
 .not-found h1{font-size:36px}
 @media(max-width:1200px){.container{width:calc(100% - 64px)}}
