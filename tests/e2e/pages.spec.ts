@@ -85,3 +85,33 @@ test('about presents vision, mission and values',async({page})=>{
   for(const heading of ['Our vision','Our mission','Our values'])await expect(page.locator('.about-purpose h3',{hasText:heading})).toBeVisible();
   await expect(page.locator('.about-values li')).toHaveCount(4);
 });
+
+// المرحلة 09: ترتيب الأعمال، والتجارب المضمنة الآمنة، وتحميل 3D عند الحاجة فقط.
+test('work page sort is shareable in the URL, applies, and resets',async({page})=>{
+  await page.goto('/work?lang=en',{waitUntil:'domcontentloaded'});
+  const select=page.locator('.sort-field select');
+  await expect(async()=>{await select.selectOption('latest');await expect(page).toHaveURL(/sort=latest/,{timeout:1500})}).toPass({timeout:30000});
+  await expect(select).toHaveValue('latest');
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.locator('.sort-field select')).toHaveValue('latest');
+  // بعد إعادة التحميل ننتظر اكتمال hydration (يتكرر الاختيار حتى يستجيب) كما في الاختيار الأول.
+  await expect(async()=>{await page.locator('.sort-field select').selectOption('featured');await expect(page).not.toHaveURL(/sort=/,{timeout:1500})}).toPass({timeout:30000});
+});
+
+test('static demos are sandboxed without microphone access',async({page})=>{
+  await page.goto('/demos/jamalak-factory?lang=en',{waitUntil:'domcontentloaded'});
+  const frame=page.locator('.demo-stage iframe');
+  await expect(frame).toHaveAttribute('sandbox','allow-scripts allow-same-origin');
+  await expect(frame).toHaveAttribute('src',/^\/static-demos\/jamalak-factory\/index\.html/);
+  expect(await frame.getAttribute('allow')).not.toContain('microphone');
+});
+
+test('the 3D library loads only on the 3D demo, not on the home or work pages',async({page})=>{
+  const threeRequests:string[]=[];
+  page.on('request',request=>{if(/\/three(\.module)?(\.js|\.min\.js)?(\?|$)|\/deps\/three\.js|three\.core|three\.module/.test(request.url()))threeRequests.push(request.url())});
+  for(const path of ['/?lang=en','/work?lang=en']){await page.goto(path,{waitUntil:'load'});await page.waitForTimeout(1500)}
+  expect(threeRequests,'three on home/work').toEqual([]);
+  await page.goto('/demos/smile-clinic?lang=en',{waitUntil:'load'});
+  await expect(page.locator('.three-stage-host canvas, .three-stage-host .three-fallback').first()).toBeVisible({timeout:60000});
+  expect(threeRequests.length,'three loaded for the 3D demo').toBeGreaterThan(0);
+});

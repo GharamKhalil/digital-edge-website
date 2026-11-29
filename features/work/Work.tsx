@@ -4,7 +4,7 @@ import { Search } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { projectsForService } from '../../content/portfolio/projects';
 import { services } from '../../content/services';
-import { filterProjects } from '../../lib/project-display';
+import { filterProjects, sortProjects } from '../../lib/project-display';
 import type { Project } from '../../lib/types';
 import { Button, CTA, PageHero, ProjectCard, useSite } from '../../shared/site/Site';
 import { PortfolioIndex } from '../portfolio/PortfolioPages';
@@ -16,7 +16,9 @@ export function Work({ projects }: {
   const router = useRouter();
   const category = params.get('category') || 'all';
   const search = params.get('q') || '';
-  const filtered = filterProjects(projects, category, search);
+  // الترتيب في الرابط أيضًا (?sort=latest) فتمكن مشاركة النتيجة؛ الافتراضي "المميز أولًا" دون معامل (المرحلة 09).
+  const sort = params.get('sort') === 'latest' ? 'latest' : 'featured';
+  const filtered = sortProjects(filterProjects(projects, category, search), sort);
   // التصنيف من الرابط (?category=معرّف الخدمة، كما في قائمة "أعمالنا" في الهيدر) يصفّي النماذج المبنية والمشاريع معًا.
   const categories = services.filter(service => projects.some(project => project.category === service.slug) || projectsForService(service.slug).length > 0);
   const onlyConcepts = !filtered.length && !search && category !== 'all' && projectsForService(category).length > 0;
@@ -34,6 +36,7 @@ export function Work({ projects }: {
     const next = new URLSearchParams(params.toString());
     next.delete('q');
     next.delete('category');
+    next.delete('sort');
     router.replace('/work' + (next.size ? '?' + next.toString() : ''), { scroll: false });
   }
   return <>
@@ -59,11 +62,17 @@ export function Work({ projects }: {
           </span>
           <input type="search" value={search} onChange={event => change('q', event.target.value)} placeholder={t('ابحث عن مشروع', 'Search projects')} />
         </label>
+        <label className="sort-field">
+          <span className="sr-only">{t('ترتيب الأعمال', 'Sort projects')}</span>
+          <select value={sort} onChange={event => change('sort', event.target.value === 'featured' ? 'all' : event.target.value)}>
+            <option value="featured">{t('المميز أولًا', 'Featured first')}</option>
+            <option value="latest">{t('الأحدث', 'Latest')}</option>
+          </select>
+        </label>
       </div>
       <p className="results-count" role="status">
         {onlyConcepts ? t('أعمال هذه الخدمة نماذج تطبيقية معروضة أعلاه.', 'This service’s work is shown above as built concepts.') : <>
-          {filtered.length}
-          {t('أعمال معروضة', 'projects')}
+          {filtered.length}{' '}{t('أعمال معروضة', 'projects')}
         </>}
       </p>
       {filtered.length ? <div className="projects-grid work-grid">
@@ -76,7 +85,7 @@ export function Work({ projects }: {
         <p>
           {t('استكشف مركز التجارب أو حدّث خيارات البحث.', 'Explore our experience lab or adjust your search.')}
         </p>
-        {(search || category !== 'all') && <button className="small-btn" onClick={reset}>
+        {(search || category !== 'all' || sort !== 'featured') && <button className="small-btn" onClick={reset}>
           {t('إعادة التصفية', 'Reset filters')}
         </button>}
         <Button to="/demos" secondary>

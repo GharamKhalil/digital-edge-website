@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { portfolioProjectBySlug } from '../../content/portfolio/projects';
 import { clearDemo, type DemoLang } from './demoKit';
 import { reactDemos } from './demoRegistry';
+import { safeStaticDemoSrc } from './demo-source';
 
 export function DemoShell({ slug }: { slug: string }) {
   const project = portfolioProjectBySlug(slug)!;
@@ -42,6 +43,8 @@ export function DemoShell({ slug }: { slug: string }) {
   const Back = lang === 'ar' ? ArrowRight : ArrowLeft;
   const App = reactDemos[slug];
   const demo = project.demo;
+  // مصدر مسموح فقط (ملف تجربة محلي)؛ غير ذلك لا يُضمَّن (المرحلة 09).
+  const staticSrc = demo?.kind === 'static' ? safeStaticDemoSrc(demo.src) : null;
   return <div ref={root} className={'demo-shell ' + (collapsed ? 'bar-collapsed' : '')} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
     <div className="demo-bar" role="toolbar" aria-label={t('شريط التجربة', 'Demo toolbar')}>
       {!collapsed && <>
@@ -57,7 +60,9 @@ export function DemoShell({ slug }: { slug: string }) {
       <button className="demo-bar-toggle" onClick={() => setCollapsed(c => !c)} aria-label={collapsed ? t('إظهار الشريط', 'Show toolbar') : t('إخفاء الشريط', 'Hide toolbar')} aria-expanded={!collapsed}>{collapsed ? <ChevronDown size={15} /> : <ChevronUp size={15} />}</button>
     </div>
     <div className="demo-stage">
-      {demo?.kind === 'static' && <iframe key={run} ref={frame} src={demo.src + (lang === 'en' ? '?lang=en' : '')} title={project.name[lang]} allow="fullscreen; microphone" />}
+      {/* sandbox: تشغيل سكربت التجربة وتخزينها المحلي فقط؛ لا تنقل في الصفحة الأم ولا نوافذ ولا ميكروفون (التجربة لا تحتاجه). */}
+      {staticSrc && <iframe key={run} ref={frame} src={staticSrc + (lang === 'en' ? '?lang=en' : '')} title={project.name[lang]} sandbox="allow-scripts allow-same-origin" allow="fullscreen" referrerPolicy="same-origin" />}
+      {demo?.kind === 'static' && !staticSrc && <p className="demo-app-loading" role="status">{t('هذه التجربة غير متاحة حاليًا.', 'This demo is not available right now.')}</p>}
       {demo?.kind === 'react' && App && <App key={run + lang} lang={lang} slug={slug} />}
     </div>
     {toast && <div className="demo-toast" role="status">{toast}</div>}

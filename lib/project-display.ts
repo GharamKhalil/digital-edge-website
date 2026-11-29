@@ -16,3 +16,13 @@ export function projectKind(kind: string): readonly [
     return ['من أعمال الفريق', 'Team work'] as const;
   return ['مشروع عميل', 'Client project'] as const;
 }
+
+/** ترتيب المعرض (المرحلة 09): "featured" = المميز أولًا ثم ترتيب الإدارة ثم العنوان؛ "latest" = الأحدث بتاريخ الإنشاء، وغير المؤرخ أخيرًا.
+ * أي قيمة أخرى تعامل كـ featured. لا يغيّر القائمة الأصلية. */
+export type ProjectSort = 'featured' | 'latest';
+export function sortProjects(projects: Project[], mode: string): Project[] {
+  const byFeatured = (a: Project, b: Project) => Number(!!b.featured) - Number(!!a.featured) || (a.order ?? 100) - (b.order ?? 100) || a.title.localeCompare(b.title);
+  if (mode !== 'latest') return [...projects].sort(byFeatured);
+  const time = (project: Project) => project.createdAt ? Date.parse(project.createdAt) || 0 : -Infinity;
+  return [...projects].sort((a, b) => time(b) - time(a) || byFeatured(a, b));
+}
