@@ -29,7 +29,7 @@
 1. نسخة احتياطية من قاعدة الإنتاج (إن وُجدت): `wrangler d1 export <اسم القاعدة> --remote --output backup-YYYYMMDD.sql`، ونسخ ملفات R2. احفظيها خارج المستودع؛ تحتوي بيانات عملاء.
 2. الهجرة الوحيدة في المستودع `drizzle/0000_red_namora.sql`. المراحل 09–12 **لا تضيف هجرات**: الحقول الجديدة داخل عمود JSON القائم، فتبقى السجلات القديمة صالحة.
 3. من جذر المشروع: `npm.cmd ci` ثم `npm.cmd run check` و`npm.cmd run lint` و`npm.cmd test` و`npm.cmd run build` و`node scripts/check-client-assets.mjs`.
-4. فحص الأسرار: `node scripts/scan-secrets.mjs`. وتدقيق الاعتماديات: `npm.cmd audit` (يرسل قائمة الاعتماديات إلى سجل npm).
+4. فحص الأسرار: `node scripts/scan-secrets.mjs`. وتدقيق الاعتماديات: `npm.cmd audit` (يرسل قائمة الاعتماديات إلى سجل npm). آخر نتيجة وتصنيفها في `PHASE-12-REPORT.md`. لا تستخدمي `--force`.
 
 ## 4. بعد النشر المصرح به (بيئة التجربة أولًا)
 
