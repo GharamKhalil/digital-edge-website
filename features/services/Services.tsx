@@ -7,7 +7,7 @@ import { services, solutions } from '../../content/services';
 import { serviceSupport } from '../../content/catalog/services';
 import { useSite, PageHero, SectionHeading, Icon, Button, CTA } from '../../shared/site/Site';
 export function Services() {
-  const { t, href } = useSite();
+  const { t, lang, href } = useSite();
   return <>
     <PageHero label={t('خدماتنا', 'OUR SERVICES')} title={t('خدمات رقمية تناسب مرحلة مشروعك', 'Digital services for your next step')} desc={t('نصمم ونطوّر ونشغّل بحسب احتياجك. كل خدمة تحدد بمخرجات ونطاق واضح؛ النماذج المعروضة للتوضيح وليست منتجات جاهزة.', 'Design, development and operations shaped around your needs. Every service has an agreed scope; demos illustrate possibilities and are not ready-made products.')} />
     <div className="container section services-overview">
@@ -44,7 +44,7 @@ export function Services() {
                 {t('المخرجات ونطاق الخدمة', 'Deliverables & coverage')}
               </h4>
               <ul>
-                {(t('ar', 'en') === 'ar' ? service.features : service.featuresEn).map(feature => <li key={feature}>
+                {(lang === 'ar' ? service.features : service.featuresEn).map(feature => <li key={feature}>
                   <Check size={16} />
                   {feature}
                 </li>)}
@@ -71,7 +71,7 @@ export function Services() {
           </div>
           <article className="service-offering">
             <div><h3>{t(serviceSupport.heading.ar, serviceSupport.heading.en)}</h3></div>
-            <div><ul>{(t('ar', 'en') === 'ar' ? serviceSupport.features.ar : serviceSupport.features.en).map(feature => <li key={feature}><Check size={16} />{feature}</li>)}</ul></div>
+            <div><ul>{serviceSupport.features[lang].map(feature => <li key={feature}><Check size={16} />{feature}</li>)}</ul></div>
           </article>
         </section>
       </div>

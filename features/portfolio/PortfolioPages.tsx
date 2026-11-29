@@ -7,7 +7,8 @@ import { useState } from 'react';
 import { CTA, Eyebrow, Icon, useSite } from '../../shared/site/Site';
 import { InquiryForm } from '../contact/InquiryForm';
 import { galleryItemsForService, portfolioServiceBySlug, portfolioServices, portfolioProjects, projectsForService } from '../../content/access';
-import { platformDisclaimer } from '../../content/catalog/services';
+import { platformDisclaimer, serviceScope } from '../../content/catalog/services';
+import { sectorById, sectorHref } from '../../content/catalog/sectors';
 import type {Project} from '../../lib/types';
 import {RelatedManagedProjects} from './RelatedManagedProjects';
 import type { PortfolioProject, ProjectStatus, ProjectType } from '../../content/portfolio/types';
@@ -44,6 +45,7 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
   const { t, lang, href } = useSite();
   const projects = projectsForService(s.id);
   const stack = galleryItemsForService(s.id, managedProjects);
+  const scope = serviceScope[s.id];
   return <div className="pf" style={{ '--svc': s.accent } as React.CSSProperties}>
     <Breadcrumbs label={t('مسار الصفحة', 'Breadcrumb')} items={[{ label: t('الرئيسية', 'Home'), href: href('/') }, { label: t('خدماتنا', 'Services'), href: href('/services') }, { label: s.name[lang] }]} />
     <section className="pf-svc-hero">
@@ -75,6 +77,25 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
         <Eyebrow>{t('المميزات', 'CAPABILITIES')}</Eyebrow>
         <ul className="pf-checks">{s.features[lang].map(x => <li key={x}><Check size={17} />{x}</li>)}</ul>
       </div>
+    </section>
+
+    {/* نطاق الخدمة (المرحلة 10): ما نسلّمه، وما نتفق عليه قبل البدء، والقطاعات التي تُستخدم فيها؛ من السجل الموحد. */}
+    <section className="container section pf-scope" aria-labelledby="pf-scope-title">
+      <h2 id="pf-scope-title">{t('نطاق الخدمة', 'Service scope')}</h2>
+      <div className="pf-scope-grid">
+        <div>
+          <Eyebrow>{t('ما نسلّمه', 'WHAT YOU RECEIVE')}</Eyebrow>
+          <ul className="pf-checks pf-deliverables">{scope.deliverables[lang].map(x => <li key={x}><Check size={17} />{x}</li>)}</ul>
+        </div>
+        <div>
+          <Eyebrow>{t('نتفق عليه قبل البدء', 'AGREED BEFORE WE START')}</Eyebrow>
+          <ul className="pf-agreed">{scope.agreedFirst[lang].map(x => <li key={x}>{x}</li>)}</ul>
+        </div>
+      </div>
+      {s.sectors.length > 0 && <div className="pf-used-in">
+        <Eyebrow>{t('أين تُستخدم', 'WHERE IT IS USED')}</Eyebrow>
+        <div className="pf-chips">{s.sectors.map(id => { const sector = sectorById(id)!; return <Link key={id} href={href(sectorHref(id))}>{sector.name[lang]}</Link>; })}</div>
+      </div>}
     </section>
 
     {s.solutions.length > 0 && <section className="container section pf-solutions" aria-labelledby="pf-solutions-title">

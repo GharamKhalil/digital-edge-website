@@ -787,16 +787,16 @@ export const serviceCatalog: readonly ServiceDefinition[] = [
       ar: [
         "اكتشاف الاحتياج",
         "تحديد النطاق",
-        "تصميم التجربة",
-        "التطوير والاختبار",
-        "الإطلاق والدعم"
+        "البحث والمفاهيم الأولية",
+        "التصميم والمراجعة",
+        "التسليم المنظم للملفات"
       ],
       en: [
         "Discovery",
         "Scope",
-        "Experience design",
-        "Build & test",
-        "Launch & support"
+        "Research & concepts",
+        "Design & review",
+        "Organised file handover"
       ]
     },
     tech: [],
@@ -1026,17 +1026,17 @@ export const serviceCatalog: readonly ServiceDefinition[] = [
     phases: {
       ar: [
         "اكتشاف الاحتياج",
-        "تحديد النطاق",
-        "تصميم التجربة",
-        "التطوير والاختبار",
-        "الإطلاق والدعم"
+        "تحديد القنوات والأهداف",
+        "خطة المحتوى",
+        "النشر والإدارة",
+        "القياس والتقارير"
       ],
       en: [
         "Discovery",
-        "Scope",
-        "Experience design",
-        "Build & test",
-        "Launch & support"
+        "Channels & goals",
+        "Content plan",
+        "Publishing & community management",
+        "Measurement & reports"
       ]
     },
     tech: [
@@ -1148,17 +1148,17 @@ export const serviceCatalog: readonly ServiceDefinition[] = [
     phases: {
       ar: [
         "اكتشاف الاحتياج",
-        "تحديد النطاق",
-        "تصميم التجربة",
-        "التطوير والاختبار",
-        "الإطلاق والدعم"
+        "تحديد النطاق والصلاحيات",
+        "مراجعة المتجر والمنصات",
+        "التشغيل اليومي",
+        "التقارير والتحسين"
       ],
       en: [
         "Discovery",
-        "Scope",
-        "Experience design",
-        "Build & test",
-        "Launch & support"
+        "Scope & access",
+        "Store & platform review",
+        "Daily operations",
+        "Reports & improvement"
       ]
     },
     tech: [
@@ -1257,6 +1257,95 @@ export const serviceSupport = {
     ]
   },
   icon: "Headphones"
+};
+
+/**
+ * نطاق كل خدمة في صفحتها (المرحلة 10): ما نسلّمه، وما نتفق عليه قبل البدء.
+ * صياغة مشروطة "بحسب النطاق والاتفاق" لا وعود؛ مسودة تحتاج مراجعة المالكة قبل الاعتماد (PHASE-10-REPORT).
+ * agreedFirst بنود تُحسم في العرض قبل التنفيذ، ولا تعني أنها مستبعدة أو مشمولة دائمًا.
+ */
+export type ServiceScope = {deliverables: BiList; agreedFirst: BiList};
+export const serviceScope: Record<ServiceId, ServiceScope> = {
+  websites: {
+    deliverables: {
+      ar: ['موقع منشور باللغتين على النطاق والاستضافة المتفق عليهما', 'لوحة لتحديث المحتوى إن شملها النطاق', 'ملفات المشروع ووثيقة تسليم مختصرة وفق بنود الملكية في الاتفاق'],
+      en: ['A bilingual site published on the agreed domain and hosting', 'A content-editing panel, when included in scope', 'Project files and a short handover note, under the ownership terms of the agreement'],
+    },
+    agreedFirst: {
+      ar: ['رسوم النطاق والاستضافة والخدمات الخارجية، ومن يملك حساباتها', 'من يجهّز النصوص والصور، وعدد جولات المراجعة', 'التجارب ثلاثية الأبعاد والمساعد الافتراضي تُضاف بحسب النطاق لا افتراضيًا'],
+      en: ['Domain, hosting and third-party fees, and who owns those accounts', 'Who prepares the copy and images, and how many review rounds', '3D experiences and the virtual assistant are added by scope, not by default'],
+    },
+  },
+  'mobile-apps': {
+    deliverables: {
+      ar: ['تطبيق للمنصات المتفق عليها: Android أو iOS أو كلاهما', 'لوحة لإدارة البيانات والإشعارات إن شملها النطاق', 'ملفات المشروع وإرشادات النشر في المتاجر'],
+      en: ['An app for the agreed platforms: Android, iOS or both', 'A panel for data and notifications, when included in scope', 'Project files and store publishing guidance'],
+    },
+    agreedFirst: {
+      ar: ['حسابات متاجر التطبيقات ورسومها ومن يملكها', 'مراجعة المتاجر للتطبيق خارج تحكمنا وقد تؤثر في موعد الإطلاق', 'التكاملات الخارجية مثل الدفع والرسائل وشروط مزوديها'],
+      en: ['App-store accounts, their fees and who owns them', 'Store review is outside our control and can affect the launch date', 'Third-party integrations such as payments and messaging, and their providers’ terms'],
+    },
+  },
+  ecommerce: {
+    deliverables: {
+      ar: ['متجر منشور بالأقسام والمنتجات المتفق عليها', 'ربط وسائل الدفع والشحن المختارة بحسب ما يتيحه مزودوها', 'تدريب مختصر على إدارة الطلبات والمنتجات'],
+      en: ['A published store with the agreed categories and products', 'The chosen payment and shipping methods, as their providers allow', 'A short training session on managing orders and products'],
+    },
+    agreedFirst: {
+      ar: ['حسابات مزودي الدفع والشحن ورسومهم وشروطهم', 'من يُدخل بيانات المنتجات وصورها، وعددها', 'المتطلبات النظامية للنشاط التجاري تُراجع مع صاحب النشاط قبل الإطلاق'],
+      en: ['Payment and shipping provider accounts, fees and terms', 'Who enters product data and images, and how many products', 'The business’s regulatory requirements are reviewed with the owner before launch'],
+    },
+  },
+  'business-systems': {
+    deliverables: {
+      ar: ['نظام بالوحدات والصلاحيات المتفق عليها', 'نقل أولي للبيانات إن شمله النطاق', 'تدريب المستخدمين ووثيقة تشغيل'],
+      en: ['A system with the agreed modules and permissions', 'An initial data migration, when included in scope', 'User training and an operating guide'],
+    },
+    agreedFirst: {
+      ar: ['الأنظمة القائمة التي يلزم الربط بها، وتوفر وسائل ربطها', 'مكان الاستضافة والنسخ الاحتياطي وملكية البيانات', 'الوحدات الإضافية بعد الإطلاق تُناقش نطاقًا مستقلًا'],
+      en: ['Existing systems to connect to, and whether they offer a way to integrate', 'Where it is hosted, how it is backed up and who owns the data', 'Extra modules after launch are scoped separately'],
+    },
+  },
+  design: {
+    deliverables: {
+      ar: ['ملفات التصميم المصدرية بالصيغ المتفق عليها', 'نموذج تفاعلي قابل للمراجعة', 'دليل استخدام للهوية أو لمكونات الواجهة بحسب النطاق'],
+      en: ['Source design files in the agreed formats', 'An interactive prototype for review', 'A brand or UI component guide, depending on scope'],
+    },
+    agreedFirst: {
+      ar: ['عدد المفاهيم الأولية وجولات المراجعة', 'الخطوط والصور المرخصة ومن يتحمل رسومها', 'التطوير البرمجي ليس ضمن التصميم ما لم يُتفق عليه'],
+      en: ['How many initial concepts and review rounds', 'Licensed fonts and images, and who pays for them', 'Development is not part of design unless agreed'],
+    },
+  },
+  'automation-ai': {
+    deliverables: {
+      ar: ['سير عمل مؤتمت للإجراءات المتفق عليها', 'قاعدة معرفة من المحتوى الذي توفره المنشأة', 'سجل للعمليات وطريقة لتحويل الحالات إلى موظف'],
+      en: ['Automated workflows for the agreed processes', 'A knowledge base built from content your organisation provides', 'An activity log and a way to hand cases over to a person'],
+    },
+    agreedFirst: {
+      ar: ['رسوم نماذج الذكاء الاصطناعي والخدمات المرتبطة ومن يتحملها', 'حدود ما يجيب عنه المساعد، ومتى يحوّل إلى موظف', 'البيانات المسموح بمعالجتها وأين تُحفظ'],
+      en: ['AI model and related service fees, and who pays them', 'What the assistant may answer, and when it hands over to a person', 'Which data may be processed and where it is stored'],
+    },
+  },
+  'social-media': {
+    deliverables: {
+      ar: ['تقويم محتوى للفترة المتفق عليها', 'تصاميم ومنشورات بمقاسات كل قناة', 'تقرير دوري بالمؤشرات التي تتيحها المنصات'],
+      en: ['A content calendar for the agreed period', 'Designs and posts sized for each channel', 'A regular report on the metrics the platforms provide'],
+    },
+    agreedFirst: {
+      ar: ['القنوات المشمولة وعدد المنشورات وطريقة اعتمادها', 'ميزانية الإعلانات المدفوعة إن وُجدت', 'مؤشرات القياس وطريقة مراجعتها، دون وعد بأعداد متابعين أو مبيعات'],
+      en: ['Which channels, how many posts and how they are approved', 'The paid advertising budget, if any', 'The metrics and how they are reviewed — with no promise of follower or sales numbers'],
+    },
+  },
+  'store-operations': {
+    deliverables: {
+      ar: ['متابعة يومية للطلبات والمخزون على المنصات المتفق عليها', 'تنبيهات للمخزون المنخفض والطلبات المتأخرة', 'تقرير دوري للأداء والأرباح من بيانات المنصات'],
+      en: ['Daily follow-up of orders and stock on the agreed platforms', 'Alerts for low stock and late orders', 'A regular performance and profit report from platform data'],
+    },
+    agreedFirst: {
+      ar: ['الصلاحيات الممنوحة على حسابات المنصات، وملكية هذه الحسابات', 'المنصات المشمولة وساعات المتابعة', 'رسوم المنصات والشحن ومن يتحملها'],
+      en: ['The access granted to platform accounts, and who owns them', 'Which platforms are covered and the hours of follow-up', 'Platform and shipping fees, and who pays them'],
+    },
+  },
 };
 
 export const platformDisclaimer: Bi = {

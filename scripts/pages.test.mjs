@@ -6,6 +6,7 @@ import {loadTs} from './load-ts.mjs';
 
 const read = file => fs.readFileSync(file, 'utf8');
 const {sectorCatalog, sectorHref, SECTOR_IDS} = loadTs(new URL('../content/catalog/sectors.ts', import.meta.url));
+const {pageSeo} = loadTs(new URL('../content/seo.ts', import.meta.url));
 
 test('four sector detail pages with bilingual challenges, linked from the registry', () => {
   assert.ok(fs.existsSync('app/industries/[slug]/page.tsx'));
@@ -25,7 +26,10 @@ test('every public page declares a title and a description', () => {
   for (const page of pages) {
     const source = read(page);
     assert.match(source, /metadata|generateMetadata/, page + ' metadata');
-    assert.match(source, /description/, page + ' description');
+    // منذ المرحلة 10 تأخذ الصفحات الثابتة عنوانها ووصفها من content/seo.ts باللغتين؛ نتبع الصفحة إلى مدخلها هناك.
+    const route = source.match(/staticPageMetadata\('([^']+)'/)?.[1];
+    if (route) for (const lang of ['ar', 'en']) assert.ok(pageSeo[route]?.title[lang] && pageSeo[route]?.description[lang], page + ' ' + lang + ' title and description');
+    else assert.match(source, /description/, page + ' description');
   }
 });
 
