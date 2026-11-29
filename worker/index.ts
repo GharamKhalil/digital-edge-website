@@ -1,9 +1,10 @@
 import handler from "vinext/server/fetch-handler";
 import { runWithConnectorBinding } from "../lib/connector-context";
+import { securityHeaders } from "../lib/security";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
-  fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+  async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.
@@ -23,7 +24,13 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    const response = await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    // ترويسات الأمان لكل استجابة يخرجها الخادم (الملفات الثابتة تخدمها طبقة الأصول دون هذا المسار).
+    if (response.status === 101) return response;
+    const secured = new Response(response.body, response);
+    const framing = (env as Cloudflare.Env & { ADMIN_FRAME_ANCESTORS?: string }).ADMIN_FRAME_ANCESTORS;
+    for (const [name, value] of Object.entries(securityHeaders(new URL(request.url), framing))) secured.headers.set(name, value);
+    return secured;
   },
 };
 

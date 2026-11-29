@@ -72,6 +72,12 @@ assert.equal(invalidResponse.status,400,'invalid inquiry');
 assert.equal((await invalidResponse.json()).code,'invalid','validation error code');
 const crossOrigin=await fetch(origin+'/api/inquiries',{method:'POST',headers:{origin:'https://invalid.example'}});
 assert.equal(crossOrigin.status,403,'inquiry origin protection');
+// المرحلة 12: ترويسات هوية مزورة لا تفتح الإدارة على بناء الإنتاج، وترويسات الأمان حاضرة.
+const forged=await fetch(origin+'/api/projects?all=1',{headers:{'oai-authenticated-user-id':'qa-forged','oai-authenticated-user-email':'qa@example.test'},signal:AbortSignal.timeout(60000)});
+assert.equal(forged.status,403,'forged identity headers');
+const secured=await fetch(origin+'/admin',{signal:AbortSignal.timeout(60000)});
+assert.equal(secured.headers.get('x-content-type-options'),'nosniff','nosniff header');
+assert.match(secured.headers.get('content-security-policy')||'',/frame-ancestors 'self'/,'admin framing policy');
 });
-console.log(JSON.stringify({origin,routes:verified,total:routes.length,redirects,assets:assets.size,notFound:4,apiChecks:7,failures},null,2));
+console.log(JSON.stringify({origin,routes:verified,total:routes.length,redirects,assets:assets.size,notFound:4,apiChecks:9,failures},null,2));
 if(failures.length)process.exitCode=1;

@@ -15,7 +15,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '
 // كل الصفحات تعتمد على ?lang (العربية/الإنجليزية) فتُرسم لكل طلب. دون ذلك يعامل Vinext الصفحة الثابتة كمرشحة للتخزين
 // فيؤجل قراءة الرابط ويرسمها في المتصفح فقط: صفحة فارغة دون JavaScript، أو خطأ 500 دون <Suspense> (TECH-DEBT البند 22).
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: { default: 'DIGITAL EDGE — ديجيتال إيدج | الحلول الرقمية والإبداعية', template: '%s | DIGITAL EDGE' }, description: 'تطوير المواقع والتطبيقات وأنظمة الأعمال، التصميم والتسويق والأتمتة.', icons: { icon: '/assets/digital-edge-logo-vertical.webp' } };
+export const metadata: Metadata = { title: { default: 'DIGITAL EDGE — ديجيتال إيدج | الحلول الرقمية والإبداعية', template: '%s | DIGITAL EDGE' }, description: 'تطوير المواقع والتطبيقات وأنظمة الأعمال، التصميم والتسويق والأتمتة.', icons: { icon: '/assets/digital-edge-logo-vertical-web.webp' } };
 export default function RootLayout({ children }: {
   children: React.ReactNode;
 }) {

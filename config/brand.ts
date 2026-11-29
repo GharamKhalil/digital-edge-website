@@ -31,9 +31,9 @@ export const brand = {
   leading: { arBody: '1.85', arHeading: '1.35', enBody: '1.6', enHeading: '1.12' },
   touchTarget: '44px',
   shadow: '0 18px 60px rgba(3,17,30,.07)', maxWidth: '1320px', motion: '350ms',
-  logo: '/assets/digital-edge-logo-horizontal.webp',
-  logoVertical: '/assets/digital-edge-logo-vertical.webp',
-  robot: '/assets/digital-edge-robot.webp',
+  logo: '/assets/digital-edge-logo-horizontal-web.webp',
+  logoVertical: '/assets/digital-edge-logo-vertical-web.webp',
+  robot: '/assets/digital-edge-robot-web.webp',
   // خلفيات الرئيسية المتناوبة؛ النصوص تستخدم الألوان الدلالية للوضع الحالي.
   homeSurfaces: {light:{warm:'#FFF4E8',cool:'#EDF2F6'},dark:{warm:'#261F19',cool:'#142735'}},
 } as const;
