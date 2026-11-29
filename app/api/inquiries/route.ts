@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { getDb } from '../../../db';
 import { inquiries } from '../../../db/schema';
 import { inquiryErrors, MAX_ATTACHMENT_BYTES, inquirySchema as schema } from '../../../lib/inquiry-validation';
-import { isAdmin, json, sameOrigin } from '../../../lib/server';
+import { audit, isAdmin, json, sameOrigin } from '../../../lib/server';
 import { BodyTooLargeError, readLimitedRequest } from '../../../lib/request-body';
 export const dynamic = 'force-dynamic';
 export async function GET() {
@@ -16,11 +16,33 @@ export async function PATCH(req: Request) {
     return json({ error: 'Unauthorized' }, 403); try {
       const d = z.object({ id: z.string(), status: z.enum(['new', 'reviewing', 'contacted', 'closed']), notes: z.string().max(8000).optional() }).parse(await (await readLimitedRequest(req, 20000)).json());
       await getDb().update(inquiries).set({ status: d.status, ...(d.notes !== undefined ? { notes: d.notes } : {}) }).where(eq(inquiries.id, d.id));
+      audit('inquiry.update', { id: d.id, status: d.status });
       return json({ ok: true });
     }
   catch (error) {
     if (error instanceof BodyTooLargeError) return json({ error: 'Too large' }, 413);
     return json({ error: 'Invalid request' }, 400);
+  }
+}
+/** حذف نهائي لطلب ومرفقه (طلب صاحب البيانات أو سياسة الاحتفاظ). المرفق أولًا، فلا يبقى ملف خاص دون سجل يشير إليه. */
+export async function DELETE(req: Request) {
+  if (!sameOrigin(req) || !await isAdmin())
+    return json({ error: 'Unauthorized' }, 403);
+  const id = z.string().uuid().safeParse(new URL(req.url).searchParams.get('id'));
+  if (!id.success) return json({ error: 'Invalid request' }, 400);
+  try {
+    const [row] = await getDb().select().from(inquiries).where(eq(inquiries.id, id.data));
+    if (!row) return json({ error: 'Not found' }, 404);
+    if (row.attachment) {
+      if (!env.BUCKET) throw Error('Storage unavailable');
+      await env.BUCKET.delete(row.attachment);
+    }
+    await getDb().delete(inquiries).where(eq(inquiries.id, id.data));
+    audit('inquiry.delete', { id: id.data });
+    return json({ ok: true });
+  } catch {
+    console.error('Inquiry deletion failed');
+    return json({ error: 'Could not delete' }, 503);
   }
 }
 export async function POST(req: Request) {

@@ -15,6 +15,6 @@ const env={...process.env};for(const key of Object.keys(env))if(/^(CLOUDFLARE_AP
 function wrangler(args){const result=spawnSync(process.execPath,['--import','./scripts/sites-env.mjs','./node_modules/wrangler/bin/wrangler.js',...args,'--local','--config','wrangler.local.json','--persist-to','.wrangler/state'],{cwd:target,env,stdio:'inherit',windowsHide:true});if(result.error)throw result.error;if(result.status!==0)throw Error('Local cleanup failed.');}
 wrangler(['d1','execute','DB','--command',"DELETE FROM projects WHERE slug = 'isolated-admin-integration'; DELETE FROM admins WHERE user_id IN ('local_seedy', 'isolated_other_owner')"]);
 const mediaFile=path.join(root,'reports','phase01','admin-integration-screens','test-media-key.txt');
-if(existsSync(mediaFile)){const key=readFileSync(mediaFile,'utf8').trim();if(!/^projects\/[0-9a-f-]{36}$/.test(key))throw Error('Invalid test media key.');wrangler(['r2','object','delete',`site-creator-r2/${key}`]);}
+if(existsSync(mediaFile)){const key=readFileSync(mediaFile,'utf8').trim();if(!/^projects\/(?:[0-9a-f]{64}|[0-9a-f-]{36})$/.test(key))throw Error('Invalid test media key.');wrangler(['r2','object','delete',`site-creator-r2/${key}`]);}
 writeFileSync(path.join(target,'.dev.vars'),'ALLOW_OWNER_BOOTSTRAP=false\n');
 console.log('Isolated test records cleaned and owner bootstrap disabled.');

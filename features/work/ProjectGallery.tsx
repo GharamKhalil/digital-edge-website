@@ -3,14 +3,16 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useSite } from '../../shared/site/Site';
-export function ProjectGallery({ images, title }: {
+export function ProjectGallery({ images, title, captions }: {
   images: string[];
   title: string;
+  captions?: { alt: string; caption: string }[];
 }) {
   const { t } = useSite();
   const [index, setIndex] = useState(-1);
   const dialog = useRef<HTMLDialogElement>(null);
   const open = index >= 0;
+  const alt = (position: number) => captions?.[position]?.alt && captions[position].alt !== title ? captions[position].alt : position ? title + ' — ' + (position + 1) : title;
   useEffect(() => {
     if (!open)
       return;
@@ -28,14 +30,15 @@ export function ProjectGallery({ images, title }: {
   }
   return <>
     <button className="project-cover" onClick={() => setIndex(0)} aria-label={t('تكبير صورة ', 'Enlarge image: ') + title}>
-      <img src={images[0]} alt={title} width={1200} height={800} fetchPriority="high" />
+      <img src={images[0]} alt={alt(0)} width={1200} height={800} fetchPriority="high" />
       <span className="small-btn">
         {t('تكبير الصورة', 'Enlarge image')}
       </span>
     </button>
     {images.length > 1 && <div className="project-gallery">
       {images.slice(1).map((src, position) => <button key={position} onClick={() => setIndex(position + 1)} aria-label={t('عرض صورة المشروع ', 'View project image ') + (position + 2)}>
-        <img src={src} alt={title + ' — ' + (position + 2)} width={900} height={600} loading="lazy" />
+        <img src={src} alt={alt(position + 1)} width={900} height={600} loading="lazy" />
+        {captions?.[position + 1]?.caption && <span className="project-caption">{captions[position + 1].caption}</span>}
       </button>)}
     </div>}
     <dialog ref={dialog} className="lightbox" aria-label={t('معرض صور المشروع', 'Project image gallery')} onCancel={() => setIndex(-1)} onClick={event => {
@@ -54,7 +57,8 @@ export function ProjectGallery({ images, title }: {
       <button autoFocus className="lightbox-close" onClick={() => setIndex(-1)} aria-label={t('إغلاق المعرض', 'Close gallery')}>
         <X />
       </button>
-      {open && <img src={images[index]} alt={title + ' — ' + (index + 1)} />}
+      {open && <img src={images[index]} alt={alt(index)} />}
+      {open && captions?.[index]?.caption && <p className="lightbox-caption">{captions[index].caption}</p>}
       <span className="lightbox-count" aria-live="polite">{index + 1} / {images.length}</span>
       {images.length > 1 && <>
         <button className="lightbox-prev" onClick={() => move(-1)} aria-label={t('الصورة السابقة', 'Previous image')}>

@@ -41,11 +41,13 @@ export function clipDescription(text: string, limit = 160): string {
   return cut.slice(0, Math.max(cut.lastIndexOf(' '), limit / 2)).replace(/[،,.:;\s]+$/, '') + '…';
 }
 
-/** مشروع من لوحة الإدارة: النص الإنجليزي اختياري حاليًا، فيُستخدم العربي عند غيابه (إلزامه عند النشر في المرحلة 11). */
-export function managedProjectSeo(project: {title: string; titleEn?: string; description: string; descriptionEn?: string; cover?: string}) {
+/** مشروع من لوحة الإدارة: النشر يتطلب اللغتين (المرحلة 11)؛ العربي بديل للمسودات والسجلات الأقدم. */
+export function managedProjectSeo(project: {title: string; titleEn?: string; description: string; descriptionEn?: string; cover?: string; seoDescription?: string; seoDescriptionEn?: string}) {
+  const arabic = project.seoDescription || project.description;
+  const english = project.seoDescriptionEn || project.descriptionEn || arabic;
   return {
     title: {ar: project.title, en: project.titleEn || project.title},
-    description: {ar: clipDescription(project.description), en: clipDescription(project.descriptionEn || project.description)},
+    description: {ar: clipDescription(arabic), en: clipDescription(english)},
     ...(project.cover?.startsWith('/') ? {image: project.cover} : {}),
   };
 }

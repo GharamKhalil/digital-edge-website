@@ -25,3 +25,9 @@
 .lightbox-next{right:20px}
 @media(max-width:1000px){.project-body{gap:40px;grid-template-columns:1fr 280px}}
 @media(max-width:760px){.project-cover{min-height:250px}.project-cover>img{padding:20px}.project-cover>button{font-size:10px;bottom:12px;inset-inline-end:12px}.project-body{grid-template-columns:1fr;gap:30px;padding-top:40px}.project-body h2{font-size:30px}.project-body p{font-size:15px}.project-info{padding:23px}.project-info .btn{width:fit-content}.project-gallery{grid-template-columns:1fr}.lightbox{padding:20px}}
+
+/* المرحلة 11: أقسام دراسة الحالة وتعليقات الصور. */
+.project-section{margin-top:22px}.project-section p{white-space:pre-line}
+.project-tech ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}.project-tech li{border:1px solid var(--border);border-radius:100px;padding:6px 14px;background:var(--panel)}
+.project-caption{display:block;padding:8px 4px;font-size:13px;color:var(--muted)}
+.lightbox-caption{text-align:center;padding:6px 16px;margin:0;color:#fff}

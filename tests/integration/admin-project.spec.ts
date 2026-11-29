@@ -52,11 +52,11 @@ test('isolated D1 and local sign-in: project lifecycle',async({page,browser})=>{
   expect(cookie?.httpOnly).toBe(true);expect(cookie?.sameSite).toBe('Lax');
   expect(cookie?.value).toMatch(/^[0-9a-f]{64}$/);
   expect((await other.request.get('/api/projects?all=1',{headers:{cookie:'__sites_local_auth=1'}})).status()).toBe(403);
-  await page.screenshot({path:`${screenshots}/01-admin.png`,fullPage:true,animations:'disabled'});
+  await page.locator('main').screenshot({path:`${screenshots}/01-admin.png`,animations:'disabled'});
 
   await open(page,'/admin/projects/new');
   await expect(page.locator('.project-editor')).toBeVisible();
-  await page.screenshot({path:`${screenshots}/02-editor.png`,fullPage:true,animations:'disabled'});
+  await page.locator('main').screenshot({path:`${screenshots}/02-editor.png`,animations:'disabled'});
   await page.getByLabel('Arabic title').fill(name);
   await page.getByLabel('English title').fill(name);
   await page.getByLabel('URL slug', {exact:false}).fill(slug);
@@ -81,16 +81,31 @@ test('isolated D1 and local sign-in: project lifecycle',async({page,browser})=>{
   expect((await other.request.get('/api/projects')).status()).toBe(200);
   expect(JSON.stringify(await (await other.request.get('/api/projects')).json())).not.toContain(slug);
   expect((await other.goto('/work/'+slug))?.status()).toBe(404);
+  expect((await other.request.get(mediaUrl)).status(),'draft image is private').toBe(404);
+  expect((await page.request.get(mediaUrl)).status(),'owner sees the draft image').toBe(200);
+  const again=await page.request.post('/api/media',{multipart:{file:{name:'copy.png',mimeType:'image/png',buffer:png}}});
+  expect((await again.json() as {url:string}).url,'same file, same key').toBe(mediaUrl);
+  const fake=await page.request.post('/api/media',{multipart:{file:{name:'fake.png',mimeType:'image/png',buffer:Buffer.from('<svg onload=alert(1)>')}}});
+  expect(fake.status()).toBe(400);
+  const incomplete=await page.request.post('/api/projects',{data:{slug:'incomplete-publish',title:'Incomplete',category:'websites',kind:'client',published:true}});
+  expect(incomplete.status()).toBe(422);
+  await open(page,'/admin/projects/'+draft.id+'/preview');
+  await expect(page.locator('.admin-preview-bar')).toContainText('visitors cannot see');
+  await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
+  await page.locator('main').screenshot({path:`${screenshots}/07-preview.png`,animations:'disabled'});
+  await open(other,'/admin/projects/'+draft.id+'/preview');
+  await expect(other.locator('.admin-preview-bar')).toHaveCount(0);
+  await open(page,'/admin/projects/'+draft.id+'/edit');
   await page.getByLabel('Published').check();await save();
   await open(other,'/work');await expect(other.getByText(name,{exact:true})).toBeVisible();
-  await other.screenshot({path:`${screenshots}/03-published-work.png`,fullPage:true,animations:'disabled'});
+  await other.locator('main').screenshot({path:`${screenshots}/03-published-work.png`,animations:'disabled'});
   await open(other,'/services/websites');await expect(other.getByText(name,{exact:true})).toBeVisible();
-  await other.screenshot({path:`${screenshots}/04-service.png`,fullPage:true,animations:'disabled'});
+  await other.locator('main').screenshot({path:`${screenshots}/04-service.png`,animations:'disabled'});
   await gallery(other,'websites',true,name);
   await other.locator('.pf-showcase').screenshot({path:`${screenshots}/05-live-gallery.png`,animations:'disabled'});
   await open(other,'/work/'+slug);await expect(other.getByRole('heading',{name,exact:true})).toBeVisible();
   expect((await other.request.get(mediaUrl)).status()).toBe(200);
-  await other.screenshot({path:`${screenshots}/06-project-detail.png`,fullPage:true,animations:'disabled'});
+  await other.locator('main').screenshot({path:`${screenshots}/06-project-detail.png`,animations:'disabled'});
 
   await open(page,'/admin/projects/'+draft.id+'/edit');
   await expect(page.getByLabel('English title')).toHaveValue(name);
@@ -101,11 +116,23 @@ test('isolated D1 and local sign-in: project lifecycle',async({page,browser})=>{
   await open(other,'/services/websites');await expect(other.getByText(updated,{exact:true})).toHaveCount(0);
   await open(other,'/services/ecommerce');await expect(other.getByText(updated,{exact:true})).toBeVisible();
   await gallery(other,'websites',false);await gallery(other,'ecommerce',true);
+  await page.getByLabel('URL slug', {exact:false}).fill(slug+'-renamed');await save();
+  const moved=await other.request.get('/work/'+slug+'?lang=en',{maxRedirects:0});
+  expect([307,308]).toContain(moved.status());
+  expect(moved.headers().location).toContain('/work/'+slug+'-renamed?lang=en');
+  await page.getByLabel('URL slug', {exact:false}).fill(slug);await save();
+  page.once('dialog',dialog=>dialog.dismiss());
+  await page.getByLabel('Archived', {exact:false}).check();
+  await page.getByRole('button',{name:'Save project'}).click();
+  await open(other,'/work/'+slug);await expect(other.getByText(updated,{exact:true}).first(),'cancelled archive keeps it public').toBeVisible();
+  await page.getByLabel('Archived', {exact:false}).uncheck();
+  page.once('dialog',dialog=>dialog.accept());
   await page.getByLabel('Archived', {exact:false}).check();await save();
   expect(JSON.stringify(await (await other.request.get('/api/projects')).json())).not.toContain(slug);
   expect((await other.goto('/work/'+slug))?.status()).toBe(404);
   await open(other,'/services/ecommerce');await expect(other.getByText(updated,{exact:true})).toHaveCount(0);
   await gallery(other,'ecommerce',false);
+  expect((await other.request.get(mediaUrl)).status(),'archived image is private again').toBe(404);
   await page.getByLabel('Archived', {exact:false}).uncheck();await save();
   await open(other,'/work/'+slug);await expect(other.getByText(updated,{exact:true}).first()).toBeVisible();
   await page.goto('/signout-with-chatgpt?return_to=%2Fadmin');
@@ -114,5 +141,44 @@ test('isolated D1 and local sign-in: project lifecycle',async({page,browser})=>{
   expect((await page.request.post('/api/projects',{data:{...payload,id:draft.id,title:'Forged edit',published:true}})).status()).toBe(403);
   await open(other,'/work/'+slug);await expect(other.getByText(updated,{exact:true}).first()).toBeVisible();
   await expect(page.locator('.admin-toolbar')).toHaveCount(0);
+  await anonymous.close();
+});
+
+// المرحلة 11: اختبار ثانٍ مستقل بعد دورة المشروع (يعتمد على المالك والمشروع اللذين أنشأهما الأول): الجوال وطلبات العملاء.
+test('isolated D1: owner works on mobile and handles an inquiry from arrival to deletion',async({page,browser})=>{
+  await mkdir(screenshots,{recursive:true});
+  const anonymous=await browser.newContext({baseURL:'http://127.0.0.1:5185'});
+  const other=await anonymous.newPage();
+  await open(page,'/signin-with-chatgpt?return_to=%2Fadmin%3Flang%3Den');
+  await expect(page.locator('.admin-toolbar')).toBeVisible();
+  const projects=await (await page.request.get('/api/projects?all=1')).json() as {id:string;slug:string}[];
+  const draft=projects.find(project=>project.slug===slug)!;
+  expect(draft,'project from the lifecycle test').toBeTruthy();
+  await page.setViewportSize({width:390,height:844});
+  for(const [path,file] of [['/admin','08-mobile-admin.png'],['/admin/projects/'+draft.id+'/edit','09-mobile-editor.png']]){
+    await open(page,path);
+    await expect(page.locator('.admin-toolbar, .project-editor')).toBeVisible();
+    if(path==='/admin')await expect(page.locator('.admin-project-list h3').first()).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),path+' overflow').toBeLessThanOrEqual(1);
+    await page.locator('main').screenshot({path:`${screenshots}/${file}`,animations:'disabled'});
+  }
+  await page.setViewportSize({width:1280,height:800});
+  const sent=await other.request.post('/api/inquiries',{multipart:{data:JSON.stringify({name:'Integration Visitor',email:'visitor@example.test',service:'websites',details:'Synthetic request from the isolated integration test.',consent:true,website:''})}});
+  expect(sent.status()).toBe(201);
+  const {id:inquiry}=await sent.json() as {id:string};
+  expect((await other.request.get('/api/inquiries')).status()).toBe(403);
+  expect((await other.request.delete('/api/inquiries?id='+inquiry)).status()).toBe(403);
+  await open(page,'/admin/inquiries');
+  await page.locator('.inquiry-list button',{hasText:'Integration Visitor'}).click();
+  await page.getByLabel('Status',{exact:true}).selectOption('closed');
+  await page.getByRole('button',{name:'Save changes'}).click();
+  await expect(page.locator('.inquiry-list button.selected .status-tag')).toHaveText('Closed');
+  await page.locator('main').screenshot({path:`${screenshots}/10-inquiries.png`,animations:'disabled'});
+  page.once('dialog',dialog=>dialog.accept());
+  await page.getByRole('button',{name:'Delete inquiry'}).click();
+  await expect(page.locator('.inquiry-list button',{hasText:'Integration Visitor'})).toHaveCount(0);
+  expect(JSON.stringify(await (await page.request.get('/api/inquiries')).json())).not.toContain(inquiry);
+  await open(page,'/admin');
+  await expect(page.getByRole('link',{name:'Sign out'})).toBeVisible();
   await anonymous.close();
 });

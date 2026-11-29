@@ -1,5 +1,7 @@
+import { env } from "cloudflare:workers";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { trustsIdentityHeaders } from "../lib/security";
 
 export type ChatGPTUser = {
   userId: string;
@@ -19,6 +21,9 @@ const SIGN_OUT_PATH = "/signout-with-chatgpt";
 const CALLBACK_PATH = "/callback";
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
+  // دون بوابة موثوقة يستطيع أي عميل إرسال ترويسات الهوية بنفسه؛ الإنتاج يرفضها ما لم يُعلن ذلك صراحة.
+  const runtime = env as typeof env & { TRUST_IDENTITY_HEADERS?: string };
+  if (!trustsIdentityHeaders(import.meta.env.DEV, runtime.TRUST_IDENTITY_HEADERS)) return null;
   const requestHeaders = await headers();
   const userId = requestHeaders.get(USER_ID_HEADER);
   const email = requestHeaders.get(USER_EMAIL_HEADER);

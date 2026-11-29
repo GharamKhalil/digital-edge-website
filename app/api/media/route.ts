@@ -1,6 +1,7 @@
 import {env} from 'cloudflare:workers';
-import {isAdmin,json,sameOrigin} from '../../../lib/server';
+import {audit,isAdmin,json,sameOrigin} from '../../../lib/server';
 import {BodyTooLargeError,readLimitedRequest} from '../../../lib/request-body';
+import {mediaKey,sniffImage} from '../../../lib/upload';
 
 export const dynamic='force-dynamic';
 export async function POST(req:Request){
@@ -8,15 +9,16 @@ export async function POST(req:Request){
   try{
     const f=(await (await readLimitedRequest(req,5_200_000)).formData()).get('file');
     if(!(f instanceof File)||f.size>5_000_000)return json({error:'الحد ٥ ميجابايت'},400);
-    const a=new Uint8Array(await f.arrayBuffer());
-    let mime='';
-    if(a[0]===0x89&&a[1]===0x50&&a[2]===0x4e&&a[3]===0x47)mime='image/png';
-    else if(a[0]===0xff&&a[1]===0xd8)mime='image/jpeg';
-    else if(String.fromCharCode(...a.slice(0,4))==='RIFF'&&String.fromCharCode(...a.slice(8,12))==='WEBP')mime='image/webp';
+    const bytes=new Uint8Array(await f.arrayBuffer());
+    const mime=sniffImage(bytes);
     if(!mime)return json({error:'PNG / JPG / WEBP فقط'},400);
     if(!env.BUCKET)throw Error('Storage unavailable');
-    const key='projects/'+crypto.randomUUID();
-    await env.BUCKET.put(key,a,{httpMetadata:{contentType:mime}});
+    // المفتاح من بصمة المحتوى: لا يتكرر الملف نفسه، ولا يدخل اسم المستخدم في التخزين.
+    const key=await mediaKey(bytes);
+    if(!await env.BUCKET.head(key)){
+      await env.BUCKET.put(key,bytes,{httpMetadata:{contentType:mime}});
+      audit('media.upload',{key,size:bytes.byteLength});
+    }
     return json({url:'/media/'+key});
   }catch(error){
     if(error instanceof BodyTooLargeError)return json({error:'الحد ٥ ميجابايت'},413);

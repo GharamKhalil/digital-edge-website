@@ -1,3 +1,7 @@
 # Localhost development only.
 ALLOW_OWNER_BOOTSTRAP=false
 # SITE_URL=http://localhost:5173
+# Production only: trust the identity headers ONLY behind a gateway that removes client-supplied ones.
+# TRUST_IDENTITY_HEADERS=true
+# Origin allowed to frame /admin when the hosting platform shows the site inside a frame.
+# ADMIN_FRAME_ANCESTORS='self'
