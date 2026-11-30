@@ -15,7 +15,7 @@ import {useSite} from './Site';
 import ThemeToggle from './ThemeToggle';
 
 /** يطابق نقطة التحول في Header.css: فوقها تنقل الكمبيوتر، وتحتها قائمة الجوال. */
-const DESKTOP='(min-width: 1280px)';
+const DESKTOP='(min-width: 1100px)';
 const menus=mainNavigation.flatMap(item=>item.menu?[item.menu]:[]);
 type MenuState={current:NavMenu|null;previous:NavMenu|null};
 
@@ -98,7 +98,7 @@ export default function Header(){
           quiet={openKey===key?menu.previous!==null&&menu.previous!==key:openKey!==null} onNavigate={close} isCurrent={isCurrent}/>)}
       </nav>
       <div className="me-header-tools">
-        <Link className="me-language" href={path+'?'+language.toString()} aria-label={t('Switch to English','التبديل إلى العربية')}><Globe size={18}/><span>{lang==='ar'?'EN':'ع'}</span></Link>
+        <a className="me-language" href={path+'?'+language.toString()} aria-label={t('Switch to English','التبديل إلى العربية')}><Globe size={18}/><span>{lang==='ar'?'EN':'ع'}</span></a>
         <ThemeToggle/>
         <button ref={contactTrigger} className="header-chat" type="button" aria-haspopup="dialog" aria-controls="contact-options" aria-expanded={contactOpen} onClick={()=>{closeMenus();setContactOpen(!contactOpen)}} aria-label={t('وسائل التواصل','Contact channels')}><MessageCircle size={21}/></button>
         {contactOpen&&<ContactPopover onClose={closeContact} trigger={contactTrigger}/>}

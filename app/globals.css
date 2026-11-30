@@ -41,6 +41,22 @@
 @import "../shared/site/ContactFooter.css";
 @import "../features/home/HomeJourney.css";
 @import "../features/home/middle/HomeMiddle.css";
-html[data-locale-pending] body{visibility:hidden}
+/* تبقى حالة دخول الواجهة مقروءة ودون إزاحة عند إيقاف الحركة أو JavaScript. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-backdrop,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-word,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-services,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-description,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-actions,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-scene,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-detail-card,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-scene-caption {transform: none}
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-glow,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-word,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-services,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-description,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-detail-card,
+  [data-motion=ready] .home-hero:not([data-entered]) .hero-scene-caption {opacity: 1}
+}
 /* الأقسام القديمة محفوظة في ملفاتها، ولا تحمل الرئيسية تنسيقها. */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}

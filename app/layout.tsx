@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { IBM_Plex_Sans_Arabic, Manrope } from 'next/font/google';
 import type { CSSProperties } from 'react';
-import { themeInitScript } from '../shared/site/theme';
+import {headers} from 'next/headers';
 import { brandThemeCss, brandVars } from '../config/brand';
-import {languageInitScript} from '../shared/site/language';
+import {LanguageProvider} from '../shared/site/LanguageProvider';
+import {legacyLanguageMigrationScript} from '../shared/site/language';
 import {motionInitScript} from '../animations/motion-init';
+import {themePrepaintScript} from '../shared/site/theme';
 import './globals.css';
 import '../features/portfolio/Portfolio.css';
 // الخطوط (ترخيص SIL OFL 1.1): في بناء الإنتاج تنزّلها أداة البناء مرة واحدة وتُستضاف مع الموقع بصيغة WOFF2،
@@ -16,18 +18,28 @@ const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '
 // فيؤجل قراءة الرابط ويرسمها في المتصفح فقط: صفحة فارغة دون JavaScript، أو خطأ 500 دون <Suspense> (TECH-DEBT البند 22).
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: { default: 'DIGITAL EDGE — ديجيتال إيدج | الحلول الرقمية والإبداعية', template: '%s | DIGITAL EDGE' }, description: 'تطوير المواقع والتطبيقات وأنظمة الأعمال، التصميم والتسويق والأتمتة.', icons: { icon: '/assets/digital-edge-logo-vertical-web.webp' } };
-export default function RootLayout({ children }: {
+export default async function RootLayout({ children }: {
   children: React.ReactNode;
 }) {
-  return <html lang="ar" dir="rtl" className={`${manrope.variable} ${plexArabic.variable}`} suppressHydrationWarning>
+  const requestHeaders = await headers();
+const languageHeader = requestHeaders.get('x-site-language');
+
+console.log('LANGUAGE DEBUG:', {
+  languageHeader,
+  lang: languageHeader === 'en' ? 'en' : 'ar',
+});
+
+const lang = languageHeader === 'en' ? 'en' : 'ar';
+  return <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-motion="ready" className={`${manrope.variable} ${plexArabic.variable}`}>
     <head>
       <style dangerouslySetInnerHTML={{ __html: brandThemeCss() }} />
-      <script dangerouslySetInnerHTML={{ __html: languageInitScript }} />
-      <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      <style id="prepaint-theme" />
+      <script dangerouslySetInnerHTML={{ __html: legacyLanguageMigrationScript }} />
+      <script dangerouslySetInnerHTML={{ __html: themePrepaintScript }} />
       <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
     </head>
     <body style={brandVars() as CSSProperties}>
-      {children}
+      <LanguageProvider lang={lang}>{children}</LanguageProvider>
     </body>
   </html>;
 }

@@ -2,20 +2,17 @@
 // Full-screen host for a portfolio demo with a small, unobtrusive company toolbar:
 // back to the company site, language, reset sample data, full screen and "request similar".
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Languages, Maximize2, Minimize2, RotateCcw, Send } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { portfolioProjectBySlug } from '../../content/portfolio/projects';
-import { clearDemo, type DemoLang } from './demoKit';
+import { clearDemo } from './demoKit';
+import {useSite} from '../../shared/site/LanguageProvider';
 import { reactDemos } from './demoRegistry';
 import { safeStaticDemoSrc } from './demo-source';
 
 export function DemoShell({ slug }: { slug: string }) {
   const project = portfolioProjectBySlug(slug)!;
-  const params = useSearchParams();
-  const router = useRouter();
-  const lang: DemoLang = params.get('lang') === 'en' ? 'en' : 'ar';
-  const t = (a: string, b: string) => lang === 'ar' ? a : b;
+  const {lang, t} = useSite();
   const [run, setRun] = useState(0);
   const [full, setFull] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -27,7 +24,6 @@ export function DemoShell({ slug }: { slug: string }) {
     document.addEventListener('fullscreenchange', sync);
     return () => document.removeEventListener('fullscreenchange', sync);
   }, []);
-  useEffect(() => { document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.title = `${project.name[lang]} — ${t('تجربة مباشرة', 'Live demo')} | DIGITAL EDGE`; });
   const q = lang === 'en' ? '?lang=en' : '';
   function reset() {
     clearDemo(slug);
@@ -51,7 +47,7 @@ export function DemoShell({ slug }: { slug: string }) {
         <Link className="demo-bar-brand" href={'/work/concepts/' + slug + q}><Back size={15} /><span>DIGITAL EDGE</span></Link>
         <span className="demo-bar-name"><i style={{ background: project.identity.colors[2] || project.identity.colors[0] }} />{project.name[lang]}<small>{t('نموذج تطبيقي · بيانات تجريبية', 'Concept demo · sample data')}</small></span>
         <div className="demo-bar-actions">
-          <button onClick={() => router.replace(`/demos/${slug}${lang === 'ar' ? '?lang=en' : ''}`)} aria-label={t('تبديل اللغة', 'Switch language')}><Languages size={15} /><span>{lang === 'ar' ? 'EN' : 'ع'}</span></button>
+          <button onClick={() => { window.location.href = `/demos/${slug}?lang=${lang === 'ar' ? 'en' : 'ar'}`; }} aria-label={t('تبديل اللغة', 'Switch language')}><Languages size={15} /><span>{lang === 'ar' ? 'EN' : 'ع'}</span></button>
           <button onClick={reset}><RotateCcw size={15} /><span>{t('إعادة الضبط', 'Reset')}</span></button>
           <button onClick={fullscreen}>{full ? <Minimize2 size={15} /> : <Maximize2 size={15} />}<span>{full ? t('إنهاء ملء الشاشة', 'Exit full screen') : t('ملء الشاشة', 'Full screen')}</span></button>
           <Link className="primary" href={`/project-builder?reference=${slug}&service=${project.service}${lang === 'en' ? '&lang=en' : ''}`}><Send size={15} /><span>{t('اطلب مشروعًا مشابهًا', 'Request similar')}</span></Link>

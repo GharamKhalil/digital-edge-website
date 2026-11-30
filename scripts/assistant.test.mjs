@@ -10,7 +10,7 @@ import {portfolioProjects} from '../content/portfolio/projects.ts';
 const {portfolioServices}=loadTs(new URL('../content/portfolio/services.ts',import.meta.url));
 import {createChatLimiter,CHAT_LIMIT,CHAT_WINDOW_MS} from '../features/assistant/rate-limit.ts';
 import * as contract from '../features/assistant/contract.ts';
-import {languageInitScript} from '../shared/site/language.ts';
+import {resolveLanguage,languageHref,legacyLanguageMigrationScript} from '../shared/site/language.ts';
 import * as body from '../lib/request-body.ts';
 function load(path,imports){const exports={};const js=ts.transpileModule(fs.readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;vm.runInNewContext(js,{exports,require:name=>{assert.ok(name in imports,name);return imports[name]},crypto,Response,TextEncoder,URL});return exports}
 const knowledge=load('features/assistant/knowledge.ts',{'../../content/services':{services},'../../content/faqs':{faqs},'../../content/portfolio/projects':{portfolioProjects},'../../content/portfolio/services':{portfolioServices}});
@@ -26,11 +26,20 @@ test('portfolio projects and sectors route to their service and live demo',()=>{
  const named=knowledge.answerQuestion('Tell me about Smile Clinic','en');assert.ok(named.links.some(l=>l.href==='/work/concepts/smile-clinic'));
  const planned=knowledge.answerQuestion('ما هو مشروع مذاق؟','ar');assert.ok(!planned.links.some(l=>l.href.startsWith('/demos/')));
 });
-test('language bootstrap respects explicit URLs, saved choice, hash and denied storage',()=>{
- for(const [search,saved,expected,redirect] of [['','en','en',true],['?lang=ar','en','ar',false],['?lang=en','ar','en',false],['',null,'ar',false],['','denied','ar',false]]){
-  const element={dataset:{}};let destination;vm.runInNewContext(languageInitScript,{URL,location:{href:'https://example.test/work'+search+'#projects',replace:value=>destination=value},document:{documentElement:element},localStorage:{getItem:()=>{if(saved==='denied')throw Error();return saved},setItem:()=>{}}});
-  assert.equal(element.lang,expected);assert.equal(element.dir,expected==='ar'?'rtl':'ltr');assert.equal(Boolean(destination),redirect);if(redirect)assert.equal(destination,'https://example.test/work?lang=en#projects');
+test('language precedence and localized links preserve query and hash',()=>{
+ for(const [requested,saved,expected] of [[null,'en','en'],['ar','en','ar'],['en','ar','en'],[null,null,'ar'],['invalid','ar','ar']]) assert.equal(resolveLanguage(requested,saved),expected);
+ assert.equal(languageHref('/work?sort=latest#projects','en'),'/work?sort=latest&lang=en#projects');
+ assert.equal(languageHref('/work?lang=en&sort=latest#projects','ar'),'/work?sort=latest#projects');
+});
+test('legacy preference migrates only without an explicit language or valid cookie',()=>{
+ for(const [search,cookie,saved,redirect] of [['','','en',true],['?lang=ar','','en',false],['','digital-edge-language=ar','en',false],['','','ar',false]]) {
+  let destination;
+  vm.runInNewContext(legacyLanguageMigrationScript,{URL,location:{href:'https://example.test/work'+search+'#projects',replace:value=>destination=value},document:{cookie,createElement:()=>({}),head:{appendChild:()=>{}}},localStorage:{getItem:()=>saved}});
+  assert.equal(destination,redirect?'https://example.test/work?lang=en#projects':undefined);
  }
+ let removed = false;
+ vm.runInNewContext(legacyLanguageMigrationScript,{URL,location:{href:'https://example.test/',replace:()=>{throw Error('blocked')}},document:{cookie:'',createElement:()=>({remove:()=>{removed=true}}),head:{appendChild:()=>{}}},localStorage:{getItem:()=>'en'}});
+ assert.equal(removed,true);
 });
 test('chat limiter isolates keys, blocks bursts and resets expired windows',()=>{
  const limit=createChatLimiter();for(let i=0;i<CHAT_LIMIT;i++)assert.equal(limit('one',0).allowed,true);

@@ -28,10 +28,12 @@ for(const lang of ['ar','en'] as const){
   test(`tabs follow reading direction with arrow keys (${lang})`,async({page})=>{
     await page.goto(`/design-system?lang=${lang}`,{waitUntil:'load'});await hydrated(page);
     const tabs=page.getByRole('tablist').getByRole('tab');
-    await tabs.first().focus();
-    await page.keyboard.press('ArrowRight');
-    // In English ArrowRight moves forward; in Arabic it moves backward (wrapping to the last tab).
-    await expect(tabs.nth(lang==='en'?1:2)).toHaveAttribute('aria-selected','true');
+    // انتظر استجابة التبويبات نفسها؛ تهيئة المظهر لا تثبت اكتمال ترطيب كل مكوّن.
+    await expect(async()=>{
+      await tabs.first().focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(tabs.nth(lang==='en'?1:2)).toHaveAttribute('aria-selected','true',{timeout:1500});
+    }).toPass({timeout:30000});
     await expect(tabs.nth(lang==='en'?1:2)).toBeFocused();
     await page.keyboard.press('Home');await expect(tabs.first()).toHaveAttribute('aria-selected','true');
     await page.keyboard.press('End');await expect(tabs.last()).toHaveAttribute('aria-selected','true');

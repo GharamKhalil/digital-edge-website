@@ -2,43 +2,27 @@
 'use client';
 import { ArrowUpLeft, ArrowUpRight, Bike, Building2, Code2, Factory, Store, Truck, ExternalLink, Globe, Headphones, HeartHandshake, Layers, LayoutDashboard, PackageCheck, PenTool, Play, Plus, Receipt, ShieldCheck, ShoppingBag, Smartphone, Workflow } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname, useSearchParams } from 'next/navigation';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { brand } from '../../config/brand';
 import { services } from '../../content/services';
 import { projectKind } from '../../lib/project-display';
-import type { Lang, Project } from '../../lib/types';
+import type { Project } from '../../lib/types';
 import Header from './Header';
 import { PageTransition } from '../../animations/Interaction';
 import {AssistantProvider} from '../../features/assistant/AssistantProvider';
 import AssistantWidget from '../../features/assistant/AssistantWidget';
-import {LANGUAGE_STORAGE_KEY} from './language';
+import {useSite} from './LanguageProvider';
+export {useSite} from './LanguageProvider';
 import { demoMeta } from '../../features/demos/demoMeta';
 import Footer from './Footer';
-const Ctx = createContext<{
-  lang: Lang;
-  t: (a: string, b: string) => string;
-  href: (s: string) => string;
-}>({ lang: 'ar', t: a => a, href: s => s });
-export const useSite = () => useContext(Ctx);
 // غلاف جميع الصفحات واللغة
 export function Site({ children }: {
   children: React.ReactNode;
 }) {
-  const q = useSearchParams();
   const pathname = usePathname();
-  const lang: Lang = q.get('lang') === 'en' ? 'en' : 'ar';
-  const t = (a: string, b: string) => lang === 'ar' ? a : b;
-  const href = (s: string) => {
-    const [path, hash] = s.split('#');
-    const [pathname, search] = path.split('?');
-    const params = new URLSearchParams(search);
-    if (lang === 'en')
-      params.set('lang', 'en');
-    return pathname + (params.size ? '?' + params.toString() : '') + (hash ? '#' + hash : '');
-  };
-  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';try{localStorage.setItem(LANGUAGE_STORAGE_KEY,lang)}catch{}},[lang]);
-  return <Ctx.Provider value={{ lang, t, href }}><AssistantProvider>
+  const {lang, t} = useSite();
+  return <AssistantProvider>
     <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className={'site ' + lang}>
       <a className="skip" href="#main">
         {t('انتقل إلى المحتوى', 'Skip to content')}
@@ -52,7 +36,7 @@ export function Site({ children }: {
       <BackTop />
       <AssistantWidget/>
     </div>
-  </AssistantProvider></Ctx.Provider>;
+  </AssistantProvider>;
 }
 export function Icon({ name, size = 24 }: {
   name: string;
