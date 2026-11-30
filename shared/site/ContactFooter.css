@@ -20,3 +20,31 @@
 .identity-mark{filter:none!important;box-shadow:none!important}
 .assistant-robot:active .robot-portrait{transform:scale(.97);animation:none}
 @media(prefers-reduced-motion:reduce){.robot-portrait{animation:none}}
+
+.contact-options-grid {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 20px;
+  max-width: none;
+}
+
+.contact-options-grid > a {
+  position: relative;
+  width: 54px;
+  height: 52px;
+}
+
+.contact-options-grid > a .contact-tooltip,
+.contact-options-grid > a:last-child .contact-tooltip {
+  visibility: visible;
+  opacity: 1;
+  inset: auto;
+  left: 50%;
+  top: calc(100% + 5px);
+  transform: translateX(-50%);
+  font-size: 11px;
+  background: transparent;
+  white-space: nowrap;
+  text-align: center;
+}

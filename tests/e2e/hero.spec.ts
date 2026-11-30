@@ -178,3 +178,32 @@ test('the entrance finishes on time even when frames are heavily delayed',async(
   await expect(hero(page)).toHaveAttribute('data-entered','',{timeout:15000});
   expect(Date.now()-start,'entrance finish after hydration').toBeLessThan(5000);
 });
+
+
+// كل تبديل يجمع النص والصور والكابتشن من الحالة نفسها؛ لا يظهر نصان في الإطار نفسه.
+for (const [lang, width] of [['ar', 390], ['en', 1440]] as const) {
+  test('hero service and scene stay synchronized without overlapping text: '+lang, async ({page}) => {
+    test.setTimeout(65000);
+    await page.setViewportSize({width, height: 900});
+    await page.goto('/?lang='+lang, {waitUntil: 'domcontentloaded'});
+    await interactive(page);
+    const ids = ['websites','mobile-apps','ecommerce','business-systems','design','automation-ai','social-media','store-operations'];
+    for (const id of ids.slice(1)) {
+      await expect(hero(page)).toHaveAttribute('data-active-service', id, {timeout: 9000});
+      const current = await hero(page).evaluate(root => {
+        const visible = [...root.querySelectorAll<HTMLElement>('[data-rotating-item]')].filter(node => getComputedStyle(node).visibility !== 'hidden' && Number(getComputedStyle(node).opacity) > 0);
+        const figure = root.querySelector<HTMLElement>('.hero-scene');
+        const image = figure?.querySelector<HTMLImageElement>('.hero-screen img');
+        return {visible: visible.map(node => node.dataset.service), scene: figure?.dataset.service, src: image?.getAttribute('src'), caption: figure?.querySelector('.hero-scene-caption')?.textContent};
+      });
+      expect(current.visible).toEqual([id]);
+      expect(current.scene).toBe(id);
+      expect(current.src).toContain('/hero-showcases/'+id+'-main.webp');
+      expect(current.caption).toBeTruthy();
+    }
+    await hero(page).locator('.motion-rotating__toggle').click();
+    const stopped = await hero(page).getAttribute('data-active-service');
+    await page.waitForTimeout(3500);
+    await expect(hero(page)).toHaveAttribute('data-active-service', stopped!);
+  });
+}

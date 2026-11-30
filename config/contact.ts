@@ -16,7 +16,7 @@ export const contact = {
 export type SocialChannel = keyof typeof contact.social;
 export type ContactChannel = SocialChannel | 'whatsapp' | 'phone' | 'email';
 export const channelLabels: Record<ContactChannel, readonly [string,string]> = {
-  whatsapp:['واتساب','WhatsApp'],phone:['اتصال هاتفي','Phone call'],email:['البريد الإلكتروني','Email'],
+  whatsapp:['واتساب','WhatsApp'],phone:['اتصال ','call'],email:['البريد ','Email'],
   instagram:['إنستغرام','Instagram'],tiktok:['تيك توك','TikTok'],snapchat:['سناب شات','Snapchat'],
   x:['إكس','X'],linkedin:['لينكدإن','LinkedIn'],facebook:['فيسبوك','Facebook'],
 };

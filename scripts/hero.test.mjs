@@ -88,3 +88,22 @@ test('the hero start state only offsets or dims; main content never drops below 
     assert.doesNotMatch(rule.toString(), /visibility|display:\s*none/);
   }
 });
+
+
+test('all eight service slides have distinct, existing local imagery and honest labels', () => {
+  assert.deepEqual(hero.heroSlides.map(slide => slide.id), serviceCatalog.map(service => service.id));
+  const assets = new Set();
+  for (const {id, text, showcase} of hero.heroSlides) {
+    assert.equal(showcase.details.length, 2, id);
+    for (const image of [showcase.screen, ...showcase.details]) {
+      assert.ok(fs.existsSync('public' + image), image);
+      assert.ok(!assets.has(image), 'distinct image: ' + image);
+      assets.add(image);
+    }
+    for (const lang of ['ar', 'en']) {
+      assert.ok(text[lang] && showcase.name[lang] && showcase.sector[lang] && showcase.kind[lang]);
+    }
+    if (id !== 'websites') assert.equal(showcase.kind.en, 'Illustrative service concept');
+  }
+  assert.equal(assets.size, 24);
+});
