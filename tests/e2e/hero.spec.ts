@@ -79,16 +79,18 @@ test('mobile shows heading, description and buttons before the scene, without ov
   }
 });
 
-test('the scene is a labelled, built concept with an optimized main image',async({page})=>{
+test('the scene is a labelled illustrative concept with an optimized main image',async({page})=>{
+  // تحديث الواجهة (2026-11-29): مشهد استعراضي لكل خدمة من /assets/hero-showcases، مصنف صراحة كتصور لا مشروع عميل.
+  // الحركة المخفّضة توقف تبديل الخدمات، فيبقى المشهد الأول (ذو الأولوية العالية) أثناء الفحص.
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
   const screen=hero(page).locator('.hero-screen img');
   await expect(screen).toHaveAttribute('width','1600');
   await expect(screen).toHaveAttribute('height','900');
   await expect(screen).toHaveAttribute('fetchpriority','high');
-  await expect(screen).toHaveAttribute('src',/^\/static-demos\//);
-  await expect(hero(page).locator('.hero-scene-caption')).toContainText('Built applied concept');
-  await expect(hero(page).locator('.hero-scene-caption')).toContainText('Jamalak Factory');
+  await expect(screen).toHaveAttribute('src',/^\/assets\/hero-showcases\/[a-z-]+-main\.webp$/);
+  await expect(hero(page).locator('.hero-scene-caption')).toContainText('Illustrative service concept');
   await expect.poll(()=>screen.evaluate(img=>(img as HTMLImageElement).complete&&(img as HTMLImageElement).naturalWidth>0)).toBe(true);
   await expect(hero(page).locator('.hero-detail img').first()).toHaveAttribute('loading','lazy');
 });

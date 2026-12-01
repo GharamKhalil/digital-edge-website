@@ -186,7 +186,8 @@ test('header fits without overflow or overlap from 360 to 1920px in both languag
   test.setTimeout(180000);
   for(const lang of ['ar','en']){
     await page.goto('/?lang='+lang,{waitUntil:'domcontentloaded'});
-    for(const width of [360,390,768,1024,1279,1280,1440,1920]){
+    // نقطة التحول 1100px (Header.css وDESKTOP في Header.tsx)؛ قيس بين 1100 و1279 فلم يظهر تداخل أو التفاف باللغتين.
+    for(const width of [360,390,768,1024,1099,1100,1190,1279,1280,1440,1920]){
       await page.setViewportSize({width,height:900});
       const result=await page.evaluate(()=>{
         const rect=(selector:string)=>{const el=document.querySelector(selector);if(!el)return null;const r=el.getBoundingClientRect();return r.width&&r.height?r:null};
@@ -200,7 +201,7 @@ test('header fits without overflow or overlap from 360 to 1920px in both languag
       expect(result.overlap,`${lang} ${width}px overlap`).toBe(false);
       expect(result.wraps,`${lang} ${width}px nav wraps`).toBe(false);
       expect(result.inside,`${lang} ${width}px inside row`).toBe(true);
-      expect(result.nav,`${lang} ${width}px desktop nav`).toBe(width>=1280);
+      expect(result.nav,`${lang} ${width}px desktop nav`).toBe(width>=1100);
     }
   }
 });

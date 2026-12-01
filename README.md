@@ -15,6 +15,13 @@ npm.cmd run dev             # http://localhost:5173
 
 `.dev.vars` (never committed) holds local settings. With `EMAIL_PROVIDER=log` forms work end to end and the full email is printed in the server terminal instead of being sent.
 
+### If the site does not open
+
+- Run the commands in the folder that contains `package.json` (Windows "Extract All" creates a nested folder with the same name).
+- If port 5173 is busy (an older copy still running), `npm run dev` now picks the next free port and prints the link to open, e.g. `http://localhost:5174`.
+- `memory allocation ... failed`: the computer is out of memory, usually because old dev servers are still running. Close old terminals that ran `npm run dev` (or restart), then start one server.
+- npm 11's `install-scripts not yet covered by allowScripts` warning during `npm ci` is harmless; the required binaries are installed.
+
 ## Environment variables
 
 Names only are listed in [.env.example](.env.example). Email setup step by step: [docs/EMAIL-SETUP-AR.md](docs/EMAIL-SETUP-AR.md).
