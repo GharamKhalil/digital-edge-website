@@ -131,3 +131,8 @@ test('follow-up questions use the conversation topic in both languages', () => {
   assert.equal(en.entryId, 'duration');
   assert.ok(en.answer.startsWith('About E-commerce Development:'));
 });
+
+test('a new off-topic question after a service conversation is not forced into that topic', () => {
+  const history = [{role: 'user', text: 'هل تطورون تطبيقات الجوال؟'}, {role: 'assistant', text: '...', topic: 'mobile-apps'}];
+  for (const question of ['هل تبيعون سيارات مستعملة؟', 'ما هي عاصمة فرنسا؟']) assert.equal(ask(base.assistant, question, 'ar', history).kind, 'unknown', question);
+});

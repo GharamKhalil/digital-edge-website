@@ -31,7 +31,7 @@ export default function TeamMessageForm({prefill, onBack}: {prefill: TeamPrefill
     setFields(previous => ({...previous, details: previous.details || prefill.message, email: previous.email || sharedEmail || ''}));
   }
   useEffect(() => { openedAt.current = Date.now(); }, []);
-  useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
+  useEffect(() => { if (error && errorCode) errorRef.current?.focus(); }, [error, errorCode]);
   useEffect(() => { if (receipt) successRef.current?.focus(); }, [receipt]);
   function update(key: keyof typeof fields, value: string | boolean) {
     setFields(previous => ({...previous, [key]: value}));
@@ -43,7 +43,7 @@ export default function TeamMessageForm({prefill, onBack}: {prefill: TeamPrefill
     event.preventDefault(); if (lock.current) return; setError(''); setErrorCode('');
     const found = validateInquiryFields(fields, ['name', 'email', 'phone', 'service', 'details', 'consent']);
     const first = firstInvalidField(found);
-    if (first) { setErrors(found); setError(t('inquiry.fieldErrors.summary')); requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus()); return; }
+    if (first) { setErrors(found); setError(t('inquiry.fieldErrors.summary')); requestAnimationFrame(() => Array.from(formRef.current?.querySelectorAll<HTMLElement>('[data-field]') ?? []).find(element => found[element.dataset.field as InquiryField])?.focus()); return; }
     setErrors({});
     lock.current = true; setSending(true);
     submissionId.current ||= newId();

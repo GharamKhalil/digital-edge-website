@@ -198,7 +198,7 @@ export function ProjectCard({ project: p }: {
           <strong>
             {t('site.shell.contribution')}
           </strong>
-          {p.scope}
+          {lang === 'ar' ? p.scope : p.scopeEn || p.scope}
         </p>}
       </div>
       {p.demo && Object.hasOwn(demoMeta, p.demo) && <Link className="try-link" href={href('/demos/' + p.demo)}>

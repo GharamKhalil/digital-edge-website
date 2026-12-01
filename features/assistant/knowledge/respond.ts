@@ -2,7 +2,7 @@
 // وإذا لم يجد إجابة بثقة كافية يقول ذلك صراحة ويعرض واتساب برسالة جاهزة تتضمن السؤال. لا يخترع إجابات.
 import type {Lang} from '../../../lib/types';
 import {whatsappLink, type KnowledgeBase, type KnowledgeEntry, type KnowledgeLink} from './build';
-import {buildIndex, search, type SearchHit, type SearchIndex} from './search';
+import {buildIndex, queryTerms, search, type SearchHit, type SearchIndex} from './search';
 import {detectLanguage, normalizeText, tokenize} from './text';
 
 export type HistoryItem = {role: 'user' | 'assistant'; text: string; topic?: string};
@@ -106,12 +106,18 @@ export function respond(assistant: Assistant, input: {message: string; pageLang:
   // سؤال متابعة قصير («وكم يستغرق؟»): نضيف سياق آخر سؤال للعميل أو موضوع المحادثة.
   if (!confident(hit, kb) && history.length) {
     const previous = [...history].reverse().find(item => item.role === 'user')?.text ?? '';
-    const short = tokenize(message).length <= 4 || FOLLOW_UP.test(normalized);
+    // سؤال متابعة فعلًا: صيغة متابعة («وكم...»، «وهل...»)، أو سؤال قصير كل كلماته معروفة في القاعدة.
+    // سؤال جديد بموضوع مختلف (كلمات لا تعرفها القاعدة) لا يُدمج مع سياق سابق.
+    const terms = queryTerms(index, message);
+    const followUp = FOLLOW_UP.test(normalized);
+    // الكلمات المطابقة تقريبيًا (أخطاء إملائية) لا تكفي لاعتبار السؤال متابعة.
+    const short = followUp || (tokenize(message).length <= 3 && terms.every(term => term.known && term.weight >= 1));
     if (short && (previous || lastTopic)) {
       const topicWords = lastTopic ? kb.topics.find(item => item.id === lastTopic)?.name[lang] ?? '' : '';
       const contextHits = search(index, `${message} ${topicWords} ${previous}`);
       const contextHit = best(contextHits);
-      if (confident(contextHit, kb)) { hits = contextHits; hit = contextHit; contextual = true; }
+      // المتابعة تقبل إجابات عامة (التكلفة، المدة، البدء، المراحل، الدعم)، أو أي إجابة إذا كانت الرسالة بصيغة متابعة صريحة.
+      if (confident(contextHit, kb) && (followUp || GENERIC_CATEGORIES.has(contextHit.entry.category))) { hits = contextHits; hit = contextHit; contextual = true; }
     }
   }
   const detectedTopic = detectTopic(kb, message, lang);

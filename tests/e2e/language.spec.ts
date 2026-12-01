@@ -23,7 +23,7 @@ test('server, hydration, navigation and reload agree on language', async ({page,
     await expect(page.locator('.me-desktop-nav')).toHaveAttribute('aria-label', nav);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
   }
-  await context.addCookies([{name:'digital-edge-language', value:'en', url:'http://127.0.0.1:5173'}]);
+  await context.addCookies([{name:'digital-edge-language', value:'en', url:process.env.E2E_BASE_URL||'http://127.0.0.1:5173'}]);
   await page.goto('/about', {waitUntil:'load'});
   await expect(page).toHaveURL(/lang=en/);
   await expect(page.locator('html')).toHaveAttribute('lang','en');
@@ -64,7 +64,7 @@ test('the home entrance remains settled when JavaScript is disabled', async ({br
 
 test('an explicit language remains selected without JavaScript', async ({browser}) => {
   const context = await browser.newContext({javaScriptEnabled: false});
-  await context.addCookies([{name:'digital-edge-language', value:'en', url:'http://127.0.0.1:5173'}]);
+  await context.addCookies([{name:'digital-edge-language', value:'en', url:process.env.E2E_BASE_URL||'http://127.0.0.1:5173'}]);
   const page = await context.newPage();
   await page.goto('/?lang=ar', {waitUntil:'domcontentloaded'});
   await page.goto('/about', {waitUntil:'domcontentloaded'});
@@ -92,7 +92,8 @@ test('the saved dark theme is applied before React hydration', async ({browser})
   await context.route('**/*', route => route.request().resourceType() === 'script' ? route.abort() : route.continue());
   const page = await context.newPage();
   await page.goto('/about?lang=en', {waitUntil:'load'});
-  await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
+  // السكربت المضمن في <head> يضبط الوضع قبل أول رسم وقبل React.
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 19, 31)');
   await context.close();
 });

@@ -67,7 +67,8 @@ export function InquiryForm({ builder }: {
   const serviceName = services.find(s => s.slug === service);
   const values = { service, details, name, email, phone, consent };
   useEffect(() => { openedAt.current = Date.now(); }, []);
-  useEffect(() => { if (error) errorRef.current?.focus(); }, [error]);
+  // أخطاء الخادم تأخذ التركيز؛ أخطاء الحقول يذهب التركيز فيها إلى أول حقل يحتاج تصحيحًا.
+  useEffect(() => { if (error && errorCode) errorRef.current?.focus(); }, [error, errorCode]);
   useEffect(() => { if (builder && step > 0) headingRef.current?.focus(); }, [step, builder]);
   useEffect(() => { if (status === 'success') successRef.current?.focus(); }, [status]);
 
@@ -80,8 +81,9 @@ export function InquiryForm({ builder }: {
     const first = firstInvalidField(found);
     if (!first) return;
     if (builder) setStep(stepOf(first));
-    if (!builder && first === 'phone') setOptionalOpen(true);
-    requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus());
+    if (!builder && found.phone) setOptionalOpen(true);
+    // أول حقل خاطئ بترتيب ظهوره في الصفحة.
+    requestAnimationFrame(() => Array.from(formRef.current?.querySelectorAll<HTMLElement>('[data-field]') ?? []).find(element => found[element.dataset.field as InquiryField])?.focus());
   }
   function clearError(field: InquiryField) {
     if (errors[field]) setErrors(previous => { const next = { ...previous }; delete next[field]; return next; });

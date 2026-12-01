@@ -23,6 +23,13 @@
 | `ALLOW_OWNER_BOOTSTRAP` | `true` مرة واحدة ثم `false` | `true` مرة واحدة ثم `false` |
 | `TRUST_IDENTITY_HEADERS` | فقط خلف البوابة | فقط خلف البوابة |
 | `ADMIN_FRAME_ANCESTORS` | حسب المنصة | حسب المنصة |
+| `EMAIL_PROVIDER` | `resend` (أو `log` محليًا فقط) | `resend` |
+| `EMAIL_API_KEY` | مفتاح Resend للتجربة (سرّ) | مفتاح Resend (سرّ) |
+| `EMAIL_FROM` | `Digital Edge <onboarding@resend.dev>` | مرسل من نطاق موثق |
+| `EMAIL_TO` | `gharamf787@gmail.com` | `gharamf787@gmail.com` |
+| `CHAT_EMAIL_POLICY` | `important` | `important` |
+
+تفاصيل البريد وواتساب: [EMAIL-SETUP-AR.md](EMAIL-SETUP-AR.md).
 
 ## 3. قبل الإطلاق
 
@@ -37,8 +44,8 @@
 2. **اختبار انتحال الهوية (إلزامي):** من خارج البوابة أرسلي طلبًا إلى `/api/projects?all=1` بترويستي `oai-authenticated-user-id` و`oai-authenticated-user-email` مزيفتين. النتيجة المطلوبة 403. أي نتيجة أخرى توقف الإطلاق.
 3. ادخلي بحسابك، فعّلي الإدارة مرة واحدة، ثم اضبطي `ALLOW_OWNER_BOOTSTRAP=false`.
 4. أضيفي مشروع تجربة مسودة، ارفعي صورة، انشريه، تأكدي من ظهوره، ثم أرشفيه.
-5. أرسلي طلبًا من نموذج التواصل، تأكدي من وصوله، ثم احذفيه.
-6. راقبي سجلات الخادم: أحداث الإدارة تظهر بصيغة `{"audit":"…"}`، والأخطاء `Inquiry persistence failed` و`Inquiry deletion failed`.
+5. أرسلي طلبًا من نموذج التواصل ومن «ابدأ مشروعك» وسؤالًا غير معروف للمساعد، تأكدي من وصول الرسائل الثلاث إلى `gharamf787@gmail.com`، ثم احذفي الطلبات من لوحة الإدارة.
+6. راقبي سجلات الخادم: أحداث الإدارة تظهر بصيغة `{"audit":"…"}`، والأخطاء `Inquiry persistence failed` و`Inquiry deletion failed` و`Inquiry email failed` و`Chat notification email failed`.
 
 إن تعطلت أي وظيفة أساسية: أوقفي الإطلاق وارجعي للإصدار السابق.
 

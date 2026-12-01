@@ -18,6 +18,8 @@ p{line-height:1.95;color:var(--muted)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:5px}
 ::selection{background:var(--accent);color:var(--navy)}
 .en{font-family:var(--font-en);font-size:15px}
+/* الصفحة الإنجليزية كاملة (بما فيها النوافذ خارج .site) بالخط الإنجليزي. */
+html[lang=en] body{font-family:var(--font-en)}
 .en h1{letter-spacing:-2.5px;line-height:1.1}
 .en h2{letter-spacing:-1.4px;line-height:1.2}
 .container{width:min(var(--max),calc(100% - 96px));margin-inline:auto}
