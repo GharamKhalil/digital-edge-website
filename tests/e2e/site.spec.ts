@@ -139,7 +139,11 @@ test('FAQ and inquiry validation work without sending customer data',async({page
   await page.goto('/project-builder?lang=en',{waitUntil:'domcontentloaded'});
   await waitForInteractive(page);
   await page.locator('.inquiry-form button[type=submit]').click();
-  await expect(page.locator('.inquiry-form [role=alert]')).toBeVisible();
+  // «الخطوة التالية» دون اختيار خدمة: رسالة خطأ تحت الحقل نفسه، والحقل معلَّم بأنه غير صالح ويأخذ التركيز.
+  const service=page.locator('.inquiry-form [data-field="service"]');
+  await expect(service).toHaveAttribute('aria-invalid','true');
+  await expect(service).toBeFocused();
+  await expect(page.locator('.inquiry-form .field-error')).toContainText('Choose a service');
 });
 
 test('assistant responds from local knowledge',async({page})=>{
