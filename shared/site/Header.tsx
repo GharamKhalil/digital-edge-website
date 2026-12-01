@@ -12,6 +12,7 @@ import ContactPopover from './ContactPopover';
 import {DesktopMenuPanel} from './header/DesktopMenuPanel';
 import {MobileMenu,MOBILE_MENU_ID} from './header/MobileMenu';
 import {useSite} from './Site';
+import {languageCookie,switchLanguageHref} from './language';
 import ThemeToggle from './ThemeToggle';
 
 /** يطابق نقطة التحول في Header.css: فوقها تنقل الكمبيوتر، وتحتها قائمة الجوال. */
@@ -20,7 +21,7 @@ const menus=mainNavigation.flatMap(item=>item.menu?[item.menu]:[]);
 type MenuState={current:NavMenu|null;previous:NavMenu|null};
 
 export default function Header(){
-  const {t,href,lang}=useSite();
+  const {t, pick,href,lang}=useSite();
   const path=usePathname();const query=useSearchParams();const search=query.toString();
   const [contactOpen,setContactOpen]=useState(false);
   const contactTrigger=useRef<HTMLButtonElement>(null);
@@ -64,7 +65,8 @@ export default function Header(){
     schedule();window.addEventListener('scroll',schedule,{passive:true});
     return()=>{window.removeEventListener('scroll',schedule);cancelAnimationFrame(frame)};
   },[]);
-  const language=new URLSearchParams(search);language.set('lang',lang==='ar'?'en':'ar');
+  // التبديل تحميل كامل برابط ?lang صريح: يحفظه الخادم في Cookie ويرسم الصفحة كلها باللغة والاتجاه الجديدين.
+  const target=lang==='ar'?'en':'ar';
   const isActive=(url:string)=>url==='/'?path==='/':path===url||path.startsWith(url+'/')||(url==='/services'&&path.startsWith('/solutions'))||(url==='/about'&&path==='/process');
   /** رابط داخل قائمة يطابق الصفحة الحالية بالضبط (المسار والتصنيف). روابط الأقسام (#) لا تُعلَّم. */
   const isCurrent=(target:string)=>{
@@ -80,15 +82,15 @@ export default function Header(){
   }
   return <header ref={root} className={'me-header me-header--'+brand.headerStyle} data-scrolled={scrolled?'true':undefined}>
     <div className="container me-header-row">
-      <Link className="me-header-brand" href={href('/')} aria-label={t('ديجيتال إيدج — الرئيسية','Digital Edge — Home')}><img className="identity-mark" src={brand.logo} width={2172} height={724} alt="DIGITAL EDGE — ديجيتال إيدج"/></Link>
-      <nav className="me-desktop-nav" aria-label={t('التنقل الرئيسي','Main navigation')}>
+      <Link className="me-header-brand" href={href('/')} aria-label={t('site.header.digitalEdgeHome')}><img className="identity-mark" src={brand.logo} width={2172} height={724} alt="DIGITAL EDGE — ديجيتال إيدج"/></Link>
+      <nav className="me-desktop-nav" aria-label={t('site.header.mainNavigation')}>
         <ul className="me-nav-list">
           {mainNavigation.map(item=>{
             const active=isActive(item.url);const expanded=!!item.menu&&openKey===item.menu;
             return <li key={item.url} className={'me-nav-item'+(item.menu?' has-menu':'')+(expanded?' is-open':'')}>
               <Link className={'me-nav-link'+(active?' is-current':'')} href={href(item.url)} onClick={close} aria-current={active?(isCurrent(item.url)?'page':'true'):undefined}>{item[lang]}</Link>
               {item.menu&&<button ref={element=>{menuButtons.current[item.menu!]=element}} type="button" className="menu-expand" data-menu={item.menu}
-                aria-expanded={expanded} aria-controls={'desktop-'+item.menu+'-menu'} aria-label={t('عرض قائمة '+item.ar,'Show '+item.en+' menu')}
+                aria-expanded={expanded} aria-controls={'desktop-'+item.menu+'-menu'} aria-label={t('site.header.showMenu', {item: pick(item.ar, item.en)})}
                 onClick={event=>toggleMenu(item.menu!,event.detail===0)}
                 onKeyDown={event=>{if(event.key==='ArrowDown'){event.preventDefault();setContactOpen(false);openMenu(item.menu!);focusFirst('desktop-'+item.menu+'-menu')}}}><ChevronDown size={16}/></button>}
             </li>;
@@ -98,12 +100,12 @@ export default function Header(){
           quiet={openKey===key?menu.previous!==null&&menu.previous!==key:openKey!==null} onNavigate={close} isCurrent={isCurrent}/>)}
       </nav>
       <div className="me-header-tools">
-        <a className="me-language" href={path+'?'+language.toString()} aria-label={t('Switch to English','التبديل إلى العربية')}><Globe size={18}/><span>{lang==='ar'?'EN':'ع'}</span></a>
+        <a className="me-language" href={switchLanguageHref(path,search,target)} hrefLang={target} lang={target} onClick={()=>{document.cookie=languageCookie(target)}} aria-label={t('site.header.switchLanguage')}><Globe size={18}/><span>{t('site.header.languageShort')}</span></a>
         <ThemeToggle/>
-        <button ref={contactTrigger} className="header-chat" type="button" aria-haspopup="dialog" aria-controls="contact-options" aria-expanded={contactOpen} onClick={()=>{closeMenus();setContactOpen(!contactOpen)}} aria-label={t('وسائل التواصل','Contact channels')}><MessageCircle size={21}/></button>
+        <button ref={contactTrigger} className="header-chat" type="button" aria-haspopup="dialog" aria-controls="contact-options" aria-expanded={contactOpen} onClick={()=>{closeMenus();setContactOpen(!contactOpen)}} aria-label={t('site.header.contactChannels')}><MessageCircle size={21}/></button>
         {contactOpen&&<ContactPopover onClose={closeContact} trigger={contactTrigger}/>}
-        <Link className="me-project" href={href('/project-builder')}>{t('ابدأ مشروعك','Start a project')}</Link>
-        <button ref={mobileToggle} type="button" className="me-menu-toggle" onClick={()=>{openMenu(null);setContactOpen(false);setMobileOpen(!mobileOpen)}} aria-expanded={mobileOpen} aria-controls={MOBILE_MENU_ID} aria-label={mobileOpen?t('إغلاق القائمة','Close menu'):t('فتح القائمة','Open menu')}>{mobileOpen?<X size={23}/>:<Menu size={23}/>}</button>
+        <Link className="me-project" href={href('/project-builder')}>{t('common.startProject')}</Link>
+        <button ref={mobileToggle} type="button" className="me-menu-toggle" onClick={()=>{openMenu(null);setContactOpen(false);setMobileOpen(!mobileOpen)}} aria-expanded={mobileOpen} aria-controls={MOBILE_MENU_ID} aria-label={mobileOpen?t('site.header.closeMenu'):t('site.header.openMenu')}>{mobileOpen?<X size={23}/>:<Menu size={23}/>}</button>
       </div>
     </div>
     <MobileMenu open={mobileOpen} onNavigate={close} isActive={isActive} isCurrent={isCurrent}/>

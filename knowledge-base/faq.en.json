@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "language": "en",
+  "entries": [
+    {
+      "extends": "site-faq:start",
+      "variants": ["how do i start", "start a project", "i have a project idea", "where do i begin", "how to begin working with you", "i want to start"],
+      "keywords": ["start", "begin", "idea"],
+      "links": [{"label": "Start a project", "href": "/project-builder"}]
+    },
+    {
+      "extends": "site-faq:cost",
+      "variants": ["how much does it cost", "your prices", "pricing", "how much is a website", "app cost", "store price", "quote", "how much do you charge", "rates"],
+      "keywords": ["price", "cost", "budget"],
+      "links": [{"label": "Start a project", "href": "/project-builder"}]
+    },
+    {
+      "extends": "site-faq:existing",
+      "variants": ["improve my existing project", "i already have a system", "upgrade my app", "continue an unfinished project", "enhance an existing platform"],
+      "keywords": ["existing", "current", "improve"],
+      "links": [{"label": "Request an improvement", "href": "/project-builder"}]
+    },
+    {
+      "extends": "site-faq:maintenance",
+      "variants": ["support after launch", "technical support", "website maintenance", "app maintenance", "who fixes problems after delivery"],
+      "keywords": ["maintenance", "support"]
+    },
+    {
+      "extends": "site-faq:phases",
+      "variants": ["mvp", "first version", "deliver in stages", "start small and grow"],
+      "keywords": ["phases", "mvp"]
+    },
+    {
+      "extends": "site-faq:ownership",
+      "variants": ["who owns the source code", "do i get the source code", "website ownership", "source files", "intellectual property"],
+      "keywords": ["ownership", "code", "source"]
+    },
+    {
+      "extends": "site-faq:demos",
+      "variants": ["are the demos real", "are these client projects", "is the payment in the demo real", "sample projects"],
+      "keywords": ["demos", "real"]
+    },
+    {
+      "extends": "site-faq:changes",
+      "variants": ["changes later", "change requests", "add a feature after agreement", "change the requirements"],
+      "keywords": ["change", "changes"]
+    },
+    {
+      "id": "send-request",
+      "category": "start",
+      "question": "How do I send a project request?",
+      "variants": ["submit a request", "request form", "how to order", "how do i apply", "request a service", "fill the form"],
+      "keywords": ["request", "submit", "form"],
+      "answer": "On the “Start a project” page you go through four steps: choose the service, who will use it and whether it's new or existing; describe the requirements and initial features (budget and timeline are optional); add your contact details; then review the summary and send it. The request goes straight to the team's inbox and you get a confirmation with a reference number.",
+      "links": [{"label": "Start a project", "href": "/project-builder"}, {"label": "Contact us", "href": "/contact"}]
+    },
+    {
+      "id": "estimate-info",
+      "category": "start",
+      "question": "What information do you need to estimate a project?",
+      "variants": ["what do you need from me", "required information", "what do you need to give me a price", "estimate requirements", "information for a quote"],
+      "keywords": ["information", "estimate", "need"],
+      "answer": "To estimate a project it helps to share: the service you need, your idea and goal, who will use it, the most important features, whether it's new or existing, any systems or content you already have, and a budget or timeline if you have them (both optional). You can also attach a brief or reference as PDF or an image. After reviewing, we define cost, timing and deliverables in a separate proposal.",
+      "links": [{"label": "Start a project", "href": "/project-builder"}]
+    },
+    {
+      "id": "after-request",
+      "category": "start",
+      "question": "What happens after I send a request?",
+      "variants": ["what happens next", "next step after the request", "after submitting", "i sent the request now what"],
+      "keywords": ["next", "after"],
+      "answer": "We review your idea and requested service, discuss the requirements and clarify questions with you, then define a scope and a practical next step. Submitting a request is not a quotation or a delivery commitment, and your details are only used to review and respond to it.",
+      "links": [{"label": "Contact us", "href": "/contact"}]
+    },
+    {
+      "id": "request-commitment",
+      "category": "start",
+      "question": "Is sending a request binding?",
+      "variants": ["does the request commit me", "do i have to pay if i send a request", "is the request a commitment"],
+      "keywords": ["binding", "commitment"],
+      "answer": "No. A request is not a quotation or a delivery commitment for either side; it's an initial brief the team reviews before contacting you."
+    },
+    {
+      "id": "single-service",
+      "category": "services",
+      "question": "Can I request just one service?",
+      "variants": ["only one service", "do i need all services", "design only", "just part of the work", "combine several services"],
+      "keywords": ["only", "one", "single"],
+      "answer": "Yes. Each service has its own scope and can be requested on its own, such as design only or store operations only, and you can combine several services if your project needs them. The scope is defined after reviewing your request.",
+      "links": [{"label": "All services", "href": "/services"}, {"label": "Start a project", "href": "/project-builder"}]
+    },
+    {
+      "id": "modify-website",
+      "category": "services",
+      "service": "websites",
+      "question": "Can you modify an existing website?",
+      "variants": ["edit my website", "update my old website", "redesign my website", "improve my site design", "fix my current website"],
+      "keywords": ["modify", "existing website", "redesign", "update"],
+      "answer": "Yes. We review your current site, its code and the available access, then define feasible improvements, integrations and the right scope, whether a small change or a redesign. Choose “Improve an existing project” in the request form and include your site's link.",
+      "links": [{"label": "Request a website update", "href": "/project-builder?service=websites"}]
+    },
+    {
+      "id": "duration",
+      "category": "pricing",
+      "question": "How long does a project take?",
+      "variants": ["how long", "timeline", "delivery time", "how long does a website take", "how much time for an app", "when will it be ready", "deadline"],
+      "keywords": ["duration", "time", "delivery"],
+      "answer": "Timing depends on features, design, integrations and content, so I can't give a duration before the requirements are reviewed. We set out timing, deliverables and cost in a separate proposal after reviewing your request.",
+      "links": [{"label": "Start a project", "href": "/project-builder"}]
+    },
+    {
+      "id": "packages",
+      "category": "pricing",
+      "question": "Do you have packages or fixed prices?",
+      "variants": ["packages", "price list", "offers", "discounts", "fixed price", "website package"],
+      "keywords": ["packages", "offers", "discount"],
+      "answer": "The site doesn't list packages or fixed prices. Each project is costed according to its scope in a separate proposal after the requirements are reviewed, and I can't provide a price here.",
+      "links": [{"label": "Request a proposal", "href": "/project-builder"}]
+    },
+    {
+      "id": "quote",
+      "category": "pricing",
+      "question": "How do I get a quote?",
+      "variants": ["i want a quote", "send me a proposal", "i need pricing", "quotation for my project"],
+      "keywords": ["quote", "proposal"],
+      "answer": "Send your project details from the “Start a project” page. The team reviews the requirements and contacts you, then we set out cost, timing and deliverables in a separate proposal.",
+      "links": [{"label": "Start a project", "href": "/project-builder"}]
+    },
+    {
+      "id": "budget-optional",
+      "category": "start",
+      "question": "Do I have to state a budget in the request?",
+      "variants": ["must i enter a budget", "i don't have a budget", "is the budget optional", "not sure about budget"],
+      "keywords": ["budget", "optional"],
+      "answer": "No, budget and timeline are optional in the request form. You can write “I need an estimate” and we'll clarify the cost after reviewing the requirements."
+    },
+    {
+      "id": "attachments",
+      "category": "start",
+      "question": "Can I attach a file to my request?",
+      "variants": ["attach a file", "send a file", "upload my design", "send you a reference", "allowed file types"],
+      "keywords": ["attachment", "file", "upload"],
+      "answer": "Yes, you can attach one brief or reference as PDF, PNG or JPG, up to 2 MB, in the request form.",
+      "links": [{"label": "Start a project", "href": "/project-builder"}]
+    },
+    {
+      "id": "help-choose",
+      "category": "services",
+      "question": "I don't know which service I need",
+      "variants": ["help me choose", "not sure what i need", "which service fits me", "recommend a service", "confused"],
+      "keywords": ["choose", "which", "recommend"],
+      "answer": "No problem. In the request form choose “Help me choose” and describe your idea, and the team will suggest the right service. You can also use the service finder on the home page, or tell me here what you want to achieve.",
+      "links": [{"label": "Help me choose", "href": "/project-builder?service=help"}]
+    },
+    {
+      "id": "payments-contract",
+      "category": "pricing",
+      "question": "How do payments and contracts work?",
+      "variants": ["payment method", "payment terms", "is there a contract", "upfront payment", "contracting"],
+      "keywords": ["payment", "payments", "contract"],
+      "answer": "Before any build, requirements, deliverables, cost, timing and responsibilities are set in an agreement, which also defines payments and approval stages, how changes are requested, cancellation terms and ownership of deliverables. I can't state specific payment terms before that.",
+      "links": [{"label": "Contracting & payment", "href": "/legal/contracting"}]
+    },
+    {
+      "id": "warranty",
+      "category": "support",
+      "question": "Is there a warranty after delivery?",
+      "variants": ["warranty", "warranty period", "bugs after delivery", "fixing errors after launch"],
+      "keywords": ["warranty", "bugs"],
+      "answer": "The site doesn't set a fixed warranty period. Support covers what the agreement defines, such as defect fixes, updates or follow-up, and response times and channels are set in the support plan.",
+      "links": [{"label": "Support & maintenance", "href": "/legal/support"}]
+    },
+    {
+      "id": "support-scope",
+      "category": "support",
+      "question": "What does maintenance and support include?",
+      "variants": ["maintenance services", "what does support cover", "support plan", "backups"],
+      "keywords": ["maintenance", "support", "backups"],
+      "answer": "Maintenance and support is technical follow-up after launch and, depending on the plan, includes: {{supportFeatures}}. Coverage and response times are agreed.",
+      "links": [{"label": "Support & maintenance", "href": "/legal/support"}]
+    },
+    {
+      "id": "future-features",
+      "category": "process",
+      "question": "Can features be added later?",
+      "variants": ["grow the project later", "add features after launch", "expand the project", "future updates"],
+      "keywords": ["later", "add", "expand"],
+      "answer": "Yes. We can start with an initial version of the essential features, then prioritise further improvements. New features outside the agreed scope are discussed and defined separately.",
+      "links": [{"label": "How we work", "href": "/process"}]
+    },
+    {
+      "id": "manage-content",
+      "category": "services",
+      "service": "websites",
+      "question": "Can I edit the website content myself?",
+      "variants": ["website admin panel", "edit content myself", "add products myself", "update content"],
+      "keywords": ["admin", "content", "myself"],
+      "answer": "A content management panel can be delivered if it's in the project scope, and we provide short training as agreed (for example managing orders and products in a store)."
+    },
+    {
+      "id": "training-handover",
+      "category": "process",
+      "question": "What do I receive at the end of the project?",
+      "variants": ["handover", "deliverables", "final files", "is there training", "project documentation"],
+      "keywords": ["receive", "handover", "training", "documentation"],
+      "answer": "We prepare files, access, documentation and training as agreed, and what you receive depends on the service: for example a live website with its files and a handover note, an app with store publishing guidance, or a system with user training and an operating guide. Cost, timing, ownership and support options are defined in the proposal and contract.",
+      "links": [{"label": "About us", "href": "/about"}]
+    },
+    {
+      "id": "small-business",
+      "category": "services",
+      "question": "Do you work with small businesses?",
+      "variants": ["small project", "small business", "small shop", "limited budget", "startup"],
+      "keywords": ["small", "startup"],
+      "answer": "Yes, small and medium businesses are among the organisations we serve. You can start with an initial version focused on essential features and grow in phases; scope and cost are defined after reviewing your needs.",
+      "links": [{"label": "Start a project", "href": "/project-builder"}]
+    },
+    {
+      "id": "tech-stack",
+      "category": "services",
+      "question": "What technologies do you use?",
+      "variants": ["tech stack", "programming languages", "frameworks", "what do you build with"],
+      "keywords": ["technologies", "stack"],
+      "answer": "We choose technologies per service and project needs. Technologies mentioned on our service pages include: {{techList}}.",
+      "links": [{"label": "All services", "href": "/services"}]
+    },
+    {
+      "id": "try-demos",
+      "category": "projects",
+      "question": "How can I try the live demos?",
+      "variants": ["i want to try", "live demo", "demo link", "see a working example"],
+      "keywords": ["demo", "try", "live"],
+      "answer": "Open the live demos page and pick a concept to try full screen. Demos use sample data and don't perform real payments or bookings.",
+      "links": [{"label": "Live demos", "href": "/demos"}, {"label": "Our work", "href": "/work"}]
+    },
+    {
+      "id": "privacy",
+      "category": "policy",
+      "question": "How do you use my data?",
+      "variants": ["data privacy", "is my data safe", "privacy policy", "do you share my data", "delete my data"],
+      "keywords": ["privacy", "data", "delete"],
+      "answer": "We collect what you voluntarily send through the forms and use it to review and respond to your request and to manage the project when agreed; we don't send it to third parties for advertising. You can ask to correct or delete your data through the contact form. Details are in the privacy policy.",
+      "links": [{"label": "Privacy policy", "href": "/legal/privacy"}]
+    },
+    {
+      "id": "meeting",
+      "category": "start",
+      "question": "Can we arrange a meeting about my project?",
+      "variants": ["book a meeting", "schedule a call", "consultation", "discuss my project", "online meeting"],
+      "keywords": ["meeting", "call", "consultation"],
+      "answer": "Yes. We work remotely through clear meetings and reviews. Send your request first from “Start a project” or “Contact us”, and the team will contact you to discuss the requirements and arrange the next step.",
+      "links": [{"label": "Start a project", "href": "/project-builder"}, {"label": "Contact us", "href": "/contact"}]
+    },
+    {
+      "id": "assistant-itself",
+      "category": "company",
+      "question": "Are you an AI?",
+      "variants": ["are you a robot", "are you a bot", "are you a real person", "how do you work"],
+      "keywords": ["robot", "bot", "ai"],
+      "answer": "I'm an automated information assistant for the Digital Edge website. I answer from the site's knowledge base, services and FAQ, and I don't give unapproved prices or dates. If I can't find an accurate answer, I'll connect you with the team."
+    }
+  ]
+}

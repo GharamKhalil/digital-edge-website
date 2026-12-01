@@ -29,19 +29,19 @@ export function ProjectGallery({ images, title, captions }: {
     setIndex(current => (current + offset + images.length) % images.length);
   }
   return <>
-    <button className="project-cover" onClick={() => setIndex(0)} aria-label={t('تكبير صورة ', 'Enlarge image: ') + title}>
+    <button className="project-cover" onClick={() => setIndex(0)} aria-label={t('work.projectGallery.enlargeImage') + title}>
       <img src={images[0]} alt={alt(0)} width={1200} height={800} fetchPriority="high" />
       <span className="small-btn">
-        {t('تكبير الصورة', 'Enlarge image')}
+        {t('work.projectGallery.enlargeImage2')}
       </span>
     </button>
     {images.length > 1 && <div className="project-gallery">
-      {images.slice(1).map((src, position) => <button key={position} onClick={() => setIndex(position + 1)} aria-label={t('عرض صورة المشروع ', 'View project image ') + (position + 2)}>
+      {images.slice(1).map((src, position) => <button key={position} onClick={() => setIndex(position + 1)} aria-label={t('work.projectGallery.viewProjectImage') + (position + 2)}>
         <img src={src} alt={alt(position + 1)} width={900} height={600} loading="lazy" />
         {captions?.[position + 1]?.caption && <span className="project-caption">{captions[position + 1].caption}</span>}
       </button>)}
     </div>}
-    <dialog ref={dialog} className="lightbox" aria-label={t('معرض صور المشروع', 'Project image gallery')} onCancel={() => setIndex(-1)} onClick={event => {
+    <dialog ref={dialog} className="lightbox" aria-label={t('work.projectGallery.projectImageGallery')} onCancel={() => setIndex(-1)} onClick={event => {
       if (event.target === event.currentTarget)
         setIndex(-1);
     }} onKeyDown={event => {
@@ -54,17 +54,17 @@ export function ProjectGallery({ images, title, captions }: {
         move(-1);
       }
     }}>
-      <button autoFocus className="lightbox-close" onClick={() => setIndex(-1)} aria-label={t('إغلاق المعرض', 'Close gallery')}>
+      <button autoFocus className="lightbox-close" onClick={() => setIndex(-1)} aria-label={t('work.projectGallery.closeGallery')}>
         <X />
       </button>
       {open && <img src={images[index]} alt={alt(index)} />}
       {open && captions?.[index]?.caption && <p className="lightbox-caption">{captions[index].caption}</p>}
       <span className="lightbox-count" aria-live="polite">{index + 1} / {images.length}</span>
       {images.length > 1 && <>
-        <button className="lightbox-prev" onClick={() => move(-1)} aria-label={t('الصورة السابقة', 'Previous image')}>
+        <button className="lightbox-prev" onClick={() => move(-1)} aria-label={t('work.projectGallery.previousImage')}>
           <ChevronLeft />
         </button>
-        <button className="lightbox-next" onClick={() => move(1)} aria-label={t('الصورة التالية', 'Next image')}>
+        <button className="lightbox-next" onClick={() => move(1)} aria-label={t('work.projectGallery.nextImage')}>
           <ChevronRight />
         </button>
       </>}

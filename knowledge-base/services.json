@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "note": "اسم كل خدمة ووصفها وقدراتها وما تستلمه تُقرأ تلقائيًا من content/catalog/services.ts. هنا الكلمات المفتاحية وأسئلة إضافية خاصة بكل خدمة.",
+  "services": {
+    "websites": {
+      "keywords": {
+        "ar": ["موقع", "مواقع", "موقع الكتروني", "موقع تعريفي", "صفحه هبوط", "ويب", "تطبيق ويب", "منصه ويب", "جوله افتراضيه", "ثلاثي الابعاد"],
+        "en": ["website", "websites", "site", "web", "web app", "web application", "landing page", "webpage", "3d", "virtual tour"]
+      },
+      "entries": [
+        {
+          "id": "website-vs-webapp",
+          "category": "services",
+          "question": {"ar": "ما الفرق بين الموقع الإلكتروني وتطبيق الويب؟", "en": "What is the difference between a website and a web app?"},
+          "variants": {
+            "ar": ["الفرق بين الموقع والتطبيق", "موقع ولا تطبيق ويب", "هل احتاج موقع او تطبيق ويب", "ايش الفرق بين الموقع وتطبيق الويب", "تطبيق الويب ما هو"],
+            "en": ["website or web app", "difference between website and web application", "do i need a website or a web app", "what is a web app"]
+          },
+          "keywords": {"ar": ["الفرق", "تطبيق ويب"], "en": ["difference", "web app"]},
+          "answer": {
+            "ar": "الموقع الإلكتروني يركّز على التعريف بنشاطك وعرض خدماتك وأعمالك وتسهيل وصول العميل إلى الطلب أو التواصل. أما تطبيق الويب فيعمل داخل المتصفح لكنه يقدّم وظائف تفاعلية لمستخدمين، مثل الحسابات والبيانات والصلاحيات ولوحات المتابعة. نقدّم الاثنين ضمن خدمة «تطوير المواقع وتطبيقات الويب»، والأنظمة الداخلية الأكبر ضمن خدمة «تطوير الأنظمة ولوحات التحكم». إذا لم تكن متأكدًا، اختر «أحتاج المساعدة في الاختيار» في نموذج الطلب.",
+            "en": "A website introduces your business, presents your services and work, and leads visitors to request or contact you. A web app runs in the browser but provides interactive features for users, such as accounts, data, permissions and dashboards. We offer both under “Web Development”, and larger internal systems under “Systems & dashboards”. If you're unsure, choose “Help me choose” in the request form."
+          },
+          "links": [{"href": "/services/websites", "label": {"ar": "تطوير المواقع", "en": "Web development"}}, {"href": "/project-builder?service=help", "label": {"ar": "ساعدني في الاختيار", "en": "Help me choose"}}]
+        },
+        {
+          "id": "website-bilingual",
+          "category": "services",
+          "question": {"ar": "هل يكون الموقع بالعربية والإنجليزية؟", "en": "Can the website be in Arabic and English?"},
+          "variants": {
+            "ar": ["موقع بلغتين", "دعم اللغة الانجليزية", "هل تدعمون العربي والانجليزي", "موقع ثنائي اللغة"],
+            "en": ["bilingual website", "arabic and english", "multi language website", "two languages"]
+          },
+          "keywords": {"ar": ["لغتين", "انجليزي", "عربي"], "en": ["bilingual", "arabic", "english", "language"]},
+          "answer": {
+            "ar": "نعم، دعم العربية والإنجليزية من قدرات خدمة تطوير المواقع، ويُسلَّم الموقع منشورًا باللغتين على النطاق والاستضافة المتفق عليهما.",
+            "en": "Yes. Arabic and English support is part of our web development service, and the site is delivered live in both languages on the agreed domain and hosting."
+          },
+          "links": [{"href": "/services/websites", "label": {"ar": "تطوير المواقع", "en": "Web development"}}]
+        },
+        {
+          "id": "website-3d",
+          "category": "services",
+          "question": {"ar": "هل تصممون مواقع بمجسمات ثلاثية الأبعاد أو جولات افتراضية؟", "en": "Do you build websites with 3D models or virtual tours?"},
+          "variants": {
+            "ar": ["مجسمات ثلاثية الابعاد", "جوله افتراضيه", "موقع تفاعلي 3d", "عرض المنتج ثلاثي الابعاد"],
+            "en": ["3d website", "virtual tour", "3d product viewer", "interactive 3d"]
+          },
+          "keywords": {"ar": ["ثلاثي", "مجسم", "جوله"], "en": ["3d", "tour", "model"]},
+          "answer": {
+            "ar": "نعم، من قدرات خدمة المواقع: مجسمات ثلاثية الأبعاد قابلة للتخصيص وجولات افتراضية وتجارب تقود الزائر إلى طلب واضح. تُضاف هذه التجارب بحسب نطاق المشروع وليست افتراضية في كل موقع. يمكنك تجربة نماذج مثل «أبعاد العقارية».",
+            "en": "Yes. Our website capabilities include customisable 3D models, virtual tours and experiences that lead visitors to a clear request. These are added according to the project scope, not by default. You can try concepts such as “Abaad Real Estate”."
+          },
+          "links": [{"href": "/demos/abaad-real-estate", "label": {"ar": "جرّب أبعاد العقارية", "en": "Try Abaad Real Estate"}}]
+        },
+        {
+          "id": "domain-hosting",
+          "category": "services",
+          "question": {"ar": "هل تقدمون الاستضافة والدومين؟", "en": "Do you provide hosting and a domain?"},
+          "variants": {
+            "ar": ["الاستضافه", "الدومين", "النطاق", "حجز دومين", "سيرفر", "من يملك الاستضافه"],
+            "en": ["hosting", "domain", "server", "domain name", "who owns the hosting"]
+          },
+          "keywords": {"ar": ["استضافه", "دومين", "نطاق", "سيرفر"], "en": ["hosting", "domain", "server"]},
+          "answer": {
+            "ar": "يُتفق قبل البدء على النطاق (الدومين) والاستضافة والخدمات الخارجية: رسومها، ومن يملك حساباتها، ومكان الاستضافة والنسخ الاحتياطي. ويُنشر الموقع على النطاق والاستضافة المتفق عليهما.",
+            "en": "Before we start, we agree on the domain, hosting and third-party services: their fees, who owns the accounts, and where hosting and backups live. The site is then published on the agreed domain and hosting."
+          },
+          "links": [{"href": "/services/websites", "label": {"ar": "تطوير المواقع", "en": "Web development"}}]
+        },
+        {
+          "id": "content-preparation",
+          "category": "process",
+          "question": {"ar": "من يجهز النصوص والصور للموقع؟", "en": "Who prepares the website content and images?"},
+          "variants": {
+            "ar": ["المحتوى من عليكم", "تكتبون المحتوى", "الصور من وين", "تجهيز المحتوى"],
+            "en": ["who writes the content", "do you provide images", "content preparation", "copywriting"]
+          },
+          "keywords": {"ar": ["محتوى", "نصوص", "صور"], "en": ["content", "images", "copy"]},
+          "answer": {
+            "ar": "يُتفق قبل البدء على من يجهّز النصوص والصور، وعدد جولات المراجعة. وفي خدمة التصميم تُحدد الخطوط والصور المرخصة ومن يتحمل رسومها.",
+            "en": "Before we start, we agree on who prepares the text and images and how many review rounds are included. In design work, licensed fonts and images and who pays for them are also agreed."
+          }
+        }
+      ]
+    },
+    "mobile-apps": {
+      "keywords": {
+        "ar": ["تطبيق", "تطبيقات", "جوال", "موبايل", "اندرويد", "ايفون", "ابل", "ايوس", "تطبيق حجز"],
+        "en": ["app", "apps", "mobile", "mobile app", "android", "ios", "iphone", "application", "booking app"]
+      },
+      "entries": [
+        {
+          "id": "app-store-publishing",
+          "category": "services",
+          "question": {"ar": "هل تنشرون التطبيق على متجر جوجل بلاي وآب ستور؟", "en": "Do you publish the app on Google Play and the App Store?"},
+          "variants": {
+            "ar": ["نشر التطبيق", "رفع التطبيق على المتجر", "ابل ستور", "قوقل بلاي", "حساب المطور"],
+            "en": ["publish my app", "app store", "google play", "developer account", "upload to store"]
+          },
+          "keywords": {"ar": ["نشر", "متجر التطبيقات", "ابل ستور", "قوقل بلاي"], "en": ["publish", "app store", "play store"]},
+          "answer": {
+            "ar": "نسلّم التطبيق للمنصات المتفق عليها (Android أو iOS أو كلاهما) مع ملفات المشروع وإرشادات النشر في المتاجر. يُتفق مسبقًا على حسابات متاجر التطبيقات ورسومها ومن يملكها، ومراجعة المتاجر للتطبيق خارج تحكمنا وقد تؤثر في موعد الإطلاق.",
+            "en": "We deliver the app for the agreed platforms (Android, iOS or both) with the project files and store publishing guidance. App store accounts, fees and ownership are agreed in advance, and store review is outside our control and may affect the launch date."
+          },
+          "links": [{"href": "/services/mobile-apps", "label": {"ar": "تطبيقات الجوال", "en": "Mobile apps"}}]
+        }
+      ]
+    },
+    "ecommerce": {
+      "keywords": {
+        "ar": ["متجر", "متاجر", "متجر الكتروني", "تجاره الكترونيه", "التجاره الالكترونيه", "بيع اونلاين", "سله المشتريات", "بوابه دفع", "شحن"],
+        "en": ["store", "online store", "shop", "ecommerce", "e-commerce", "sell online", "cart", "checkout", "payment gateway"]
+      },
+      "entries": [
+        {
+          "id": "payment-shipping",
+          "category": "services",
+          "question": {"ar": "هل تربطون المتجر ببوابات الدفع والشحن؟", "en": "Do you connect the store to payment and shipping providers?"},
+          "variants": {
+            "ar": ["ربط الدفع", "بوابة دفع", "مدى وفيزا", "ربط شركات الشحن", "الدفع الالكتروني في المتجر"],
+            "en": ["payment integration", "payment gateway", "shipping integration", "online payments", "connect shipping"]
+          },
+          "keywords": {"ar": ["دفع", "شحن", "بوابه"], "en": ["payment", "shipping", "gateway"]},
+          "answer": {
+            "ar": "نعم، نربط وسائل الدفع والشحن المختارة بحسب ما يتيحه مزودوها. حسابات مزودي الدفع والشحن ورسومهم وشروطهم تكون باسم صاحب المتجر ويُتفق عليها قبل البدء، وتُراجع المتطلبات النظامية للنشاط التجاري معه قبل الإطلاق.",
+            "en": "Yes. We connect the chosen payment and shipping methods as their providers allow. The provider accounts, fees and terms belong to the store owner and are agreed before we start, and regulatory requirements for the business are reviewed with the owner before launch."
+          },
+          "links": [{"href": "/services/ecommerce", "label": {"ar": "المتاجر الإلكترونية", "en": "Online stores"}}]
+        }
+      ]
+    },
+    "business-systems": {
+      "keywords": {
+        "ar": ["نظام", "انظمه", "لوحه تحكم", "داشبورد", "نظام اداري", "مخزون", "محاسبه", "فواتير", "فوتره", "مبيعات", "صلاحيات", "تقارير", "erp", "crm"],
+        "en": ["system", "systems", "dashboard", "admin panel", "management system", "inventory", "accounting", "invoicing", "erp", "crm", "reports"]
+      },
+      "entries": [
+        {
+          "id": "data-migration-training",
+          "category": "services",
+          "question": {"ar": "هل تنقلون البيانات من النظام القديم وتدربون الموظفين؟", "en": "Do you migrate data from the old system and train staff?"},
+          "variants": {
+            "ar": ["نقل البيانات", "ترحيل البيانات", "تدريب الموظفين", "ربط النظام القديم", "ربط الانظمه"],
+            "en": ["data migration", "move my data", "staff training", "integrate existing systems", "user training"]
+          },
+          "keywords": {"ar": ["نقل", "بيانات", "تدريب", "ربط"], "en": ["migration", "data", "training", "integration"]},
+          "answer": {
+            "ar": "في الأنظمة نسلّم الوحدات والصلاحيات المتفق عليها، مع نقل أولي للبيانات إن شمله النطاق، وتدريب المستخدمين ووثيقة تشغيل. ويُتفق مسبقًا على الأنظمة القائمة التي يلزم الربط بها وتوفر وسائل ربطها، وعلى مكان الاستضافة والنسخ الاحتياطي وملكية البيانات.",
+            "en": "For systems we deliver the agreed modules and permissions, an initial data migration if it is in scope, user training and an operating guide. The existing systems to integrate (and whether they can be integrated), hosting, backups and data ownership are agreed in advance."
+          },
+          "links": [{"href": "/services/business-systems", "label": {"ar": "الأنظمة ولوحات التحكم", "en": "Systems & dashboards"}}]
+        }
+      ]
+    },
+    "design": {
+      "keywords": {
+        "ar": ["تصميم", "واجهات", "ui", "ux", "تجربه المستخدم", "هويه بصريه", "شعار", "لوقو", "براند", "فيجما", "نموذج تفاعلي"],
+        "en": ["design", "ui", "ux", "ui/ux", "user experience", "branding", "brand identity", "logo", "figma", "prototype"]
+      },
+      "entries": [
+        {
+          "id": "branding-logo",
+          "category": "services",
+          "question": {"ar": "هل تصممون شعارًا وهوية بصرية؟", "en": "Do you design logos and brand identities?"},
+          "variants": {
+            "ar": ["تصميم شعار", "تصميم لوقو", "هويه تجاريه", "دليل الهويه", "براندنج"],
+            "en": ["logo design", "brand identity", "branding", "brand guidelines", "visual identity"]
+          },
+          "keywords": {"ar": ["شعار", "لوقو", "هويه"], "en": ["logo", "identity", "branding"]},
+          "answer": {
+            "ar": "نعم، ضمن خدمة «تصميم UI/UX والهوية البصرية» نصمّم الهوية البصرية ودليل استخدامها بحسب النطاق، إلى جانب رحلات المستخدم والواجهات ونموذج تفاعلي قابل للمراجعة. يُتفق مسبقًا على عدد المفاهيم الأولية وجولات المراجعة، والتطوير البرمجي ليس ضمن التصميم ما لم يُتفق عليه.",
+            "en": "Yes. Under “UI/UX & brand design” we design visual identities and their guidelines according to scope, along with user journeys, interfaces and a reviewable interactive prototype. The number of initial concepts and review rounds is agreed upfront, and development is not part of design unless agreed."
+          },
+          "links": [{"href": "/services/design", "label": {"ar": "التصميم والهوية", "en": "Design & identity"}}]
+        }
+      ]
+    },
+    "automation-ai": {
+      "keywords": {
+        "ar": ["ذكاء اصطناعي", "اتمته", "اتمتة", "شات بوت", "روبوت محادثه", "مساعد ذكي", "وكيل ذكي", "سير عمل", "قاعده معرفه"],
+        "en": ["ai", "artificial intelligence", "automation", "chatbot", "bot", "assistant", "agent", "workflow", "knowledge base", "gpt"]
+      },
+      "entries": [
+        {
+          "id": "ai-chatbot",
+          "category": "services",
+          "question": {"ar": "هل تطورون مساعدًا ذكيًا أو شات بوت لشركتي؟", "en": "Can you build an AI assistant or chatbot for my business?"},
+          "variants": {
+            "ar": ["ابغى شات بوت", "روبوت خدمة عملاء", "مساعد ذكي للشركه", "بوت واتساب", "اتمتة خدمة العملاء"],
+            "en": ["build a chatbot", "customer service bot", "ai assistant for my company", "automate customer support"]
+          },
+          "keywords": {"ar": ["شات", "بوت", "مساعد", "خدمه عملاء"], "en": ["chatbot", "bot", "assistant", "support"]},
+          "answer": {
+            "ar": "نعم، ضمن خدمة «الأتمتة والذكاء الاصطناعي» نطوّر مساعدين يعملون بقاعدة معرفة من المحتوى الذي توفره المنشأة، مع سجل للعمليات وطريقة لتحويل الحالات إلى موظف ومراجعة بشرية للخطوات الحساسة. يُتفق مسبقًا على حدود ما يجيب عنه المساعد، والبيانات المسموح بمعالجتها، ورسوم نماذج الذكاء الاصطناعي ومن يتحملها.",
+            "en": "Yes. Under “Automation & AI” we build assistants that use a knowledge base of content your organisation provides, with an activity log, handoff to a staff member and human review for sensitive steps. What the assistant may answer, which data it may process, and AI model fees (and who pays them) are agreed upfront."
+          },
+          "links": [{"href": "/services/automation-ai", "label": {"ar": "الأتمتة والذكاء الاصطناعي", "en": "Automation & AI"}}]
+        }
+      ]
+    },
+    "social-media": {
+      "keywords": {
+        "ar": ["تسويق", "سوشيال ميديا", "تواصل اجتماعي", "انستقرام", "تيك توك", "سناب", "محتوى", "حملات", "اعلانات", "مؤثرين", "اداره حسابات"],
+        "en": ["marketing", "social media", "instagram", "tiktok", "snapchat", "content", "campaigns", "ads", "influencers", "manage accounts"]
+      },
+      "entries": [
+        {
+          "id": "marketing-guarantee",
+          "category": "services",
+          "question": {"ar": "هل تضمنون زيادة المتابعين أو المبيعات؟", "en": "Do you guarantee more followers or sales?"},
+          "variants": {
+            "ar": ["ضمان المتابعين", "كم متابع تجيبون", "تضمنون المبيعات", "نتائج مضمونه", "زيادة المتابعين"],
+            "en": ["guaranteed followers", "guarantee sales", "how many followers", "guaranteed results"]
+          },
+          "keywords": {"ar": ["ضمان", "متابعين", "مبيعات"], "en": ["guarantee", "followers", "sales"]},
+          "answer": {
+            "ar": "لا نعد بأعداد متابعين أو مبيعات. نتفق معك على القنوات المشمولة وعدد المنشورات وطريقة اعتمادها، ومؤشرات القياس وطريقة مراجعتها، ونقدّم تقريرًا دوريًا بالمؤشرات التي تتيحها المنصات. ميزانية الإعلانات المدفوعة، إن وُجدت، يُتفق عليها مستقلة.",
+            "en": "We don't promise follower counts or sales. We agree with you on the channels covered, the number of posts and how they're approved, plus the metrics and how they're reviewed, and we provide periodic reports with the metrics the platforms make available. Any paid ad budget is agreed separately."
+          },
+          "links": [{"href": "/services/social-media", "label": {"ar": "التسويق والتواصل الاجتماعي", "en": "Marketing & social media"}}]
+        }
+      ]
+    },
+    "store-operations": {
+      "keywords": {
+        "ar": ["اداره متجر", "تشغيل متجر", "اداره المتاجر", "نون", "امازون", "سله", "زد", "ترينديول", "شي ان", "منصات البيع", "طلبات المنصات"],
+        "en": ["store operations", "manage my store", "run my store", "noon", "amazon", "salla", "zid", "trendyol", "shein", "marketplace"]
+      },
+      "entries": [
+        {
+          "id": "store-platforms",
+          "category": "services",
+          "question": {"ar": "ما المنصات التي تديرون عليها المتاجر؟", "en": "Which platforms do you manage stores on?"},
+          "variants": {
+            "ar": ["تديرون متجري في نون", "اداره متجر سله", "متجر زد", "البيع في امازون", "هل تشتغلون على سله وزد"],
+            "en": ["manage my noon store", "salla store management", "zid store", "selling on amazon", "which marketplaces"]
+          },
+          "keywords": {"ar": ["منصات", "نون", "امازون", "سله", "زد"], "en": ["platforms", "noon", "amazon", "salla", "zid"]},
+          "answer": {
+            "ar": "ضمن خدمة «تشغيل وإدارة المتاجر الإلكترونية» نتابع الطلبات والمخزون والأداء على منصات مثل: {{platformsList}}. {{platformDisclaimer}} يُتفق مسبقًا على المنصات المشمولة وساعات المتابعة والصلاحيات الممنوحة على الحسابات، ورسوم المنصات والشحن ومن يتحملها.",
+            "en": "Under “Store operations” we follow orders, inventory and performance on platforms such as: {{platformsList}}. {{platformDisclaimer}} The platforms covered, monitoring hours, account permissions, and platform and shipping fees are agreed upfront."
+          },
+          "links": [{"href": "/services/store-operations", "label": {"ar": "تشغيل المتاجر", "en": "Store operations"}}]
+        }
+      ]
+    }
+  }
+}

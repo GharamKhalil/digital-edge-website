@@ -12,38 +12,38 @@ export function SupportDemo() {
     {sent ? <div className="demo-success">
       <CheckCircle2 size={42} />
       <h3>
-        {t('طلب دعم تجريبي', 'Demo support request')}
+        {t('demos.supportDemo.demoSupportRequest')}
       </h3>
       <p>
-        {t('استقبال ← مراجعة ← معالجة ← تأكيد الحل', 'Intake → review → resolution → confirmation')}
+        {t('demos.supportDemo.intakeReviewResolutionConfirmation')}
       </p>
       <p>
-        {t('هذه تجربة محلية؛ لم يُرسل طلب دعم فعلي.', 'Local demo only. No actual support ticket was sent.')}
+        {t('demos.supportDemo.localDemoOnlyActual')}
       </p>
       <button className="btn" onClick={() => setSent(false)}>
-        {t('رجوع', 'Back')}
+        {t('common.back')}
       </button>
     </div> : <form className="form-stack" onSubmit={e => {
       e.preventDefault(); if (message.trim())
         setSent(true);
     }}>
       <label>
-        {t('وصف المشكلة', 'Describe the issue')}
+        {t('demos.supportDemo.describeIssue')}
         <textarea required maxLength={600} value={message} onChange={e => setMessage(e.target.value)} />
       </label>
       <label>
-        {t('الأولوية', 'Priority')}
+        {t('demos.supportDemo.priority')}
         <select value={priority} onChange={e => setPriority(e.target.value)}>
           <option value="normal">
-            {t('عادية', 'Normal')}
+            {t('demos.supportDemo.normal')}
           </option>
           <option value="high">
-            {t('مرتفعة', 'High')}
+            {t('demos.supportDemo.high')}
           </option>
         </select>
       </label>
       <button className="btn" disabled={!message.trim()}>
-        {t('جرّب تقديم طلب', 'Try submitting a request')}
+        {t('demos.supportDemo.trySubmittingRequest')}
       </button>
     </form>}
   </div>;

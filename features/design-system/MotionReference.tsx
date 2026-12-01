@@ -14,8 +14,8 @@ export function MotionReference() {
   const [route, setRoute] = useState(0);
   const services = serviceCatalog.map(service => service.shortName[lang]);
   return <section className="dsr-section" aria-labelledby="dsr-motion" id="motion">
-    <h2 id="dsr-motion" className="ds-h3">{t('الحركة (GSAP)', 'Motion (GSAP)')}</h2>
-    <p className="ds-muted">{t('العربية تتحرك بالأسطر أو الكلمات الكاملة فقط. لا شيء يُخفى قبل التحميل أو دون JavaScript. التحرير في animations/motion-tokens.ts.', 'Arabic moves by whole lines or words only. Nothing is hidden before hydration or without JavaScript. Edit values in animations/motion-tokens.ts.')}</p>
+    <h2 id="dsr-motion" className="ds-h3">{t('designSystem.motionReference.motionGsap')}</h2>
+    <p className="ds-muted">{t('designSystem.motionReference.arabicMovesWholeLines')}</p>
     <div className="dsr-table-wrap"><table className="dsr-table" dir="ltr">
       <tbody>
         {Object.entries(motionTokens.duration).map(([name, value]) => <tr key={name}><td><code>duration.{name}</code></td><td>{Math.round(value * 1000)}ms</td></tr>)}
@@ -25,36 +25,36 @@ export function MotionReference() {
       </tbody>
     </table></div>
 
-    <div className="dsr-row"><Button variant="secondary" icon={<RotateCcw size={16} aria-hidden="true" />} onClick={() => setReplay(count => count + 1)}>{t('إعادة تشغيل العروض', 'Replay demos')}</Button></div>
+    <div className="dsr-row"><Button variant="secondary" icon={<RotateCcw size={16} aria-hidden="true" />} onClick={() => setReplay(count => count + 1)}>{t('designSystem.motionReference.replayDemos')}</Button></div>
 
     <div key={replay} className="dsr-motion" data-testid="motion-demos">
       <div>
         <p className="ds-eyebrow">TextReveal · lines</p>
-        <TextReveal as="p" className="ds-h2" trigger="mount" text={t('نبني مستقبل أعمالك رقميًا.', 'We engineer your digital future.')} />
+        <TextReveal as="p" className="ds-h2" trigger="mount" text={t('designSystem.motionReference.engineerDigitalFuture')} />
         <p className="ds-eyebrow">TextReveal · words</p>
-        <TextReveal as="p" className="ds-body" split="words" trigger="mount" text={t('نصمم ونطور ونشغّل حلولًا رقمية للمصانع والمتاجر والشركات والمنشآت الخدمية.', 'We design, build and run digital solutions for factories, stores, companies and service organisations.')} />
+        <TextReveal as="p" className="ds-body" split="words" trigger="mount" text={t('designSystem.motionReference.designBuildRunDigital')} />
       </div>
       <div>
         <p className="ds-eyebrow">RotatingText</p>
-        <p className="ds-h3">{t('نبني لك', 'We build')} <RotatingText items={services} srLabel={services.join(t('، ', ', '))} pauseLabel={t('إيقاف الحركة', 'Pause animation')} playLabel={t('تشغيل الحركة', 'Play animation')} /></p>
+        <p className="ds-h3">{t('designSystem.motionReference.build')} <RotatingText items={services} srLabel={services.join(t('designSystem.motionReference.text'))} pauseLabel={t('designSystem.motionReference.pauseAnimation')} playLabel={t('designSystem.motionReference.playAnimation')} /></p>
       </div>
       <div>
         <p className="ds-eyebrow">MagneticButton · PageTransition</p>
         <div className="dsr-row">
-          <MagneticButton><Button>{t('ابدأ مشروعك', 'Start a project')}</Button></MagneticButton>
-          <Button variant="secondary" onClick={() => setRoute(value => value + 1)}>{t('محاكاة تغيير الصفحة', 'Simulate a route change')}</Button>
+          <MagneticButton><Button>{t('common.startProject')}</Button></MagneticButton>
+          <Button variant="secondary" onClick={() => setRoute(value => value + 1)}>{t('designSystem.motionReference.simulateRouteChange')}</Button>
         </div>
-        <PageTransition routeKey={String(route)}><Card title={t('صفحة رقم ', 'Page #') + (route + 1)}><p className="ds-muted">{t('يظهر المحتوى بانزلاق قصير بعد التنقل داخل الموقع فقط.', 'Content slides in only after in-site navigation.')}</p></Card></PageTransition>
+        <PageTransition routeKey={String(route)}><Card title={t('designSystem.motionReference.page') + (route + 1)}><p className="ds-muted">{t('designSystem.motionReference.contentSlidesOnlyAfter')}</p></Card></PageTransition>
       </div>
       <div>
         <p className="ds-eyebrow">ScrollReveal · Stagger</p>
-        <ScrollReveal><Card title={t('كشف عند التمرير', 'Reveal on scroll')}><p className="ds-muted">{t('يُكشف مرة واحدة عند الوصول إليه.', 'Revealed once when reached.')}</p></Card></ScrollReveal>
-        <Stagger className="dsr-grid">{[1, 2, 3].map(n => <Card key={n} title={t('عنصر ', 'Item ') + n} />)}</Stagger>
+        <ScrollReveal><Card title={t('designSystem.motionReference.revealScroll')}><p className="ds-muted">{t('designSystem.motionReference.revealedOnceWhenReached')}</p></Card></ScrollReveal>
+        <Stagger className="dsr-grid">{[1, 2, 3].map(n => <Card key={n} title={t('designSystem.motionReference.item') + n} />)}</Stagger>
       </div>
       <div>
         <p className="ds-eyebrow">ImageReveal · Parallax</p>
-        <ImageReveal><img src="/assets/systems.webp" alt={t('مثال لوحة نظام', 'Example system dashboard')} width={1600} height={1000} loading="lazy" /></ImageReveal>
-        <Parallax><p className="ds-muted">{t('هذا السطر يتحرك ببطء مع التمرير على الكمبيوتر فقط.', 'This line drifts with scrolling on desktop only.')}</p></Parallax>
+        <ImageReveal><img src="/assets/systems.webp" alt={t('designSystem.motionReference.exampleSystemDashboard')} width={1600} height={1000} loading="lazy" /></ImageReveal>
+        <Parallax><p className="ds-muted">{t('designSystem.motionReference.lineDriftsScrollingDesktop')}</p></Parallax>
       </div>
     </div>
   </section>;

@@ -61,3 +61,50 @@ export function bilingualProblems(value, where = '') {
   visit(value, where);
   return problems;
 }
+
+// ---- ملفات الترجمة (إطلاق 2026-12): نصوص الواجهة في locales/ar.json وlocales/en.json ----
+
+/** مفاتيح نسخة اللغة المعكوسة عمدًا (زر التبديل يُكتب بلغة الوجهة). */
+const TARGET_LANGUAGE_KEYS = new Set(['site.header.switchLanguage', 'site.header.languageShort']);
+
+/** كل الأوراق النصية مع مساراتها، مثل contact.page.nextSteps[0]. */
+export function localeLeaves(node, prefix = '') {
+  if (typeof node === 'string') return [[prefix, node]];
+  if (Array.isArray(node)) return node.flatMap((item, index) => localeLeaves(item, `${prefix}[${index}]`));
+  if (node && typeof node === 'object') return Object.entries(node).flatMap(([key, value]) => localeLeaves(value, prefix ? `${prefix}.${key}` : key));
+  return [[prefix, node]];
+}
+
+const placeholders = text => [...String(text).matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort().join(',');
+
+/** يقارن ملفي الترجمة: المفاتيح نفسها، العناصر النائبة نفسها، لا نص فارغ، وكل لغة بخطها. */
+export function localeProblems(ar, en) {
+  const problems = [];
+  const arabic = new Map(localeLeaves(ar)), english = new Map(localeLeaves(en));
+  for (const key of arabic.keys()) if (!english.has(key)) problems.push('en.json is missing ' + key);
+  for (const key of english.keys()) if (!arabic.has(key)) problems.push('ar.json is missing ' + key);
+  for (const [key, arText] of arabic) {
+    const enText = english.get(key);
+    if (typeof arText !== 'string' || typeof enText !== 'string') { if (english.has(key)) problems.push(key + ': non-text value'); continue; }
+    if (!arText.trim() || !enText.trim()) { problems.push(key + ': empty'); continue; }
+    if (placeholders(arText) !== placeholders(enText)) problems.push(key + ': placeholders differ ({' + placeholders(arText) + '} vs {' + placeholders(enText) + '})');
+    if (TARGET_LANGUAGE_KEYS.has(key)) continue;
+    for (const problem of pairProblems({ar: arText, en: enText})) problems.push(key + ': ' + problem);
+  }
+  return problems;
+}
+
+/** المفاتيح المستخدمة في الكود بصيغة t('section.key'). */
+/** يحذف التعليقات قبل الفحص (أمثلة الاستخدام في التعليقات ليست نصوصًا معروضة). */
+export function stripComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
+}
+
+export function messageKeysUsed(source) {
+  return [...stripComments(source).matchAll(/\bt\(\s*['"]([a-zA-Z][\w-]*(?:\.[\w-]+)+)['"]/g)].map(match => match[1]);
+}
+
+/** نصوص مكتوبة داخل المكونات بدل ملفات الترجمة: t('عربي','English') أو pick('عربي','English'). */
+export function inlinePairs(source) {
+  return [...source.matchAll(/\b(?:t|pick)\(\s*(['"`])[^'"`]*\1\s*,\s*(['"`])[^'"`]*\2\s*\)/g)].map(match => match[0].slice(0, 80));
+}

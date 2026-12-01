@@ -39,7 +39,7 @@ export default function ThemeToggle() {
     }
     catch { }
   }
-  return <button type="button" className="theme-toggle" onClick={toggle} aria-label={theme === 'dark' ? t('تفعيل الوضع الفاتح', 'Use light mode') : t('تفعيل الوضع الداكن', 'Use dark mode')} aria-pressed={theme === 'dark'}>
+  return <button type="button" className="theme-toggle" onClick={toggle} aria-label={theme === 'dark' ? t('site.themeToggle.useLightMode') : t('site.themeToggle.useDarkMode')} aria-pressed={theme === 'dark'}>
     <Sun className="theme-sun" size={19} />
     <Moon className="theme-moon" size={19} />
   </button>;

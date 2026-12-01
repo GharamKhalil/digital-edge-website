@@ -7,15 +7,15 @@ import { services, solutions } from '../../content/services';
 import { serviceSupport } from '../../content/catalog/services';
 import { useSite, PageHero, SectionHeading, Icon, Button, CTA } from '../../shared/site/Site';
 export function Services() {
-  const { t, lang, href } = useSite();
+  const { t, pick, lang, href } = useSite();
   return <>
-    <PageHero label={t('خدماتنا', 'OUR SERVICES')} title={t('خدمات رقمية تناسب مرحلة مشروعك', 'Digital services for your next step')} desc={t('نصمم ونطوّر ونشغّل بحسب احتياجك. كل خدمة تحدد بمخرجات ونطاق واضح؛ النماذج المعروضة للتوضيح وليست منتجات جاهزة.', 'Design, development and operations shaped around your needs. Every service has an agreed scope; demos illustrate possibilities and are not ready-made products.')} />
+    <PageHero label={t('services.page.services')} title={t('services.page.digitalServicesNextStep')} desc={t('services.page.designDevelopmentOperationsShaped')} />
     <div className="container section services-overview">
-      <nav className="service-category-nav" aria-label={t('فئات الخدمات', 'Service categories')}>
+      <nav className="service-category-nav" aria-label={t('services.page.serviceCategories')}>
         {serviceGroups.map(group => <a key={group.id} href={'#' + group.id}>
-          {t(group.ar, group.en)}
+          {pick(group.ar, group.en)}
         </a>)}
-        <a href="#support">{t(serviceSupport.name.ar, serviceSupport.name.en)}</a>
+        <a href="#support">{pick(serviceSupport.name.ar, serviceSupport.name.en)}</a>
       </nav>
       <div>
         {serviceGroups.map(group => <section className="service-group" id={group.id} key={group.id}>
@@ -23,25 +23,25 @@ export function Services() {
             <Icon name={group.icon} size={28} />
             <div>
               <h2>
-                {t(group.ar, group.en)}
+                {pick(group.ar, group.en)}
               </h2>
               <p>
-                {t(group.desc, group.descEn)}
+                {pick(group.desc, group.descEn)}
               </p>
             </div>
           </div>
           {services.filter(service => group.services.includes(service.slug)).map(service => <article className="service-offering" key={service.slug}>
             <div>
               <h3>
-                {t(service.ar, service.en)}
+                {pick(service.ar, service.en)}
               </h3>
               <p>
-                {t(service.description, service.descriptionEn)}
+                {pick(service.description, service.descriptionEn)}
               </p>
             </div>
             <div>
               <h4>
-                {t('المخرجات ونطاق الخدمة', 'Deliverables & coverage')}
+                {t('services.page.deliverablesCoverage')}
               </h4>
               <ul>
                 {(lang === 'ar' ? service.features : service.featuresEn).map(feature => <li key={feature}>
@@ -51,10 +51,10 @@ export function Services() {
               </ul>
               <div className="service-offering-actions">
                 <Button to={'/services/' + service.slug} secondary>
-                  {t('التفاصيل', 'Details')}
+                  {t('services.page.details')}
                 </Button>
                 <Button to={'/demos/' + service.demo} secondary>
-                  {t('جرّب نموذجًا', 'Try a concept')}
+                  {t('services.page.tryConcept')}
                 </Button>
               </div>
             </div>
@@ -65,12 +65,12 @@ export function Services() {
           <div className="service-group-heading">
             <Icon name={serviceSupport.icon} size={28} />
             <div>
-              <h2>{t(serviceSupport.name.ar, serviceSupport.name.en)}</h2>
-              <p>{t(serviceSupport.summary.ar, serviceSupport.summary.en)}</p>
+              <h2>{pick(serviceSupport.name.ar, serviceSupport.name.en)}</h2>
+              <p>{pick(serviceSupport.summary.ar, serviceSupport.summary.en)}</p>
             </div>
           </div>
           <article className="service-offering">
-            <div><h3>{t(serviceSupport.heading.ar, serviceSupport.heading.en)}</h3></div>
+            <div><h3>{pick(serviceSupport.heading.ar, serviceSupport.heading.en)}</h3></div>
             <div><ul>{serviceSupport.features[lang].map(feature => <li key={feature}><Check size={16} />{feature}</li>)}</ul></div>
           </article>
         </section>
@@ -78,17 +78,17 @@ export function Services() {
     </div>
     <section className="section surface-section">
       <div className="container">
-        <SectionHeading label={t('حلول حسب النشاط', 'SOLUTIONS BY SECTOR')} title={t('نبني حول طريقة عملك', 'Built around how you work')} desc={t('نراجع الإجراءات والمستخدمين والتكاملات، ثم نحدد الوحدات المناسبة للنشاط.', 'We review workflows, users and integrations, then define the modules your business needs.')} />
+        <SectionHeading label={t('services.page.solutionsSector')} title={t('services.page.builtAroundHowWork')} desc={t('services.page.reviewWorkflowsUsersIntegrations')} />
         <div className="sector-links">
           {solutions.map(solution => <Link key={solution.slug} href={href('/solutions/' + solution.slug)}>
             <h3>
-              {t(solution.ar, solution.en)}
+              {pick(solution.ar, solution.en)}
             </h3>
             <p>
-              {t(solution.desc, solution.descEn)}
+              {pick(solution.desc, solution.descEn)}
             </p>
             <span>
-              {t('استكشف الحل ←', 'Explore solution →')}
+              {t('services.page.exploreSolution')}
             </span>
           </Link>)}
         </div>

@@ -9,21 +9,21 @@ export default function FeaturedWork({ projects }: {
   const { t } = useSite();
   const featured = projects.filter(project => project.featured && project.published && !project.archived);
   return <section className="container section home-featured">
-    <SectionHeading label={t('أعمال مختارة', 'SELECTED WORK')} title={t('تعرّف على ما يمكن بناؤه', 'Explore what we can build')} desc={t('تفاصيل واضحة لكل عمل، وتجربة تفاعلية حين تتوفر.', 'Clear context for each project, with an interactive demo where available.')} />
+    <SectionHeading label={t('home.featuredWork.selectedWork')} title={t('home.featuredWork.exploreWhatBuild')} desc={t('home.featuredWork.clearContextEachProject')} />
     {featured.length ? <FeaturedCarousel projects={featured}/> : <div className="empty-state">
       <h3>
-        {t('الأعمال المختارة ستظهر هنا', 'Selected work will appear here')}
+        {t('home.featuredWork.selectedWorkAppear')}
       </h3>
       <p>
-        {t('يمكنك استكشاف النماذج التوضيحية في مركز التجارب.', 'Explore illustrative concepts in the experience lab.')}
+        {t('home.featuredWork.exploreIllustrativeConceptsExperience')}
       </p>
       <Button to="/demos" secondary>
-        {t('مركز التجارب', 'Experience lab')}
+        {t('home.featuredWork.experienceLab')}
       </Button>
     </div>}
     <div className="section-action">
       <Button to="/work" secondary>
-        {t('جميع الأعمال', 'All our work')}
+        {t('home.featuredWork.work')}
       </Button>
     </div>
   </section>;

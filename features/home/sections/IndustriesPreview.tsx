@@ -12,10 +12,10 @@ export default function IndustriesPreview() {
     <div className="container">
       <div className="industries-head">
         <div>
-          <Eyebrow>{t('القطاعات التي نخدمها', 'Industries we serve')}</Eyebrow>
-          <h2 id="home-industries-title">{t('حلول تناسب طبيعة عملك', 'Solutions that fit how you work')}</h2>
+          <Eyebrow>{t('common.industriesServe')}</Eyebrow>
+          <h2 id="home-industries-title">{t('home.industriesPreview.solutionsFitHowWork')}</h2>
         </div>
-        <Button to="/industries" secondary>{t('كل القطاعات', 'All industries')}</Button>
+        <Button to="/industries" secondary>{t('home.industriesPreview.industries')}</Button>
       </div>
       <Stagger as="ul" className="industries-cards">
         {sectorCatalog.map(sector => <li key={sector.id}>
@@ -25,7 +25,7 @@ export default function IndustriesPreview() {
             <p>{sector.summary[lang]}</p>
             <ul className="industry-card-examples">{sector.examples[lang].map(example => <li key={example}>{example}</li>)}</ul>
             <span className="industry-card-link">
-              {t(servicesForSector(sector.id).length + ' خدمات تناسب القطاع', servicesForSector(sector.id).length + ' services that fit')}
+              {t('home.industriesPreview.servicesFit', {length: servicesForSector(sector.id).length})}
               <Arrow/>
             </span>
           </Link>

@@ -23,7 +23,7 @@ const SCROLL_DRIFT = 56;
 const ENTRANCE_PROPS = 'transform,opacity';
 
 export default function HomeHero() {
-  const {t, lang} = useSite();
+  const {t, pick, lang} = useSite();
   const root = useRef<HTMLElement>(null);
   // مؤشر واحد للنص والمشهد؛ لا مؤقت مستقل ولا حركة تُبقي عبارة سابقة ظاهرة.
   const [activeIndex, setActiveIndex] = useState(0);
@@ -122,7 +122,7 @@ export default function HomeHero() {
       <div className="hero-copy">
         <div className="hero-partner" data-hero-enter="">
           <span className="hero-partner__dot" aria-hidden="true"/>
-          <span>{t('شريكك في التحول الرقمي', 'Your partner in digital transformation')}</span>
+          <span>{t('home.hero.partnerDigitalTransformation')}</span>
         </div>
         <h1 id="home-hero-title" className="hero-title">
           {words.map((word, index) => <Fragment key={index}>{index > 0 && ' '}<span className="hero-word">{word}</span></Fragment>)}
@@ -133,7 +133,7 @@ export default function HomeHero() {
             <span className="motion-rotating__stack" aria-hidden="true">
               {heroSlides.map((item, index) => <span key={item.id} data-rotating-item="" data-active={index === activeIndex} data-service={item.id} className="motion-rotating__item">{item.text[lang]}</span>)}
             </span>
-            {canMove && <button type="button" className="motion-rotating__toggle" onClick={() => setPaused(value => !value)} aria-label={paused ? t('تشغيل تبديل الخدمات', 'Play the services') : t('إيقاف تبديل الخدمات', 'Pause the services')} aria-pressed={paused}>
+            {canMove && <button type="button" className="motion-rotating__toggle" onClick={() => setPaused(value => !value)} aria-label={paused ? t('home.hero.playServices') : t('home.hero.pauseServices')} aria-pressed={paused}>
               {paused ? <Play size={14} aria-hidden="true"/> : <Pause size={14} aria-hidden="true"/>}
             </button>}
           </span>
@@ -150,7 +150,7 @@ export default function HomeHero() {
             <div className="hero-screen">
               <div className="hero-screen-bar" aria-hidden="true"><i/><i/><i/><span>{slide.text[lang]}</span></div>
               <img key={slide.id} className="hero-slide-image" src={heroShowcase.screen} {...HERO_IMAGE_SIZE} fetchPriority={activeIndex === 0 ? "high" : "auto"} decoding="async"
-                alt={t('عرض ' + heroShowcase.name.ar, heroShowcase.name.en + ' showcase')}/>
+                alt={t('home.hero.showcase', {name: pick(heroShowcase.name.ar, heroShowcase.name.en)})}/>
             </div>
             {heroShowcase.details.map((src, index) => <div key={index} className={'hero-detail hero-detail--' + (index + 1)} aria-hidden="true">
               <div className="hero-detail-card"><img key={src} className="hero-slide-image" src={src} {...HERO_IMAGE_SIZE} alt="" loading="lazy" decoding="async"/></div>

@@ -5,7 +5,7 @@ export const brand = {
   // خلفية البداية وشفافية الطبقة الكحلية فوقها.
   heroBackground: '/assets/digital-studio-background.webp',
   heroOverlay: .82,
-  name: 'DIGITAL EDGE', nameAr: 'ديجيتال إيدج', descriptor: 'الحلول الرقمية والإبداعية',
+  name: 'DIGITAL EDGE', nameAr: 'ديجيتال إيدج', descriptor: 'الحلول الرقمية والإبداعية', descriptorEn: 'Digital & creative solutions',
   themes: {
     // accent-text: البرتقالي للنصوص الصغيرة (البرتقالي الأصلي لا يحقق 4.5:1 على الأبيض). on-accent: لون النص فوق البرتقالي.
     // border-strong: حدود عناصر النماذج (3:1 على الأقل). القيم مختبرة في scripts/design-tokens.test.mjs.

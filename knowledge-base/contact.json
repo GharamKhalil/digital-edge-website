@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "contact-channels",
+      "category": "contact",
+      "question": {"ar": "كيف يمكن التواصل مع الشركة؟", "en": "How can I contact you?"},
+      "variants": {
+        "ar": ["كيف اتواصل معكم", "طرق التواصل", "وسائل التواصل", "ابغى اكلمكم", "كيف اوصل لكم", "معلومات التواصل", "التواصل مع الفريق"],
+        "en": ["how to reach you", "contact details", "contact information", "get in touch", "talk to the team", "reach the team"]
+      },
+      "keywords": {"ar": ["تواصل", "اتصال", "فريق"], "en": ["contact", "reach", "team"]},
+      "answer": {
+        "ar": "يمكنك التواصل معنا عبر:\n• البريد الإلكتروني: {{email}}\n• الهاتف: {{phone}}\n• واتساب: {{whatsappNumber}}\n• صفحة «تواصل معنا» أو نموذج «ابدأ مشروعك»\n• أو تبويب «إرسال رسالة للفريق» داخل هذه النافذة.",
+        "en": "You can reach us through:\n• Email: {{email}}\n• Phone: {{phone}}\n• WhatsApp: {{whatsappNumber}}\n• The Contact page or the “Start a project” form\n• Or the “Send a message to the team” tab in this window."
+      },
+      "links": [{"href": "/contact", "label": {"ar": "تواصل معنا", "en": "Contact us"}}, {"href": "{{whatsapp}}", "label": {"ar": "واتساب", "en": "WhatsApp"}}]
+    },
+    {
+      "id": "whatsapp",
+      "category": "contact",
+      "question": {"ar": "ما رقم الواتساب؟", "en": "What is your WhatsApp number?"},
+      "variants": {
+        "ar": ["رقم الواتس", "واتساب", "واتس اب", "رقمكم على الواتس", "ابغى اكلمكم واتس"],
+        "en": ["whatsapp", "whats app number", "message you on whatsapp", "whatsapp contact"]
+      },
+      "keywords": {"ar": ["واتساب", "واتس"], "en": ["whatsapp"]},
+      "answer": {
+        "ar": "رقم واتساب: {{whatsappNumber}}. يمكنك فتح المحادثة مباشرة من الزر أدناه.",
+        "en": "Our WhatsApp number is {{whatsappNumber}}. You can open the chat directly with the button below."
+      },
+      "links": [{"href": "{{whatsapp}}", "label": {"ar": "افتح واتساب", "en": "Open WhatsApp"}}]
+    },
+    {
+      "id": "email-phone",
+      "category": "contact",
+      "question": {"ar": "ما البريد الإلكتروني ورقم الهاتف؟", "en": "What is your email and phone number?"},
+      "variants": {
+        "ar": ["ايميلكم", "البريد الالكتروني", "رقم الجوال", "رقم الهاتف", "رقمكم", "ارسل لكم ايميل"],
+        "en": ["your email", "email address", "phone number", "call you", "mobile number"]
+      },
+      "keywords": {"ar": ["بريد", "ايميل", "هاتف", "جوال", "رقم"], "en": ["email", "phone", "number", "call"]},
+      "answer": {
+        "ar": "البريد الإلكتروني: {{email}}\nالهاتف: {{phone}}",
+        "en": "Email: {{email}}\nPhone: {{phone}}"
+      },
+      "links": [{"href": "{{mailto}}", "label": {"ar": "أرسل بريدًا", "en": "Send an email"}}, {"href": "/contact", "label": {"ar": "صفحة التواصل", "en": "Contact page"}}]
+    },
+    {
+      "id": "talk-to-human",
+      "category": "contact",
+      "question": {"ar": "أريد التحدث مع موظف", "en": "I want to talk to a person"},
+      "variants": {
+        "ar": ["ابغى اكلم احد", "حولني لموظف", "اريد شخص حقيقي", "خدمة العملاء", "ممكن احد يكلمني", "اريد التواصل مع شخص"],
+        "en": ["talk to a human", "real person", "speak to someone", "customer service", "can someone call me", "agent"]
+      },
+      "keywords": {"ar": ["موظف", "شخص", "بشري"], "en": ["human", "person", "agent", "someone"]},
+      "answer": {
+        "ar": "أنا مساعد معلومات آلي، ويسعد فريقنا بالتواصل معك مباشرة. اكتب رسالتك في تبويب «إرسال رسالة للفريق» أعلى هذه النافذة، أو تواصل عبر واتساب.",
+        "en": "I'm an automated information assistant, and our team will be glad to talk with you directly. Write your message in the “Send a message to the team” tab above, or contact us on WhatsApp."
+      },
+      "links": [{"href": "{{whatsapp}}", "label": {"ar": "واتساب", "en": "WhatsApp"}}, {"href": "/contact", "label": {"ar": "تواصل معنا", "en": "Contact us"}}]
+    },
+    {
+      "id": "response-time",
+      "category": "contact",
+      "question": {"ar": "متى تردون على رسالتي؟", "en": "When will you reply to my message?"},
+      "variants": {
+        "ar": ["كم ياخذ الرد", "متى يردون", "وقت الرد", "ارسلت طلب ولم يرد احد", "متى تتواصلون معي"],
+        "en": ["response time", "how fast do you reply", "when will someone contact me", "i sent a request"]
+      },
+      "keywords": {"ar": ["رد", "متى"], "en": ["reply", "response"]},
+      "answer": {
+        "ar": "يراجع الفريق كل طلب ورسالة ويتواصل عبر البيانات التي أدخلتها، لكن الموقع لا يحدد وقت رد ثابتًا، ولا أستطيع تأكيد موعد. إذا كان الأمر عاجلًا تواصل معنا عبر واتساب.",
+        "en": "The team reviews every request and message and replies using the details you provided, but the site does not set a fixed response time and I can't confirm one. If it's urgent, contact us on WhatsApp."
+      },
+      "links": [{"href": "{{whatsapp}}", "label": {"ar": "واتساب", "en": "WhatsApp"}}]
+    },
+    {
+      "id": "project-follow-up",
+      "category": "contact",
+      "question": {"ar": "كيف أتابع مشروعي مع الفريق؟", "en": "How do I follow up on my project?"},
+      "variants": {
+        "ar": ["متابعة المشروع", "ابغى اتابع مشروعي", "كيف اعرف وين وصل مشروعي", "التواصل اثناء التنفيذ", "اجتماعات المتابعة"],
+        "en": ["follow up my project", "project updates", "track my project", "communication during the project", "progress meetings"]
+      },
+      "keywords": {"ar": ["متابعه", "مشروعي", "تحديثات"], "en": ["follow", "updates", "progress", "track"]},
+      "answer": {
+        "ar": "خلال التنفيذ نعمل باجتماعات ومراجعات واضحة ونراجع التقدم معك على مراحل، وتُحدد قنوات التواصل ومواعيد المتابعة في خطة المشروع. وفي أي وقت يمكنك التواصل عبر البريد {{email}} أو واتساب مع ذكر اسم مشروعك.",
+        "en": "During delivery we work through clear meetings and staged reviews, and the communication channels and follow-up schedule are set in the project plan. At any time you can reach us at {{email}} or on WhatsApp, mentioning your project name."
+      },
+      "links": [{"href": "{{whatsapp}}", "label": {"ar": "واتساب", "en": "WhatsApp"}}, {"href": "/process", "label": {"ar": "طريقة العمل", "en": "How we work"}}]
+    }
+  ]
+}

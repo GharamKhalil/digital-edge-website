@@ -40,12 +40,16 @@ test('legal pages show a clear draft notice and stay out of search engines until
 });
 
 test('about presents vision, mission and values; FAQ has search; 404 is bilingual inside the site', () => {
+  // النصوص في locales؛ الصفحة تستخدم مفاتيحها.
   const about = read('features/about/About.tsx');
-  for (const word of ['رؤيتنا', 'رسالتنا', 'قيمنا', 'Our vision', 'Our mission', 'Our values']) assert.match(about, new RegExp(word), word);
+  for (const key of ['about.page.vision', 'about.page.mission', 'about.page.values']) assert.match(about, new RegExp(key.replaceAll('.', '\.')), key);
+  const locales = read('locales/ar.json') + read('locales/en.json');
+  for (const word of ['رؤيتنا', 'رسالتنا', 'قيمنا', 'Our vision', 'Our mission', 'Our values']) assert.match(locales, new RegExp(word), word);
   assert.match(read('features/faq/FaqPage.tsx'), /type="search"/);
   const notFound = read('app/not-found.tsx');
   assert.match(notFound, /Site/);
-  assert.match(read('features/errors/NotFound.tsx'), /Page not found/);
+  assert.match(read('features/errors/NotFound.tsx'), /errors.notFound./);
+  assert.match(read('locales/en.json'), /Page not found/);
 });
 
 test('breadcrumbs component is used on service, industry and legal pages', () => {

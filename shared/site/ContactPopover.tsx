@@ -5,7 +5,7 @@ import {contactLinks} from '../../config/contact';
 import {useSite} from './Site';
 import ContactIcon from './ContactIcon';
 export default function ContactPopover({onClose,trigger}:{onClose:()=>void;trigger:RefObject<HTMLButtonElement|null>}){
-  const {t}=useSite();const panel=useRef<HTMLDivElement>(null);
+  const {t, pick}=useSite();const panel=useRef<HTMLDivElement>(null);
   const close=()=>{onClose();trigger.current?.focus({preventScroll:true})};
   useEffect(()=>{
     panel.current?.querySelector<HTMLAnchorElement>('a')?.focus();
@@ -16,8 +16,8 @@ export default function ContactPopover({onClose,trigger}:{onClose:()=>void;trigg
   },[onClose,trigger]);
   return <div ref={panel} id="contact-options" className="contact-popover" role="dialog" aria-modal="false" aria-labelledby="contact-options-title"
     onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget)&&!trigger.current?.contains(event.relatedTarget as Node))onClose()}}>
-    <h2 id="contact-options-title" className="sr-only">{t('وسائل التواصل','Contact channels')}</h2>
-    <div className="contact-options-grid">{contactLinks().map(link=><a key={link.id} href={link.href} aria-label={t(...link.label)} title={t(...link.label)} target={link.external?'_blank':undefined} rel={link.external?'noopener noreferrer':undefined} onClick={close}><ContactIcon name={link.id}/><span className="contact-tooltip" aria-hidden="true">{t(...link.label)}</span></a>)}</div>
-    <button className="contact-list-close" type="button" onClick={close} aria-label={t('إغلاق وسائل التواصل','Close contact options')}><X size={17}/></button>
+    <h2 id="contact-options-title" className="sr-only">{t('site.contactPopover.contactChannels')}</h2>
+    <div className="contact-options-grid">{contactLinks().map(link=><a key={link.id} href={link.href} aria-label={pick(...link.label)} title={pick(...link.label)} target={link.external?'_blank':undefined} rel={link.external?'noopener noreferrer':undefined} onClick={close}><ContactIcon name={link.id}/><span className="contact-tooltip" aria-hidden="true">{pick(...link.label)}</span></a>)}</div>
+    <button className="contact-list-close" type="button" onClick={close} aria-label={t('site.contactPopover.closeContactOptions')}><X size={17}/></button>
   </div>;
 }

@@ -7,6 +7,8 @@ import ts from 'typescript';
 import {z} from 'zod';
 import * as body from '../lib/request-body.ts';
 import {loadTs} from './load-ts.mjs';
+import {messagesModule} from './test-i18n.mjs';
+import * as language from '../shared/site/language.ts';
 
 const load = (file, options) => loadTs(new URL('../' + file, import.meta.url), options);
 const schema = load('lib/project-schema.ts', {stubs: {zod: {z}}});
@@ -30,6 +32,7 @@ function projectsRoute(initial = []) {
     '../../../db/schema': {projects: {id: 'id'}},
     '../../../lib/server': {audit: () => {}, isAdmin: async () => true, json, listProjects: async () => [...records.values()], sameOrigin: () => true},
     '../../../content/access': {isReservedProjectSlug: () => false}, '../../../lib/project-schema': schema, '../../../lib/request-body': body, zod: {z},
+    '../../../shared/site/language': language, '../../../shared/site/messages': messagesModule,
   });
   const save = async value => { const response = await handler.POST(new Request('http://localhost/api/projects', {method: 'POST', body: JSON.stringify(value)})); return {status: response.status, data: await response.json()}; };
   return {save, records};
@@ -148,6 +151,8 @@ function inquiryRoute({admin = true, rows = []} = {}) {
     '../../../db/schema': {inquiries: {}}, 'drizzle-orm': Object.fromEntries(['eq', 'and', 'gte', 'or'].map(name => [name, () => null])),
     '../../../lib/server': {audit: () => {}, isAdmin: async () => admin, json, sameOrigin: () => true}, zod: {z},
     '../../../lib/inquiry-validation': load('lib/inquiry-validation.ts', {stubs: {zod: {z}}}), '../../../lib/request-body': body,
+    // POST (البريد) مختبر في inquiries.test.mjs؛ هنا الحذف فقط.
+    '../../../lib/inquiry-email': {}, '../../../lib/email/env': {}, '../../../lib/email/send': {}, '../../../lib/email/templates': {}, '../../../lib/rate-limit': load('lib/rate-limit.ts'),
   }, {TextEncoder});
   const remove = id => handler.DELETE(new Request('http://localhost/api/inquiries?id=' + id, {method: 'DELETE'}));
   return {remove, log};

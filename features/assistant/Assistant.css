@@ -2,3 +2,26 @@
 /* Separate the utility button from the assistant launcher. */
 .back-top{inset-inline-end:auto;inset-inline-start:24px}
 .assistant-robot:active img{transform:scale(.95);animation:none}
+
+/* إطلاق 2026-12: مؤشر الكتابة، الاقتراحات، التحويل إلى واتساب أو الفريق. */
+.assistant-typing{display:flex;align-items:center;min-height:24px}
+.assistant-typing>span[aria-hidden]{display:inline-flex;gap:5px;align-items:center;padding:2px 0}
+.assistant-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.35;animation:assistant-typing 1.2s infinite ease-in-out}
+.assistant-typing i:nth-child(2){animation-delay:.18s}.assistant-typing i:nth-child(3){animation-delay:.36s}
+@keyframes assistant-typing{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.assistant-typing i{animation:none;opacity:.7}}
+.assistant-starters,.assistant-followups{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.assistant-starters button,.assistant-followups button{border:1px solid var(--border);border-radius:16px;background:var(--panel);color:var(--text);font-size:12px;line-height:1.5;padding:7px 11px;min-height:36px;text-align:start;cursor:pointer}
+.assistant-starters button:hover,.assistant-followups button:hover{border-color:var(--accent)}
+.assistant-message.is-unknown{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.assistant-escalate{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.assistant-whatsapp,.assistant-to-team{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer}
+.assistant-whatsapp{background:#1f8f4e;color:#fff;border:1px solid #1f8f4e}
+.assistant-whatsapp:hover{filter:brightness(1.08)}
+.assistant-to-team{background:var(--panel);color:var(--text);border:1px solid var(--border)}
+.assistant-restart{display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}
+.team-message-form label>span{display:inline}
+.team-message-form .field-error{font-size:11px}
+.team-message-form .form-error-box{padding:10px 12px}
+.team-success-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:14px}
+.team-success-actions .text-link{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font-size:13px}

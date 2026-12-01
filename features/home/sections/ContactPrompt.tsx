@@ -6,18 +6,18 @@ export default function ContactPrompt() {
     <div className="container home-contact-inner">
       <div>
         <h2>
-          {t('مشروعك القادم يبدأ هنا', 'Your next project starts here')}
+          {t('home.contactPrompt.nextProjectStarts')}
         </h2>
         <p>
-          {t('شاركنا الفكرة أو التحدي. نرتّب معك الاحتياج والخطوة التالية.', 'Tell us about your idea or challenge. We’ll shape the need and the next step together.')}
+          {t('home.contactPrompt.tellUsAboutIdea')}
         </p>
       </div>
       <div className="contact-prompt-actions">
         <Button to="/project-builder">
-          {t('ابدأ مشروعك', 'Start a project')}
+          {t('common.startProject')}
         </Button>
         <Button to="/contact" secondary>
-          {t('تواصل معنا', 'Contact us')}
+          {t('common.contactUs')}
         </Button>
       </div>
     </div>

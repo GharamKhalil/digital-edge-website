@@ -1,6 +1,25 @@
+# انسخي هذا الملف باسم .dev.vars للتطوير المحلي (npm run dev). الملف .dev.vars مستبعد من Git ولا يُضمَّن في الحزمة.
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+
 # Localhost development only.
 ALLOW_OWNER_BOOTSTRAP=false
 # SITE_URL=http://localhost:5173
+
+# ---------- البريد / Email ----------
+# للتجربة المحلية دون إرسال حقيقي: الرسالة كاملة تُطبع في طرفية الخادم، ويوضح النموذج أنها لم تُرسل.
+# Local testing without sending: the full email is printed in the server terminal.
+EMAIL_PROVIDER=log
+EMAIL_TO=gharamf787@gmail.com
+
+# لإرسال حقيقي محليًا عبر Resend: احذفي السطر EMAIL_PROVIDER=log أعلاه وفعّلي الأسطر التالية بقيمك.
+# For real delivery via Resend, remove EMAIL_PROVIDER=log above and fill these in:
+# EMAIL_PROVIDER=resend
+# EMAIL_API_KEY=re_your_resend_api_key
+# EMAIL_FROM=Digital Edge <onboarding@resend.dev>
+
+# متى يرسل المساعد بريدًا: important (افتراضي) | all | off
+CHAT_EMAIL_POLICY=important
+
 # Production only: trust the identity headers ONLY behind a gateway that removes client-supplied ones.
 # TRUST_IDENTITY_HEADERS=true
 # Origin allowed to frame /admin when the hosting platform shows the site inside a frame.

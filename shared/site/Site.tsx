@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { brand } from '../../config/brand';
 import { services } from '../../content/services';
-import { projectKind } from '../../lib/project-display';
+import { projectKindKey } from '../../lib/project-display';
 import type { Project } from '../../lib/types';
 import Header from './Header';
 import { PageTransition } from '../../animations/Interaction';
@@ -25,7 +25,7 @@ export function Site({ children }: {
   return <AssistantProvider>
     <div dir={lang === 'ar' ? 'rtl' : 'ltr'} className={'site ' + lang}>
       <a className="skip" href="#main">
-        {t('انتقل إلى المحتوى', 'Skip to content')}
+        {t('site.shell.skipContent')}
       </a>
       <Header />
       <main id="main">
@@ -57,7 +57,7 @@ export function Button({ children, to, secondary = false, className = '' }: {
 }
 // الشعار العام للتذييل
 export function Logo() {
-  const { t } = useSite();
+  const { pick } = useSite();
   return <span className="brand-logo">
     <img className="identity-mark" src={brand.logoVertical} width={1280} height={1280} alt="DIGITAL EDGE — ديجيتال إيدج"/>
     <span>
@@ -66,12 +66,12 @@ export function Logo() {
         <i>COMPANY</i>
       </strong>
       <small>
-        {t(brand.descriptor, 'Digital & creative solutions')}
+        {pick(brand.descriptor, brand.descriptorEn)}
       </small>
     </span>
   </span>;
 }
-function BackTop() { const [visible, setVisible] = useState(false); useEffect(() => { const fn = () => setVisible(window.scrollY > 700); window.addEventListener('scroll', fn); return () => window.removeEventListener('scroll', fn); }, []); return visible ? <button className="back-top" aria-label="العودة للأعلى / Back to top" onClick={() => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>↑</button> : null; }
+function BackTop() { const { t } = useSite(); const [visible, setVisible] = useState(false); useEffect(() => { const fn = () => setVisible(window.scrollY > 700); window.addEventListener('scroll', fn); return () => window.removeEventListener('scroll', fn); }, []); return visible ? <button className="back-top" aria-label={t('site.shell.backToTop')} onClick={() => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>↑</button> : null; }
 export function Eyebrow({ children, dark = false }: {
   children: React.ReactNode;
   dark?: boolean;
@@ -137,14 +137,14 @@ export function CTA() {
   return <section className="container cta">
     <div>
       <h2>
-        {t('لنناقش مشروعك القادم', 'Let’s discuss your next project')}
+        {t('site.shell.letSDiscussNext')}
       </h2>
       <p>
-        {t('شاركنا فكرتك أو التحدي الذي تواجهه لنحدد الخطوة التالية.', 'Tell us about your idea or challenge and we’ll define the next step.')}
+        {t('site.shell.tellUsAboutIdea')}
       </p>
     </div>
     <Button to="/project-builder">
-      {t('ابدأ مشروعك', 'Start a project')}
+      {t('common.startProject')}
     </Button>
   </section>;
 }
@@ -170,11 +170,11 @@ export function Faq({ items }: {
 export function ProjectCard({ project: p }: {
   project: Project;
 }) {
-  const { lang, t, href } = useSite();
+  const { lang, t, pick, href } = useSite();
   return <article className="project-card">
     <Link href={href('/work/' + p.slug)} className={'project-visual ' + (p.category === 'mobile-apps' ? 'mobile-visual' : '')}>
       <span className="project-badge">
-        {t(...projectKind(p.kind))}
+        {t(projectKindKey(p.kind))}
       </span>
       <img width={900} height={600} src={p.cover} alt={lang === 'ar' ? p.title : p.titleEn || p.title} loading="lazy" />
       <span className="project-open">
@@ -184,7 +184,7 @@ export function ProjectCard({ project: p }: {
     <div className="project-caption">
       <div>
         <small>
-          {services.find(service => service.slug === p.category) ? t(services.find(service => service.slug === p.category)!.ar, services.find(service => service.slug === p.category)!.en) : p.category.replaceAll('-', ' ')}
+          {services.find(service => service.slug === p.category) ? pick(services.find(service => service.slug === p.category)!.ar, services.find(service => service.slug === p.category)!.en) : p.category.replaceAll('-', ' ')}
         </small>
         <h3>
           <Link href={href('/work/' + p.slug)}>
@@ -196,17 +196,17 @@ export function ProjectCard({ project: p }: {
         </p>
         {p.scope && <p className="project-role">
           <strong>
-            {t('دورنا: ', 'Our contribution: ')}
+            {t('site.shell.contribution')}
           </strong>
           {p.scope}
         </p>}
       </div>
       {p.demo && Object.hasOwn(demoMeta, p.demo) && <Link className="try-link" href={href('/demos/' + p.demo)}>
         <Play size={13} />
-        {t('جرّب المشروع', 'Try project')}
+        {t('site.shell.tryProject')}
       </Link>}
       {(!p.demo || !Object.hasOwn(demoMeta, p.demo)) && p.demoUrl && <a className="try-link" href={p.demoUrl} target="_blank" rel="noreferrer">
-        {t('جرّب المشروع', 'Try project')}
+        {t('site.shell.tryProject')}
         <ExternalLink size={14} />
       </a>}
     </div>

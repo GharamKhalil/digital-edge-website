@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { IBM_Plex_Sans_Arabic, Manrope } from 'next/font/google';
 import type { CSSProperties } from 'react';
-import {headers} from 'next/headers';
+import { themeInitScript } from '../shared/site/theme';
 import { brandThemeCss, brandVars } from '../config/brand';
 import {LanguageProvider} from '../shared/site/LanguageProvider';
-import {legacyLanguageMigrationScript} from '../shared/site/language';
+import {directionOf, legacyLanguageMigrationScript} from '../shared/site/language';
+import {requestLanguage} from '../shared/site/request-language';
+import {translate} from '../shared/site/messages';
 import {motionInitScript} from '../animations/motion-init';
-import {themePrepaintScript} from '../shared/site/theme';
 import './globals.css';
 import '../features/portfolio/Portfolio.css';
 // الخطوط (ترخيص SIL OFL 1.1): في بناء الإنتاج تنزّلها أداة البناء مرة واحدة وتُستضاف مع الموقع بصيغة WOFF2،
@@ -14,28 +15,28 @@ import '../features/portfolio/Portfolio.css';
 // Manrope خط متغير (ملف واحد لكل الأوزان)؛ IBM Plex Sans Arabic بالأوزان المستخدمة فقط.
 const manrope = Manrope({ subsets: ['latin'], display: 'swap', variable: '--font-manrope' });
 const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600', '700'], display: 'swap', variable: '--font-plex-arabic' });
-// كل الصفحات تعتمد على ?lang (العربية/الإنجليزية) فتُرسم لكل طلب. دون ذلك يعامل Vinext الصفحة الثابتة كمرشحة للتخزين
+// كل الصفحات تعتمد على لغة الطلب (?lang ثم Cookie) فتُرسم لكل طلب. دون ذلك يعامل Vinext الصفحة الثابتة كمرشحة للتخزين
 // فيؤجل قراءة الرابط ويرسمها في المتصفح فقط: صفحة فارغة دون JavaScript، أو خطأ 500 دون <Suspense> (TECH-DEBT البند 22).
 export const dynamic = 'force-dynamic';
-export const metadata: Metadata = { title: { default: 'DIGITAL EDGE — ديجيتال إيدج | الحلول الرقمية والإبداعية', template: '%s | DIGITAL EDGE' }, description: 'تطوير المواقع والتطبيقات وأنظمة الأعمال، التصميم والتسويق والأتمتة.', icons: { icon: '/assets/digital-edge-logo-vertical-web.webp' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await requestLanguage();
+  return {
+    title: { default: translate(lang, 'site.meta.defaultTitle'), template: '%s | DIGITAL EDGE' },
+    description: translate(lang, 'site.meta.defaultDescription'),
+    icons: { icon: '/assets/digital-edge-logo-vertical-web.webp' },
+  };
+}
 export default async function RootLayout({ children }: {
   children: React.ReactNode;
 }) {
-  const requestHeaders = await headers();
-const languageHeader = requestHeaders.get('x-site-language');
-
-console.log('LANGUAGE DEBUG:', {
-  languageHeader,
-  lang: languageHeader === 'en' ? 'en' : 'ar',
-});
-
-const lang = languageHeader === 'en' ? 'en' : 'ar';
-  return <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} data-motion="ready" className={`${manrope.variable} ${plexArabic.variable}`}>
+  // اللغة يحسمها الخادم (proxy.ts)، فيصل HTML بلغته واتجاهه الصحيحين قبل أي JavaScript.
+  // suppressHydrationWarning لسمات <html> فقط: سكربت الوضع الداكن والحركة يضبطان data-theme وdata-motion قبل الترطيب.
+  const lang = await requestLanguage();
+  return <html lang={lang} dir={directionOf(lang)} className={`${manrope.variable} ${plexArabic.variable}`} suppressHydrationWarning>
     <head>
       <style dangerouslySetInnerHTML={{ __html: brandThemeCss() }} />
-      <style id="prepaint-theme" />
       <script dangerouslySetInnerHTML={{ __html: legacyLanguageMigrationScript }} />
-      <script dangerouslySetInnerHTML={{ __html: themePrepaintScript }} />
+      <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       <script dangerouslySetInnerHTML={{ __html: motionInitScript }} />
     </head>
     <body style={brandVars() as CSSProperties}>

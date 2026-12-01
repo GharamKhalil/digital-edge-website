@@ -11,7 +11,7 @@ import { PortfolioIndex } from '../portfolio/PortfolioPages';
 export function Work({ projects }: {
   projects: Project[];
 }) {
-  const { t } = useSite();
+  const { t, pick } = useSite();
   const params = useSearchParams();
   const router = useRouter();
   const category = params.get('category') || 'all';
@@ -40,16 +40,16 @@ export function Work({ projects }: {
     router.replace('/work' + (next.size ? '?' + next.toString() : ''), { scroll: false });
   }
   return <>
-    <PageHero label={t('معرض الأعمال', 'OUR WORK')} title={t('أعمال تُشاهد. وتجارب تُستخدم.', 'Work to explore. Experiences to try.')} desc={t('مشاريع العملاء وأعمال الفريق والنماذج التطبيقية، مع توضيح دورنا وروابط التجربة حين تتوفر.', 'Client projects, team work and interactive concepts, with our contribution and demos where available.')} />
+    <PageHero label={t('work.page.work')} title={t('work.page.workExploreExperiencesTry')} desc={t('work.page.clientProjectsTeamWork')} />
     <PortfolioIndex service={category} />
     <section className="section container">
       <div className="work-tools">
-        <div className="pills" role="group" aria-label={t('تصنيف الأعمال', 'Project category')}>
+        <div className="pills" role="group" aria-label={t('work.page.projectCategory')}>
           <button aria-pressed={category === 'all'} className={category === 'all' ? 'active' : ''} onClick={() => change('category', 'all')}>
-            {t('الكل', 'All')}
+            {t('work.page.all')}
           </button>
           {categories.map(service => <button key={service.slug} aria-pressed={category === service.slug} className={category === service.slug ? 'active' : ''} onClick={() => change('category', service.slug)}>
-            {t(service.ar, service.en)}
+            {pick(service.ar, service.en)}
           </button>)}
           {unknown.map(value => <button key={value} aria-pressed={category === value} className={category === value ? 'active' : ''} onClick={() => change('category', value)}>
             {value.replaceAll('-', ' ')}
@@ -58,21 +58,21 @@ export function Work({ projects }: {
         <label className="search-field">
           <Search size={17} />
           <span className="sr-only">
-            {t('بحث المشاريع', 'Search projects')}
+            {t('work.page.searchProjects')}
           </span>
-          <input type="search" value={search} onChange={event => change('q', event.target.value)} placeholder={t('ابحث عن مشروع', 'Search projects')} />
+          <input type="search" value={search} onChange={event => change('q', event.target.value)} placeholder={t('work.page.searchProjects2')} />
         </label>
         <label className="sort-field">
-          <span className="sr-only">{t('ترتيب الأعمال', 'Sort projects')}</span>
+          <span className="sr-only">{t('work.page.sortProjects')}</span>
           <select value={sort} onChange={event => change('sort', event.target.value === 'featured' ? 'all' : event.target.value)}>
-            <option value="featured">{t('المميز أولًا', 'Featured first')}</option>
-            <option value="latest">{t('الأحدث', 'Latest')}</option>
+            <option value="featured">{t('work.page.featuredFirst')}</option>
+            <option value="latest">{t('work.page.latest')}</option>
           </select>
         </label>
       </div>
       <p className="results-count" role="status">
-        {onlyConcepts ? t('أعمال هذه الخدمة نماذج تطبيقية معروضة أعلاه.', 'This service’s work is shown above as built concepts.') : <>
-          {filtered.length}{' '}{t('أعمال معروضة', 'projects')}
+        {onlyConcepts ? t('work.page.serviceSWorkShown') : <>
+          {filtered.length}{' '}{t('work.page.projects')}
         </>}
       </p>
       {filtered.length ? <div className="projects-grid work-grid">
@@ -80,16 +80,16 @@ export function Work({ projects }: {
       </div> : onlyConcepts ? null : <div className="empty-state">
         <Search size={32} />
         <h2>
-          {projects.length ? t('لا توجد أعمال تطابق البحث', 'No matching projects') : t('الأعمال الجديدة ستظهر هنا', 'New work will appear here')}
+          {projects.length ? t('work.page.matchingProjects') : t('work.page.newWorkAppear')}
         </h2>
         <p>
-          {t('استكشف مركز التجارب أو حدّث خيارات البحث.', 'Explore our experience lab or adjust your search.')}
+          {t('work.page.exploreExperienceLabAdjust')}
         </p>
         {(search || category !== 'all' || sort !== 'featured') && <button className="small-btn" onClick={reset}>
-          {t('إعادة التصفية', 'Reset filters')}
+          {t('work.page.resetFilters')}
         </button>}
         <Button to="/demos" secondary>
-          {t('افتح مركز التجارب', 'Open the experience lab')}
+          {t('work.page.openExperienceLab')}
         </Button>
       </div>}
     </section>

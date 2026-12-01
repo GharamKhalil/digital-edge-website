@@ -6,15 +6,9 @@ export function filterProjects(projects: Project[], category: string, query: str
     [project.title, project.titleEn, project.description, project.descriptionEn]
       .filter(Boolean).join(' ').toLocaleLowerCase().includes(search));
 }
-export function projectKind(kind: string): readonly [
-  string,
-  string
-] {
-  if (kind === 'demo')
-    return ['نموذج تطبيقي', 'Concept demo'] as const;
-  if (kind === 'team')
-    return ['من أعمال الفريق', 'Team work'] as const;
-  return ['مشروع عميل', 'Client project'] as const;
+/** مفتاح تسمية نوع المشروع في locales (work.kind.*). */
+export function projectKindKey(kind: string): 'work.kind.demo' | 'work.kind.team' | 'work.kind.client' {
+  return kind === 'demo' ? 'work.kind.demo' : kind === 'team' ? 'work.kind.team' : 'work.kind.client';
 }
 
 /** ترتيب المعرض (المرحلة 09): "featured" = المميز أولًا ثم ترتيب الإدارة ثم العنوان؛ "latest" = الأحدث بتاريخ الإنشاء، وغير المؤرخ أخيرًا.

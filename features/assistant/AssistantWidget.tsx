@@ -23,8 +23,8 @@ export default function AssistantWidget(){
   },[]);
   return <>
     <div ref={launcher} className={'assistant-launcher'+(!assistant.visible||assistant.open||blocked?' is-obscured':'')} inert={!assistant.visible||assistant.open||blocked} aria-hidden={!assistant.visible||assistant.open||blocked}>
-      <button className="assistant-robot" type="button" onClick={event=>assistant.openChat(event.currentTarget)} aria-haspopup="dialog" aria-expanded={assistant.open} aria-label={t('فتح مساعد ديجيتال إيدج','Open Digital Edge assistant')}>
-        <RobotPortrait/><span>{t('اسألني','Ask me')}</span>
+      <button className="assistant-robot" type="button" onClick={event=>assistant.openChat(event.currentTarget)} aria-haspopup="dialog" aria-expanded={assistant.open} aria-label={t('assistant.widget.openDigitalEdgeAssistant')}>
+        <RobotPortrait/><span>{t('assistant.widget.askMe')}</span>
       </button>
     </div>
     {assistant.hasOpened&&<AssistantPanel/>}

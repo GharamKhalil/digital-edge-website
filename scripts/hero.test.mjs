@@ -6,7 +6,6 @@ import {loadTs} from './load-ts.mjs';
 
 const hero = loadTs(new URL('../features/home/hero/content.ts', import.meta.url));
 const {serviceCatalog} = loadTs(new URL('../content/catalog/services.ts', import.meta.url));
-const {portfolioProjects} = loadTs(new URL('../content/portfolio/projects.ts', import.meta.url));
 
 test('hero message and two calls to action follow the plan', () => {
   assert.deepEqual(hero.heroCopy.title, {ar: 'نبني مستقبل أعمالك رقميًا.', en: 'We engineer your digital future.'});
@@ -42,21 +41,17 @@ test('the rotating line covers the eight services once, in registry order, witho
   }
 });
 
-test('the scene shows a live, built concept from the registry with real images on disk', () => {
-  const showcase = hero.heroShowcase;
-  assert.ok(showcase, 'a live concept with images exists');
-  const project = portfolioProjects.find(item => item.slug === showcase.slug);
-  assert.equal(project.status, 'live');
-  assert.deepEqual(showcase.name, project.name);
-  assert.equal(showcase.screen, project.images[0]);
-  assert.equal(showcase.details.length, 2);
-  for (const image of [showcase.screen, ...showcase.details]) {
-    assert.ok(project.images.includes(image));
-    assert.ok(fs.existsSync('public' + image), image + ' exists');
+test('every service has an illustrative hero showcase with real images on disk', () => {
+  // تحديث الواجهة (2026-11-29): مشهد لكل خدمة بدل مشروع واحد؛ يبقى مصنفًا صراحة كتصور استعراضي لا مشروع عميل.
+  assert.equal(hero.heroSlides.length, serviceCatalog.length);
+  for (const slide of hero.heroSlides) {
+    assert.ok(serviceCatalog.some(service => service.id === slide.id), slide.id);
+    const showcase = slide.showcase;
+    assert.equal(showcase.details.length, 2);
+    for (const image of [showcase.screen, ...showcase.details]) assert.ok(fs.existsSync('public' + image), image + ' exists');
+    assert.deepEqual(showcase.kind, {ar: 'تصور استعراضي للخدمة', en: 'Illustrative service concept'});
+    assert.ok(showcase.name.ar && showcase.name.en && showcase.sector.ar && showcase.sector.en);
   }
-  // تصنيف صريح: نموذج تطبيقي، لا عميل.
-  assert.deepEqual(showcase.kind, {ar: 'نموذج تطبيقي مبني', en: 'Built applied concept'});
-  assert.equal(showcase.href, '/work/concepts/' + project.slug);
 });
 
 test('the pre-paint motion flag is set only when motion is allowed, and never throws', async () => {

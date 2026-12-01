@@ -6,13 +6,13 @@ function WorkError({ reset }: {
 }) {
   const { t } = useSite(); return <section className="container section empty-state">
     <h1>
-      {t('تعذر عرض الأعمال الآن', 'Projects could not be loaded')}
+      {t('work.error.projectsCouldLoaded')}
     </h1>
     <p>
-      {t('أعد المحاولة أو تواصل معنا إن استمرت المشكلة.', 'Please try again or contact us if the problem continues.')}
+      {t('work.error.pleaseTryAgainContact')}
     </p>
     <button className="btn" onClick={reset}>
-      {t('إعادة المحاولة', 'Try again')}
+      {t('work.error.tryAgain')}
     </button>
   </section>;
 }

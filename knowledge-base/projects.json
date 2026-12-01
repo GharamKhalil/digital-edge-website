@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "note": "اسم كل مشروع ووصفه وحالته تُقرأ تلقائيًا من content/portfolio/projects.ts. هنا كلمات إضافية تساعد المساعد على ربط الأسئلة بالمشروع.",
+  "projects": {
+    "jamalak-factory": {
+      "keywords": {"ar": ["جمالك", "مصنع تجميل", "مستحضرات", "كريمات", "عنايه", "مصنع"], "en": ["jamalak", "cosmetics", "beauty factory", "skincare", "factory website"]}
+    },
+    "abaad-real-estate": {
+      "keywords": {"ar": ["ابعاد", "عقار", "عقاري", "فلل", "فيلا", "شقق", "تطوير عقاري", "وحدات سكنيه"], "en": ["abaad", "real estate", "property", "villa", "apartments", "developer"]}
+    },
+    "smile-clinic": {
+      "keywords": {"ar": ["ابتسامه", "عياده", "اسنان", "طب الاسنان", "مجمع طبي", "حجز موعد"], "en": ["smile", "clinic", "dental", "dentist", "medical", "appointment"]}
+    }
+  }
+}

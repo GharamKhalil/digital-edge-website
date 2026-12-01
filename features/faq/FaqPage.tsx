@@ -13,24 +13,24 @@ function normalize(text: string) {
 }
 
 export default function FaqPage() {
-  const { t } = useSite();
+  const { t, pick } = useSite();
   const [query, setQuery] = useState('');
   const needle = normalize(query);
-  const matches = (item: typeof faqs[number]) => !needle || normalize(t(item.q, item.qEn) + ' ' + t(item.a, item.aEn)).includes(needle);
+  const matches = (item: typeof faqs[number]) => !needle || normalize(pick(item.q, item.qEn) + ' ' + pick(item.a, item.aEn)).includes(needle);
   const visible = faqs.filter(matches);
   return <>
-    <PageHero label={t('الأسئلة الشائعة', 'FAQ')} title={t('كل ما يساعدك على بداية واضحة', 'A clear starting point for your project')} desc={t('إجابات عن النطاق والتنفيذ والتسليم والدعم. التفاصيل الملزمة تحدد في اتفاق المشروع.', 'Answers about scope, delivery and support. Project-specific commitments are defined in the agreement.')} />
+    <PageHero label={t('common.faq')} title={t('faq.page.clearStartingPointProject')} desc={t('faq.page.answersAboutScopeDelivery')} />
     <div className="container section faq-page">
       <div className="faq-tools">
         <label className="search-field faq-search">
           <Search size={17} aria-hidden="true" />
-          <span className="sr-only">{t('ابحث في الأسئلة', 'Search the questions')}</span>
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('ابحث في الأسئلة', 'Search the questions')} />
+          <span className="sr-only">{t('faq.page.searchQuestions')}</span>
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={t('faq.page.searchQuestions')} />
         </label>
-        <p className="faq-count" role="status">{needle ? t(visible.length + ' نتيجة', visible.length + (visible.length === 1 ? ' result' : ' results')) : t(faqs.length + ' سؤالًا', faqs.length + ' questions')}</p>
-        <nav className="faq-categories" aria-label={t('تصنيفات الأسئلة', 'Question categories')}>
+        <p className="faq-count" role="status">{needle ? t(visible.length === 1 ? 'faq.page.resultOne' : 'faq.page.resultMany', {count: visible.length}) : t('faq.page.questions', {length: faqs.length})}</p>
+        <nav className="faq-categories" aria-label={t('faq.page.questionCategories')}>
           {faqCategories.filter(category => visible.some(item => item.category === category.id)).map(category => <a key={category.id} href={'#faq-' + category.id}>
-            {t(category.ar, category.en)}
+            {pick(category.ar, category.en)}
           </a>)}
         </nav>
       </div>
@@ -39,16 +39,16 @@ export default function FaqPage() {
           const items = visible.filter(item => item.category === category.id);
           if (!items.length) return null;
           return <section className="faq-category" id={'faq-' + category.id} key={category.id}>
-            <h2>{t(category.ar, category.en)}</h2>
-            <Faq items={items.map(item => ({ q: t(item.q, item.qEn), a: t(item.a, item.aEn) }))} />
+            <h2>{pick(category.ar, category.en)}</h2>
+            <Faq items={items.map(item => ({ q: pick(item.q, item.qEn), a: pick(item.a, item.aEn) }))} />
           </section>;
         })}
         {!visible.length && <div className="empty-state faq-empty">
           <Search size={32} aria-hidden="true" />
-          <h2>{t('لا توجد أسئلة تطابق بحثك', 'No questions match your search')}</h2>
-          <p>{t('جرّب كلمة أخرى، أو اسألنا مباشرة وسنجيبك.', 'Try another word, or ask us directly and we’ll answer.')}</p>
-          <button type="button" className="small-btn" onClick={() => setQuery('')}>{t('مسح البحث', 'Clear search')}</button>
-          <Button to="/contact" secondary>{t('تواصل معنا', 'Contact us')}</Button>
+          <h2>{t('faq.page.questionsMatchSearch')}</h2>
+          <p>{t('faq.page.tryAnotherWordAsk')}</p>
+          <button type="button" className="small-btn" onClick={() => setQuery('')}>{t('faq.page.clearSearch')}</button>
+          <Button to="/contact" secondary>{t('common.contactUs')}</Button>
         </div>}
       </div>
     </div>

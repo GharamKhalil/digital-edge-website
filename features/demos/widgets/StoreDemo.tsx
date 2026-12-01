@@ -15,13 +15,13 @@ export function StoreDemo() {
     {done ? <div className="demo-success">
       <CheckCircle2 size={48} />
       <h3>
-        {t('تم الطلب التجريبي', 'Demo order completed')}
+        {t('demos.storeDemo.demoOrderCompleted')}
       </h3>
       <p>
-        {t('لم تُنفّذ أي عملية شراء أو دفع.', 'No purchase or payment was made.')}
+        {t('demos.storeDemo.purchasePaymentWasMade')}
       </p>
       <button className="btn" onClick={reset}>
-        {t('جرّب من جديد', 'Try again')}
+        {t('demos.storeDemo.tryAgain')}
       </button>
     </div> : <div className="store-grid">
       <div className={'product-object ' + choice}>
@@ -30,46 +30,46 @@ export function StoreDemo() {
       </div>
       <div>
         <small>
-          {t('منتج تجريبي', 'DEMO PRODUCT')}
+          {t('demos.storeDemo.demoProduct')}
         </small>
         <h3>
-          {t('حقيبة العمل اليومية', 'Everyday work bag')}
+          {t('demos.storeDemo.everydayWorkBag')}
         </h3>
         <p>
-          {t('تجربة لاختيار المنتج وإدارة السلة.', 'Explore product selection and a working cart.')}
+          {t('demos.storeDemo.exploreProductSelectionWorking')}
         </p>
         <strong className="price">120 <small>
-          {t('ر.س', 'SAR')}
+          {t('demos.storeDemo.sar')}
         </small></strong>
         <div className="color-choices">
-          <button aria-label={t('كحلي', 'Navy')} aria-pressed={choice === 'navy'} className="navy" onClick={() => setChoice('navy')} />
-          <button aria-label={t('برتقالي', 'Orange')} aria-pressed={choice === 'orange'} className="orange" onClick={() => setChoice('orange')} />
+          <button aria-label={t('demos.storeDemo.navy')} aria-pressed={choice === 'navy'} className="navy" onClick={() => setChoice('navy')} />
+          <button aria-label={t('demos.storeDemo.orange')} aria-pressed={choice === 'orange'} className="orange" onClick={() => setChoice('orange')} />
         </div>
         <button className="btn" onClick={() => setQuantity(q => q + 1)}>
           <Plus size={16} />
-          {t('أضف للسلة', 'Add to cart')}
+          {t('demos.storeDemo.addCart')}
         </button>
       </div>
     </div>}
     {!done && quantity > 0 && <div className="cart-summary">
       <span>
-        {t('الكمية', 'Quantity')}
+        {t('demos.storeDemo.quantity')}
       </span>
       <div className="quantity">
-        <button aria-label={t('تقليل الكمية', 'Decrease quantity')} onClick={() => setQuantity(q => Math.max(0, q - 1))}>
+        <button aria-label={t('demos.storeDemo.decreaseQuantity')} onClick={() => setQuantity(q => Math.max(0, q - 1))}>
           <Minus size={14} />
         </button>
         {quantity}
-        <button aria-label={t('زيادة الكمية', 'Increase quantity')} onClick={() => setQuantity(q => q + 1)}>
+        <button aria-label={t('demos.storeDemo.increaseQuantity')} onClick={() => setQuantity(q => q + 1)}>
           <Plus size={14} />
         </button>
       </div>
       <strong>
         {quantity * 120}
-        {t('ر.س', 'SAR')}
+        {t('demos.storeDemo.sar')}
       </strong>
       <button className="btn" onClick={() => setDone(true)}>
-        {t('إتمام طلب تجريبي', 'Complete demo order')}
+        {t('demos.storeDemo.completeDemoOrder')}
       </button>
     </div>}
   </div>;

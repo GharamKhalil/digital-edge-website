@@ -6,6 +6,8 @@ import vm from 'node:vm';
 import ts from 'typescript';
 import {z} from 'zod';
 import * as body from '../lib/request-body.ts';
+import {messagesModule} from './test-i18n.mjs';
+import * as language from '../shared/site/language.ts';
 import {loadTs} from './load-ts.mjs';
 const catalog=loadTs(new URL('../content/catalog/services.ts',import.meta.url));
 const schema=loadTs(new URL('../lib/project-schema.ts',import.meta.url),{stubs:{zod:{z}}});
@@ -19,7 +21,7 @@ function route() {
     '../../../lib/server': {audit: () => {}, isAdmin: async () => true, json: (body, status = 200) => Response.json(body, {status}), listProjects: async () => [], sameOrigin: () => true, safeUrl: () => true},
     '../../../content/access': {isReservedProjectSlug: slug => slug === 'existing-demo'},
     '../../../content/catalog/services': catalog,
-    '../../../lib/request-body': body,
+    '../../../lib/request-body': body, '../../../shared/site/language': language, '../../../shared/site/messages': messagesModule,
     zod: {z},
   };
   const exports = {};
@@ -56,7 +58,7 @@ test('isolated admin save, edit, publish and archive use the same public read po
     '../../../lib/server':{audit:()=>{},isAdmin:async()=>authorized,json:(value,status=200)=>Response.json(value,{status}),
       listProjects:async(all=false)=>[...records.values()].map(row=>({...JSON.parse(row.data),published:!!row.published,archived:!!row.archived})).filter(p=>all||p.published&&!p.archived),
       sameOrigin:req=>!req.headers.has('origin')||req.headers.get('origin')==='http://localhost',safeUrl:()=>true},
-    '../../../content/access':{isReservedProjectSlug:()=>false},'../../../content/catalog/services':catalog,'../../../lib/request-body':body,zod:{z},
+    '../../../content/access':{isReservedProjectSlug:()=>false},'../../../content/catalog/services':catalog,'../../../lib/request-body':body,'../../../shared/site/language':language,'../../../shared/site/messages':messagesModule,zod:{z},
   };
   const exports={};const js=ts.transpileModule(fs.readFileSync(new URL('../app/api/projects/route.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   vm.runInNewContext(js,{exports,require:name=>imports[name],crypto,Response,URL});

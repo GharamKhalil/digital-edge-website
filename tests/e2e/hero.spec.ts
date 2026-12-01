@@ -116,7 +116,7 @@ test('the scene follows the pointer on desktop only and stays still with reduced
 
 // الدخول من أول فتح (طلب المالكة): حالة بداية من CSS قبل JavaScript، ثم GSAP يستقر بها. الرسالة مقروءة والأزرار تعمل طوال ذلك.
 const mainContent='.hero-title .hero-word, .hero-description, .hero-actions a';
-const effectiveOpacity=(selector:string)=>(nodes:Element[])=>Math.min(...nodes.map(node=>{let value=1;for(let element:Element|null=node;element;element=element.parentElement)value*=Number(getComputedStyle(element).opacity);return value}));
+const effectiveOpacity=()=>(nodes:Element[])=>Math.min(...nodes.map(node=>{let value=1;for(let element:Element|null=node;element;element=element.parentElement)value*=Number(getComputedStyle(element).opacity);return value}));
 
 test('before scripts run, the entrance start state keeps the message readable and the buttons usable',async({page})=>{
   for(const width of [1440,390]){
@@ -127,7 +127,7 @@ test('before scripts run, the entrance start state keeps the message readable an
     await expect(page.locator('html')).toHaveAttribute('data-motion','ready');
     await expect(hero(page).locator('.hero-title .hero-word')).toHaveCount(4);
     await expect(hero(page).locator('.hero-title')).toHaveText('نبني مستقبل أعمالك رقميًا.');
-    const opacity=await hero(page).locator(mainContent).evaluateAll(effectiveOpacity(mainContent));
+    const opacity=await hero(page).locator(mainContent).evaluateAll(effectiveOpacity());
     expect(opacity,width+'px main content opacity').toBeGreaterThanOrEqual(0.6);
     const usable=await hero(page).locator('.hero-actions a').evaluateAll(links=>links.every(link=>{const box=link.getBoundingClientRect();const hit=document.elementFromPoint(box.left+box.width/2,box.top+box.height/2);return !!hit&&link.contains(hit)}));
     expect(usable,width+'px buttons reachable').toBe(true);

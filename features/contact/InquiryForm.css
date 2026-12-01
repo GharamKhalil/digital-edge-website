@@ -44,3 +44,21 @@
 .inquiry-fields[disabled]{opacity:.8}
 @media(max-width:760px){.inquiry-fields{gap:21px}.inquiry-fields>h2{font-size:25px}}
 
+
+/* الحقول المطلوبة والأخطاء بجانب كل حقل (إطلاق 2026-12). */
+.required-mark{color:var(--error);font-weight:700;margin-inline-start:2px}
+.required-note{margin:0;font-size:12px;color:var(--muted)}
+.field-error{display:block;color:var(--error);font-size:12px;font-weight:500;line-height:1.7}
+.inquiry-form [aria-invalid=true]{border-color:var(--error);box-shadow:0 0 0 1px var(--error)}
+.inquiry-form input[type=checkbox][aria-invalid=true]{outline:2px solid var(--error);outline-offset:2px;box-shadow:none}
+.consent-wrap{display:flex;flex-direction:column;gap:6px}
+.form-error-box{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--error) 45%,transparent);border-radius:10px;background:color-mix(in srgb,var(--error) 7%,transparent)}
+.form-error-box .form-error{margin:0}
+.form-fallback{margin:0;font-size:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.upload-wrap{position:relative;display:flex;align-items:stretch;gap:8px}
+.upload-wrap>.upload-field{flex:1}
+.upload-remove{flex:none;width:44px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.upload-remove:hover{color:var(--error);border-color:var(--error)}
+.success-actions{justify-content:center;flex-wrap:wrap;margin-top:10px}
+.success-actions>.btn:last-child{margin-inline-start:0}
+.form-dev-note{font-size:12px!important;padding:8px 12px;border-radius:8px;background:var(--surface);color:var(--muted)}

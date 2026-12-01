@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "about",
+      "category": "company",
+      "question": {"ar": "من أنتم؟", "en": "Who are you?"},
+      "variants": {
+        "ar": ["من نحن", "عرفني عليكم", "تعرفني على الشركه", "مين انتم", "تعريف بالشركة", "نبذة عن الشركة", "ما هي ديجيتال ايدج", "من هي ديجيتال إيدج"],
+        "en": ["about you", "tell me about your company", "what is digital edge", "about digital edge", "company overview"]
+      },
+      "keywords": {"ar": ["ديجيتال ايدج", "الشركة", "نبذة"], "en": ["digital edge", "company", "about"]},
+      "answer": {
+        "ar": "نحن {{brand}} (ديجيتال إيدج)، نقدّم الحلول الرقمية والإبداعية: نطوّر المواقع والمتاجر والتطبيقات وأنظمة الأعمال، ونقدّم خدمات التصميم والتسويق والتشغيل الرقمي والأتمتة. يبدأ تعاوننا بنقاش احتياجك وأولوياتك، ثم نحدد نطاقًا واضحًا قبل التنفيذ.",
+        "en": "We are {{brand}}, offering digital and creative solutions: we build websites, stores, apps and business systems, and provide design, marketing, digital operations and automation services. Every collaboration starts with your needs and priorities, then a clear scope before any build."
+      },
+      "links": [{"href": "/about", "label": {"ar": "من نحن", "en": "About us"}}, {"href": "/services", "label": {"ar": "خدماتنا", "en": "Our services"}}]
+    },
+    {
+      "id": "company-nature",
+      "category": "company",
+      "question": {"ar": "ما طبيعة الشركة؟", "en": "What kind of company are you?"},
+      "variants": {
+        "ar": ["ما نشاط الشركة", "وش شغلكم", "ايش تشتغلون", "ما مجال عملكم", "هل انتم شركة برمجة", "هل انتم وكالة تسويق", "ما علاقة ديجيتال ايدج بمانيوفاكتشرنج ايدج"],
+        "en": ["what do you do", "what is your business", "are you a software company", "are you an agency", "relationship with manufacturing edge"]
+      },
+      "keywords": {"ar": ["طبيعه", "نشاط", "مجال", "مانيوفاكتشرنج"], "en": ["nature", "business", "field", "manufacturing edge"]},
+      "answer": {
+        "ar": "{{brand}} هو الاسم الذي نقدّم به الحلول الرقمية والإبداعية ضمن شركة {{companyName}}. نجمع التصميم والتطوير والأتمتة والتشغيل حول هدف واحد: حل يناسب عملك ومستخدميك. نشكّل فريق التنفيذ بحسب متطلبات كل مشروع، مع إدارة موحّدة للتواصل والمتابعة والتسليم، ونعمل عن بُعد باجتماعات ومراجعات واضحة.",
+        "en": "{{brand}} is the name under which {{companyName}} delivers digital and creative solutions. We bring design, development, automation and operations together around one goal: a solution that fits your business and its users. We assemble the delivery team for each project's requirements, with unified communication and delivery management, and work remotely through clear meetings and reviews."
+      },
+      "links": [{"href": "/about", "label": {"ar": "من نحن", "en": "About us"}}]
+    },
+    {
+      "id": "services-overview",
+      "category": "services",
+      "question": {"ar": "ما الخدمات التي تقدمونها؟", "en": "What services do you offer?"},
+      "variants": {
+        "ar": ["خدماتكم", "وش تقدمون", "ايش خدماتكم", "ما هي خدماتكم", "قائمة الخدمات", "ماذا تقدمون", "وش الخدمات اللي عندكم"],
+        "en": ["your services", "list of services", "what do you provide", "services list", "what can you do for me"]
+      },
+      "keywords": {"ar": ["خدمات", "تقدمون"], "en": ["services", "offer"]},
+      "answer": {
+        "ar": "نقدّم ثماني خدمات رئيسية:\n{{servicesList}}\nإضافة إلى الصيانة والدعم الفني بعد الإطلاق بحسب الاتفاق.",
+        "en": "We offer eight main services:\n{{servicesList}}\nPlus maintenance and technical support after launch, as agreed."
+      },
+      "links": [{"href": "/services", "label": {"ar": "جميع الخدمات", "en": "All services"}}, {"href": "/project-builder", "label": {"ar": "ابدأ مشروعك", "en": "Start a project"}}]
+    },
+    {
+      "id": "vision-mission",
+      "category": "company",
+      "question": {"ar": "ما رؤيتكم ورسالتكم وقيمكم؟", "en": "What are your vision, mission and values?"},
+      "variants": {
+        "ar": ["رؤيتكم", "رسالتكم", "قيمكم", "ما هي قيم الشركة", "هدف الشركة"],
+        "en": ["your vision", "your mission", "your values", "company values", "company goal"]
+      },
+      "keywords": {"ar": ["رؤيه", "رساله", "قيم"], "en": ["vision", "mission", "values"]},
+      "answer": {
+        "ar": "رؤيتنا: أن تدير كل منشأة نخدمها عملها وتعرض قيمتها رقميًا بوضوح.\nرسالتنا: نصمم ونطور ونشغّل حلولًا رقمية مفهومة وقابلة للنمو، تبدأ من احتياج حقيقي وتُسلَّم بنطاق واضح.\nقيمنا: الوضوح، والصدق (لا نعد بما لا نستطيع تقديمه)، والإتقان، والشراكة.",
+        "en": "Vision: every organisation we serve runs its work and presents its value clearly in digital form.\nMission: we design, build and run understandable, scalable digital solutions that start from a real need and are delivered with a clear scope.\nValues: clarity, honesty (we don't promise what we can't deliver), craft and partnership."
+      },
+      "links": [{"href": "/about", "label": {"ar": "من نحن", "en": "About us"}}]
+    },
+    {
+      "id": "process-stages",
+      "category": "process",
+      "question": {"ar": "كيف تتم مراحل تنفيذ المشروع؟", "en": "What are the stages of a project?"},
+      "variants": {
+        "ar": ["مراحل العمل", "طريقة العمل", "خطوات التنفيذ", "كيف تشتغلون على المشروع", "منهجية العمل", "ايش المراحل", "كيف يسير المشروع"],
+        "en": ["project stages", "your process", "how do you work", "workflow", "project steps", "methodology", "delivery process"]
+      },
+      "keywords": {"ar": ["مراحل", "خطوات", "منهجيه", "تنفيذ"], "en": ["stages", "process", "steps", "phases"]},
+      "answer": {
+        "ar": "نعمل على خمس مراحل:\n{{processSteps}}\nتُراجع كل مرحلة معك قبل الانتقال إلى التالية.",
+        "en": "We work in five stages:\n{{processSteps}}\nEach stage is reviewed with you before moving on."
+      },
+      "links": [{"href": "/process", "label": {"ar": "طريقة العمل", "en": "How we work"}}]
+    },
+    {
+      "id": "sectors",
+      "category": "company",
+      "question": {"ar": "هل تقدمون خدمات للشركات والمصانع والمتاجر؟", "en": "Do you serve companies, factories and stores?"},
+      "variants": {
+        "ar": ["لمن تقدمون خدماتكم", "القطاعات التي تخدمونها", "هل تشتغلون مع المصانع", "هل تخدمون المتاجر", "هل تعملون مع الشركات الصغيرة", "عملاؤكم من", "القطاعات"],
+        "en": ["which industries do you serve", "do you work with factories", "do you work with stores", "sectors you serve", "small businesses", "who are your clients"]
+      },
+      "keywords": {"ar": ["مصانع", "مصنع", "شركات", "قطاعات", "منشات"], "en": ["factories", "factory", "companies", "industries", "sectors"]},
+      "answer": {
+        "ar": "نعم. نخدم {{sectorsList}}، ونختار لكل قطاع الخدمات والحلول المناسبة له، مثل الأنظمة ولوحات التحكم للمصانع، والمتاجر الإلكترونية وتشغيلها للمتاجر، والمواقع والتطبيقات للشركات والمنشآت الخدمية.",
+        "en": "Yes. We serve {{sectorsList}}, choosing the right services for each sector, such as systems and dashboards for factories, online stores and store operations for retailers, and websites and apps for companies and service organisations."
+      },
+      "links": [{"href": "/industries", "label": {"ar": "القطاعات", "en": "Industries"}}]
+    },
+    {
+      "id": "projects-overview",
+      "category": "projects",
+      "question": {"ar": "ما الأعمال والمشاريع المعروضة في الموقع؟", "en": "What work is shown on the website?"},
+      "variants": {
+        "ar": ["اعمالكم", "مشاريعكم", "نماذج اعمالكم", "هل عندكم اعمال سابقة", "اريد اشوف شغلكم", "معرض الاعمال", "عملاؤكم"],
+        "en": ["your work", "portfolio", "previous projects", "case studies", "show me your work", "examples"]
+      },
+      "keywords": {"ar": ["اعمال", "مشاريع", "نماذج", "معرض"], "en": ["work", "portfolio", "projects", "examples"]},
+      "answer": {
+        "ar": "يعرض الموقع نماذج تطبيقية من تنفيذ الفريق، منها:\n{{projectsList}}\nهذه نماذج توضيحية ببيانات افتراضية ولا تمثّل مشاريع عملاء ما لم يُذكر ذلك بوضوح، ويمكنك تجربة المتاح منها مباشرة.",
+        "en": "The site shows concept projects built by the team, including:\n{{projectsList}}\nThese are illustrative concepts with sample data, not client projects unless clearly stated, and you can try the available ones live."
+      },
+      "links": [{"href": "/work", "label": {"ar": "الأعمال", "en": "Our work"}}, {"href": "/demos", "label": {"ar": "التجارب المباشرة", "en": "Live demos"}}]
+    },
+    {
+      "id": "remote-work",
+      "category": "company",
+      "question": {"ar": "أين مقركم؟ وهل تعملون عن بعد؟", "en": "Where are you located? Do you work remotely?"},
+      "variants": {
+        "ar": ["وين مكانكم", "عنوانكم", "موقع الشركة", "هل عندكم مكتب", "هل اقدر ازوركم", "تعملون اونلاين"],
+        "en": ["your address", "office location", "where is your office", "can i visit you", "do you work online"]
+      },
+      "keywords": {"ar": ["مقر", "عنوان", "مكتب", "عن بعد"], "en": ["location", "address", "office", "remote"]},
+      "answer": {
+        "ar": "نعمل عن بُعد باجتماعات ومراجعات واضحة، دون أن نفصل العميل عن القرارات التي تخص مشروعه. العنوان الفعلي غير منشور في الموقع حاليًا؛ لترتيب اجتماع تواصل معنا عبر واتساب أو البريد {{email}}.",
+        "en": "We work remotely through clear meetings and reviews, keeping you involved in every decision about your project. A physical address is not published on the site yet; to arrange a meeting, contact us on WhatsApp or at {{email}}."
+      },
+      "links": [{"href": "/contact", "label": {"ar": "تواصل معنا", "en": "Contact us"}}]
+    }
+  ]
+}

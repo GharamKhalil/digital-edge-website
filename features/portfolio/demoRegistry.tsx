@@ -4,9 +4,11 @@
 import dynamic from 'next/dynamic';
 import type { ComponentType } from 'react';
 import type { DemoProps } from './demoKit';
+import { useSite } from '../../shared/site/LanguageProvider';
 
 function Loading() {
-  return <div className="demo-app-loading" role="status"><span className="spinner" />جارٍ تحميل التجربة… / Loading demo…</div>;
+  const { t } = useSite();
+  return <div className="demo-app-loading" role="status"><span className="spinner" />{t('portfolio.pages.loadingDemo')}</div>;
 }
 
 export const reactDemos: Record<string, ComponentType<DemoProps>> = {

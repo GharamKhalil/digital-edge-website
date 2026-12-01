@@ -5,10 +5,13 @@ import {z} from 'zod';
 import {isReservedProjectSlug} from '../../../content/access';
 import {nextPreviousSlugs,projectSchema,publishProblems} from '../../../lib/project-schema';
 import {BodyTooLargeError,readLimitedRequest} from '../../../lib/request-body';
+import {languageFromRequest} from '../../../shared/site/language';
+import {translate} from '../../../shared/site/messages';
 export const dynamic='force-dynamic';
 export async function GET(req:Request){const all=new URL(req.url).searchParams.has('all');if(all&&!await isAdmin())return json({error:'Unauthorized'},403);return json(await listProjects(all));}
 export async function POST(req:Request){
   if(!sameOrigin(req)||!await isAdmin())return json({error:'Unauthorized'},403);
+  const lang=languageFromRequest(req);
   try{
     // الحد يتسع لحقول دراسة الحالة العربية والإنجليزية كاملة.
     const bounded=await readLimitedRequest(req,120000);
@@ -16,14 +19,14 @@ export async function POST(req:Request){
     const live=d.published&&!d.archived;
     if(live){
       const problems=publishProblems(d);
-      if(problems.length)return json({error:'أكمل قبل النشر: '+problems.map(problem=>problem.ar).join('، ')+'.',problems},422);
+      if(problems.length)return json({error:translate(lang,'admin.errors.completeBeforePublishing',{fields:problems.map(problem=>problem[lang]).join(lang==='ar'?'، ':', ')}),problems},422);
     }
     const id=d.id||crypto.randomUUID();
     const existing=await listProjects(true);
     const stored=existing.find(project=>project.id===id);
     // صفحة تفاصيل الأعمال تعطي أولوية للسجل التجريبي؛ امنع رابطًا يحجب عمل الإدارة أو رابطًا محوّلًا لمشروع آخر.
     if(isReservedProjectSlug(d.slug)||existing.some(p=>p.id!==id&&(p.slug===d.slug||p.previousSlugs?.includes(d.slug))))
-      return json({error:'رابط المشروع مستخدم بالفعل.'},409);
+      return json({error:translate(lang,'admin.errors.slugTaken')},409);
     const now=new Date().toISOString();
     const wasPublished=!!(stored?.everPublished||stored?.published);
     // createdAt وpreviousSlugs وeverPublished يحددها الخادم من السجل المخزن، لا من إرسال العميل.
@@ -35,6 +38,6 @@ export async function POST(req:Request){
     return json(item);
   }catch(e){
     if(e instanceof BodyTooLargeError)return json({error:'Too large'},413);
-    return json({error:e instanceof z.ZodError?'راجع الحقول المطلوبة والروابط.':'تعذر الحفظ. تأكد من عدم تكرار رابط المشروع.'},400);
+    return json({error:translate(lang,e instanceof z.ZodError?'admin.errors.reviewFields':'admin.errors.saveFailed')},400);
   }
 }

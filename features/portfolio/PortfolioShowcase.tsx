@@ -34,9 +34,9 @@ export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project
   useStackedGallery(stage, s.id, lang);
   return <section className="pf-showcase" aria-labelledby="pf-showcase-title">
     <div className="container">
-      <div className="section-heading"><div><Eyebrow>{t(portfolioServices.length + ' خدمات', portfolioServices.length + ' SERVICES')}</Eyebrow>
-        <h2 id="pf-showcase-title">{t('معرض حي لما نبنيه.', 'A living gallery of what we build.')}</h2>
-        <p>{t('مرّر لاستعراض الخدمات وأعمالها المنشورة؛ النماذج التطبيقية من تطوير الشركة ببيانات تجريبية.', 'Scroll through the services and their published work; applied concepts are built by our team with sample data.')}</p></div></div>
+      <div className="section-heading"><div><Eyebrow>{t('portfolio.showcase.services', {length: portfolioServices.length})}</Eyebrow>
+        <h2 id="pf-showcase-title">{t('portfolio.showcase.livingGalleryWhatBuild')}</h2>
+        <p>{t('portfolio.showcase.scrollThroughServicesTheir')}</p></div></div>
       <div className="pf-showcase-grid">
         <ol className="pf-showcase-list" onScroll={event=>{
           if(!matchMedia('(max-width: 900px)').matches)return;
@@ -54,12 +54,12 @@ export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project
             <div key={s.slug} className="pf-showcase-cards" data-motion="gsap">
               {items.map((item,i)=>item.source==='concept'
                 ? <Link key={item.key} href={href(item.href)} className={'pf-showcase-card c'+i}>
-                    <ProjectPoster project={item.project} lang={lang} /><span><b>{item.project.name[lang]}</b>{item.project.status === 'live' && <em><Play size={11} />{t('مباشر', 'Live')}</em>}</span>
+                    <ProjectPoster project={item.project} lang={lang} /><span><b>{item.project.name[lang]}</b>{item.project.status === 'live' && <em><Play size={11} />{t('portfolio.showcase.live')}</em>}</span>
                   </Link>
                 : <Link key={item.key} href={href(item.href)} className={'pf-showcase-card c'+i}>
-                    <img src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" /><span><b>{lang==='en'?(item.project.titleEn||item.project.title):item.project.title}</b>{item.source==='sample'&&<em>{t('نموذج', 'Demo')}</em>}</span>
+                    <img src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" /><span><b>{lang==='en'?(item.project.titleEn||item.project.title):item.project.title}</b>{item.source==='sample'&&<em>{t('portfolio.showcase.demo')}</em>}</span>
                   </Link>)}
-              {!items.length&&<p className="pf-showcase-empty">{t('أعمال هذه الخدمة قيد التجهيز وستُضاف عند اكتمالها. يمكنك الاطلاع على تفاصيل الخدمة أو طلب مشروع.', 'Work for this service is being prepared and will be added when ready. You can explore the service or request a project.')}</p>}
+              {!items.length&&<p className="pf-showcase-empty">{t('portfolio.showcase.workServiceBeingPrepared')}</p>}
             </div>
             <Link className="btn" href={href('/services/' + s.slug)}>{s.name[lang]}<ExternalLink size={15} /></Link>
           </div>

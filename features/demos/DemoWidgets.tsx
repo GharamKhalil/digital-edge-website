@@ -6,7 +6,7 @@ import { useSite } from '../../shared/site/Site';
 function DemoLoading() {
   const { t } = useSite();
   return <div className="demo-loading" role="status">
-    {t('جارٍ تجهيز التجربة…', 'Preparing the demo…')}
+    {t('demos.demoWidgets.preparingDemo')}
   </div>;
 }
 export const AutomationDemo = dynamic(() => import('./widgets/AutomationDemo').then(module => module.AutomationDemo), { loading: DemoLoading });

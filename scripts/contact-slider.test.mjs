@@ -13,6 +13,8 @@ import sharp from 'sharp';
 import {finderQuestions,recommendService} from '../features/home/finder/content.ts';
 import {sampleProjects} from '../content/projects.ts';
 import {workflow} from '../content/workflow.ts';
+import {siteStub} from './test-i18n.mjs';
+import * as language from '../shared/site/language.ts';
 
 function load(file,imports,globals={}){
  const exports={};const js=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
@@ -21,7 +23,8 @@ function load(file,imports,globals={}){
 const jsx=(type,props)=>({type,props:props||{}});
 const runtime={jsx,jsxs:jsx,Fragment:'fragment'};
 function elements(node){return Array.isArray(node)?node.flatMap(elements):node&&typeof node==='object'?[node,...elements(node.props.children)]:[]}
-const site={useSite:()=>({t:ar=>ar,lang:'ar',href:path=>path}),Button:'Button'};
+// سياق اللغة الحقيقي (نصوص locales العربية)، كما يقدمه LanguageProvider في الموقع.
+const site={useSite:()=>siteStub('ar',{href:path=>path}),Button:'Button'};
 function hooks(){
  let slots=[],index=0,dirty=false,Component,tree,pending=[];
  const api={
@@ -54,7 +57,7 @@ test('finder validates all three questions and passes a real service to the inqu
  elements(h.tree).find(node=>node.type==='form').props.onSubmit({preventDefault(){}});h.flush();assert.ok(elements(h.tree).some(node=>node.type==='Button'&&node.props.to==='/project-builder?service=ecommerce&reference=service-finder'));h.unmount();
 });
 test('project carousel uses keyboard and touch without activating links during a swipe',()=>{
- const h=hooks();const imported=load('features/home/sections/FeaturedCarousel.tsx',{'react':h.api,'react/jsx-runtime':runtime,'next/link':{default:'Link'},'lucide-react':{},'../../demos/demoMeta':{demoMeta:{store:{},inventory:{},booking:{}}},'../../../lib/project-display':{projectKind:()=>['نموذج تجريبي','Concept demo']},'../../../shared/site/Site':site});
+ const h=hooks();const imported=load('features/home/sections/FeaturedCarousel.tsx',{'react':h.api,'react/jsx-runtime':runtime,'next/link':{default:'Link'},'lucide-react':{},'../../demos/demoMeta':{demoMeta:{store:{},inventory:{},booking:{}}},'../../../lib/project-display':{projectKindKey:()=>'work.kind.demo'},'../../../shared/site/Site':site});
  assert.deepEqual(Array.from(imported.projectWindow(0,3)),[2,0,1]);const projects=sampleProjects.slice(0,3);h.mount(()=>imported.default({projects}));
  const selected=()=>elements(h.tree).find(node=>node.props.className==='featured-card is-featured');
  assert.ok(elements(selected()).some(node=>node.type==='h3'&&node.props.children===projects[1].title));
@@ -79,7 +82,7 @@ test('contact panel handles Escape, outside pointer, close and direct link activ
  }
 });
 test('header updates aria-expanded when contact panel opens and closes',()=>{
- const h=hooks();const Header=load('shared/site/Header.tsx',{'react':h.api,'react/jsx-runtime':runtime,'lucide-react':{},'next/link':{default:'Link'},'next/navigation':{usePathname:()=>'/work',useSearchParams:()=>new URLSearchParams()},'../../config/brand':{brand},'../../content/navigation':{mainNavigation},'./ContactPopover':{default:'ContactPopover'},'./header/DesktopMenuPanel':{DesktopMenuPanel:'DesktopMenuPanel'},'./header/MobileMenu':{MobileMenu:'MobileMenu',MOBILE_MENU_ID:'me-mobile-navigation'},'./Site':site,'./ThemeToggle':{default:'ThemeToggle'}},{window:{scrollY:0,addEventListener(){},removeEventListener(){}},requestAnimationFrame:()=>1,cancelAnimationFrame(){}}).default;
+ const h=hooks();const Header=load('shared/site/Header.tsx',{'react':h.api,'react/jsx-runtime':runtime,'lucide-react':{},'next/link':{default:'Link'},'next/navigation':{usePathname:()=>'/work',useSearchParams:()=>new URLSearchParams()},'../../config/brand':{brand},'../../content/navigation':{mainNavigation},'./ContactPopover':{default:'ContactPopover'},'./header/DesktopMenuPanel':{DesktopMenuPanel:'DesktopMenuPanel'},'./header/MobileMenu':{MobileMenu:'MobileMenu',MOBILE_MENU_ID:'me-mobile-navigation'},'./Site':site,'./language':language,'./ThemeToggle':{default:'ThemeToggle'}},{window:{scrollY:0,addEventListener(){},removeEventListener(){}},requestAnimationFrame:()=>1,cancelAnimationFrame(){}}).default;
  h.mount(Header);const trigger=()=>elements(h.tree).find(node=>node.props.className==='header-chat');
  assert.equal(trigger().props['aria-expanded'],false);assert.equal(trigger().props['aria-controls'],'contact-options');
  assert.equal(trigger().props['aria-label'],'وسائل التواصل');assert.ok(!elements(trigger()).some(node=>node.type==='span'));

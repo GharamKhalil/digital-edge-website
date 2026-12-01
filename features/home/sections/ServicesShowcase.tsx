@@ -16,7 +16,7 @@ const CURSOR_GAP = 32;
 const groups = serviceGroups.map(group => ({...group, items: group.services.map(id => serviceById(id)!)}));
 
 export default function ServicesShowcase() {
-  const {t, lang, href} = useSite();
+  const {t, pick, lang, href} = useSite();
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
 
@@ -46,17 +46,17 @@ export default function ServicesShowcase() {
     <div className="container">
       <div className="services-head">
         <div>
-          <Eyebrow>{t('خدماتنا', 'Our services')}</Eyebrow>
-          <h2 id="home-services-title">{t('حلول تبدأ من احتياجك', 'Solutions that start with your needs')}</h2>
+          <Eyebrow>{t('common.services')}</Eyebrow>
+          <h2 id="home-services-title">{t('home.servicesShowcase.solutionsStartNeeds')}</h2>
         </div>
         <div>
-          <p>{t('ثماني خدمات تغطي بناء الحل وتصميمه وتشغيله. اختر ما يناسب مرحلتك، ونتفق معك على النطاق.', 'Eight services that cover building, designing and running your solution. Choose a starting point and we’ll agree the scope together.')}</p>
-          <Button to="/services" secondary>{t('جميع خدماتنا', 'All our services')}</Button>
+          <p>{t('home.servicesShowcase.eightServicesCoverBuilding')}</p>
+          <Button to="/services" secondary>{t('home.servicesShowcase.services')}</Button>
         </div>
       </div>
       <div ref={root} className="services-index" data-active={active ? '' : undefined} onPointerLeave={() => setActive(null)}>
         {groups.map(group => <div key={group.id} className="services-track">
-          <h3 className="services-track-title">{t(group.ar, group.en)}</h3>
+          <h3 className="services-track-title">{pick(group.ar, group.en)}</h3>
           <Stagger as="ul" className="services-rows">
             {group.items.map(service => <li key={service.id}>
               <Link className="service-row" href={href('/services/' + service.slug)}

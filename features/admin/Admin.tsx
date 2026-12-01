@@ -12,20 +12,10 @@ import { ProjectEditor } from './ProjectEditor';
 
 type Inquiry = { id: string; name: string; email: string; phone: string; service: string; details: string; status: string; createdAt: string; attachment?: string; notes?: string };
 
-const inquiryStatuses: Record<string, [string, string]> = {
-  new: ['جديد', 'New'],
-  reviewing: ['قيد المراجعة', 'In review'],
-  contacted: ['تم التواصل', 'Contacted'],
-  closed: ['مغلق', 'Closed'],
-};
+// تسميات حالات الطلبات والمشاريع في locales تحت admin.inquiryStatus وadmin.projectState.
+type ProjectState = 'published' | 'draft' | 'archived';
 
-const projectStates = {
-  published: ['منشور', 'Published'],
-  draft: ['مسودة', 'Draft'],
-  archived: ['مؤرشف', 'Archived'],
-} as const satisfies Record<string, [string, string]>;
-
-const stateOf = (project: Project): keyof typeof projectStates => project.archived ? 'archived' : project.published ? 'published' : 'draft';
+const stateOf = (project: Project): ProjectState => project.archived ? 'archived' : project.published ? 'published' : 'draft';
 
 async function fetchData(): Promise<[Project[], Inquiry[]]> {
   const read = async (url: string) => {
@@ -37,7 +27,7 @@ async function fetchData(): Promise<[Project[], Inquiry[]]> {
 }
 
 export function Admin({ authorized, authenticated, mode = 'home', initial }: { authorized: boolean; authenticated: boolean; mode?: string; initial?: Project }) {
-  const { t, lang, href } = useSite();
+  const { t, lang, href, messages } = useSite();
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [projects, setProjects] = useState<Project[]>([]);
@@ -76,7 +66,7 @@ export function Admin({ authorized, authenticated, mode = 'home', initial }: { a
       setStatus(done);
       return true;
     } catch {
-      setStatus(t('تعذر الحفظ', 'Could not save'));
+      setStatus(t('admin.page.couldSave'));
       return false;
     } finally {
       setBusy(false);
@@ -84,30 +74,30 @@ export function Admin({ authorized, authenticated, mode = 'home', initial }: { a
   }
   function saveInquiry() {
     if (!selected) return;
-    changeInquiry(() => fetch('/api/inquiries', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: selected.id, status: selected.status, notes: selected.notes || '' }) }), t('حُفظت التعديلات', 'Changes saved'));
+    changeInquiry(() => fetch('/api/inquiries', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: selected.id, status: selected.status, notes: selected.notes || '' }) }), t('admin.page.changesSaved'));
   }
   async function deleteInquiry() {
-    if (!selected || !window.confirm(t('سيُحذف هذا الطلب ومرفقه نهائيًا ولا يمكن استعادته. هل تريد المتابعة؟', 'This inquiry and its attachment will be permanently deleted and cannot be recovered. Continue?'))) return;
-    if (await changeInquiry(() => fetch('/api/inquiries?id=' + encodeURIComponent(selected.id), { method: 'DELETE' }), t('حُذف الطلب', 'Inquiry deleted'))) setSelected(null);
+    if (!selected || !window.confirm(t('admin.page.inquiryAttachmentPermanentlyDeleted'))) return;
+    if (await changeInquiry(() => fetch('/api/inquiries?id=' + encodeURIComponent(selected.id), { method: 'DELETE' }), t('admin.page.inquiryDeleted'))) setSelected(null);
   }
 
-  const signOut = <a className="small-btn admin-signout" href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top"><LogOut size={15} />{t('تسجيل الخروج', 'Sign out')}</a>;
+  const signOut = <a className="small-btn admin-signout" href="/signout-with-chatgpt?return_to=%2Fadmin" target="_top"><LogOut size={15} />{t('admin.page.signOut')}</a>;
 
   if (!authorized) return <>
-    <PageHero label={t('إدارة الموقع', 'SITE ADMINISTRATION')} title={t('إدارة أعمالك وطلباتك.', 'Manage projects & inquiries.')} desc={t('دخول محمي بحساب ChatGPT وصلاحية إدارية على الخادم.', 'Protected by ChatGPT sign-in and server-side authorization.')} />
+    <PageHero label={t('admin.page.siteAdministration')} title={t('admin.page.manageProjectsInquiries')} desc={t('admin.page.protectedChatgptSignServer')} />
     <section className="container section admin-gate">
       {authenticated ? <>
-        <h2>{t('تفعيل الإدارة للمالك', 'Owner enrollment')}</h2>
-        <p>{t('تفعيل أول حساب إداري متاح للمالك في النسخة الخاصة فقط. بعد التفعيل يصبح الوصول محصورًا بهذا الحساب.', 'Initial enrollment is available to the owner in the private site only. Once enrolled, administration is restricted to this account.')}</p>
-        <button className="btn" disabled={busy} onClick={enroll}>{busy ? t('جارٍ التفعيل…', 'Enrolling…') : t('تفعيل حسابي كمدير', 'Enroll my account')}</button>
+        <h2>{t('admin.page.ownerEnrollment')}</h2>
+        <p>{t('admin.page.initialEnrollmentAvailableOwner')}</p>
+        <button className="btn" disabled={busy} onClick={enroll}>{busy ? t('admin.page.enrolling') : t('admin.page.enrollMyAccount')}</button>
         {signOut}
-      </> : <a className="btn" href="/signin-with-chatgpt?return_to=%2Fadmin" target="_top">{t('الدخول باستخدام ChatGPT', 'Sign in with ChatGPT')}</a>}
+      </> : <a className="btn" href="/signin-with-chatgpt?return_to=%2Fadmin" target="_top">{t('admin.page.signChatgpt')}</a>}
       <p role="status">{status}</p>
     </section>
   </>;
 
   if (mode === 'editor') return <>
-    <PageHero label={t('إدارة الموقع / المشاريع', 'ADMIN / PROJECTS')} title={initial ? t('تعديل المشروع', 'Edit project') : t('إضافة عمل جديد', 'Add a new project')} desc={t('يمكنك حفظ مسودة أو نشر العمل لعرضه في الموقع.', 'Save as a draft or publish to display the project on your site.')} />
+    <PageHero label={t('admin.page.adminProjects')} title={initial ? t('admin.page.editProject') : t('admin.page.addNewProject')} desc={t('admin.page.saveDraftPublishDisplay')} />
     <section className="container section"><ProjectEditor initial={initial} /></section>
   </>;
 
@@ -118,29 +108,29 @@ export function Admin({ authorized, authenticated, mode = 'home', initial }: { a
   const date = (value: string) => new Date(value).toLocaleDateString(lang === 'ar' ? 'ar-SA' : 'en-GB');
 
   return <>
-    <PageHero label={t('لوحة الإدارة', 'ADMINISTRATION')} title={t('كل أعمالك، في مكان واحد.', 'Everything, in one place.')} desc={t('إضافة المشاريع ومراجعة الطلبات وتحديث حالتها.', 'Add projects, review inquiries and update their status.')} />
+    <PageHero label={t('admin.page.administration')} title={t('admin.page.everythingOnePlace')} desc={t('admin.page.addProjectsReviewInquiries')} />
     <section className="container section">
       <div className="metrics admin-metrics">
-        <div><small>{t('الأعمال المنشورة', 'Published projects')}</small><strong>{projects.filter(p => stateOf(p) === 'published').length}</strong></div>
-        <div><small>{t('المسودات', 'Drafts')}</small><strong>{projects.filter(p => stateOf(p) === 'draft').length}</strong></div>
-        <div><small>{t('المؤرشفة', 'Archived')}</small><strong>{projects.filter(p => stateOf(p) === 'archived').length}</strong></div>
-        <div><small>{t('الطلبات الجديدة', 'New inquiries')}</small><strong>{inquiries.filter(i => i.status === 'new').length}</strong></div>
+        <div><small>{t('admin.page.publishedProjects')}</small><strong>{projects.filter(p => stateOf(p) === 'published').length}</strong></div>
+        <div><small>{t('admin.page.drafts')}</small><strong>{projects.filter(p => stateOf(p) === 'draft').length}</strong></div>
+        <div><small>{t('admin.page.archived')}</small><strong>{projects.filter(p => stateOf(p) === 'archived').length}</strong></div>
+        <div><small>{t('admin.page.newInquiries')}</small><strong>{inquiries.filter(i => i.status === 'new').length}</strong></div>
       </div>
       <div className="admin-toolbar">
-        <div className="pills" role="group" aria-label={t('أقسام الإدارة', 'Admin sections')}>
-          <button className={tab === 'projects' ? 'active' : ''} aria-pressed={tab === 'projects'} onClick={() => setTab('projects')}><FolderOpen size={17} />{t('الأعمال', 'Projects')}</button>
-          <button className={tab === 'inquiries' ? 'active' : ''} aria-pressed={tab === 'inquiries'} onClick={() => setTab('inquiries')}><Mail size={17} />{t('طلبات العملاء', 'Inquiries')}</button>
+        <div className="pills" role="group" aria-label={t('admin.page.adminSections')}>
+          <button className={tab === 'projects' ? 'active' : ''} aria-pressed={tab === 'projects'} onClick={() => setTab('projects')}><FolderOpen size={17} />{t('admin.page.projects')}</button>
+          <button className={tab === 'inquiries' ? 'active' : ''} aria-pressed={tab === 'inquiries'} onClick={() => setTab('inquiries')}><Mail size={17} />{t('admin.page.inquiries')}</button>
         </div>
-        <div className="admin-actions"><Button to="/admin/projects/new">{t('إضافة مشروع', 'Add project')}</Button>{signOut}</div>
+        <div className="admin-actions"><Button to="/admin/projects/new">{t('admin.page.addProject')}</Button>{signOut}</div>
       </div>
-      {loadFailed && <p className="form-error admin-load-error" role="alert">{t('تعذر تحميل البيانات.', 'Could not load the data.')} <button className="small-btn" onClick={() => setAttempt(value => value + 1)}>{t('إعادة المحاولة', 'Retry')}</button></p>}
+      {loadFailed && <p className="form-error admin-load-error" role="alert">{t('admin.page.couldLoadData')} <button className="small-btn" onClick={() => setAttempt(value => value + 1)}>{t('admin.page.retry')}</button></p>}
       {tab === 'projects' ? <>
         <div className="admin-filters">
-          <label className="search-field"><Search size={17} /><span className="sr-only">{t('ابحث عن عمل', 'Search projects')}</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('ابحث عن عمل', 'Search projects')} /></label>
-          <label><span className="sr-only">{t('حالة المشروع', 'Project status')}</span>
+          <label className="search-field"><Search size={17} /><span className="sr-only">{t('admin.page.searchProjects')}</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('admin.page.searchProjects')} /></label>
+          <label><span className="sr-only">{t('admin.page.projectStatus')}</span>
             <select value={projectFilter} onChange={e => setProjectFilter(e.target.value)}>
-              <option value="all">{t('كل الحالات', 'All statuses')}</option>
-              {Object.entries(projectStates).map(([id, label]) => <option key={id} value={id}>{t(label[0], label[1])}</option>)}
+              <option value="all">{t('admin.page.statuses')}</option>
+              {Object.entries(messages.admin.projectState).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select>
           </label>
         </div>
@@ -148,18 +138,18 @@ export function Admin({ authorized, authenticated, mode = 'home', initial }: { a
           {visibleProjects.map(p => <div key={p.id}>
             {p.cover ? <img src={p.cover} alt="" /> : <span className="admin-no-cover" aria-hidden="true">—</span>}
             <div><h3>{lang === 'ar' ? p.title : p.titleEn || p.title}</h3><small dir="ltr">{p.slug}</small><span className="admin-service">{serviceName(p.category)}</span></div>
-            <span className="status-tag">{t(projectStates[stateOf(p)][0], projectStates[stateOf(p)][1])}</span>
-            <Link className="small-btn" href={href('/admin/projects/' + p.id + '/preview')}>{t('معاينة', 'Preview')}</Link>
-            <Link className="small-btn" href={href('/admin/projects/' + p.id + '/edit')}>{t('تعديل', 'Edit')}</Link>
+            <span className="status-tag">{messages.admin.projectState[stateOf(p)]}</span>
+            <Link className="small-btn" href={href('/admin/projects/' + p.id + '/preview')}>{t('admin.page.preview')}</Link>
+            <Link className="small-btn" href={href('/admin/projects/' + p.id + '/edit')}>{t('admin.page.edit')}</Link>
           </div>)}
-          {!visibleProjects.length && <p className="admin-none">{t('لا توجد أعمال مطابقة.', 'No matching projects.')}</p>}
+          {!visibleProjects.length && <p className="admin-none">{t('admin.page.matchingProjects')}</p>}
         </div>
       </> : <>
         <div className="admin-filters">
-          <label><span className="sr-only">{t('حالة الطلب', 'Inquiry status')}</span>
+          <label><span className="sr-only">{t('admin.page.inquiryStatus')}</span>
             <select value={inquiryFilter} onChange={e => { setInquiryFilter(e.target.value); setSelected(null); }}>
-              <option value="all">{t('كل الطلبات', 'All inquiries')}</option>
-              {Object.entries(inquiryStatuses).map(([id, label]) => <option key={id} value={id}>{t(label[0], label[1])}</option>)}
+              <option value="all">{t('admin.page.inquiries2')}</option>
+              {Object.entries(messages.admin.inquiryStatus).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
             </select>
           </label>
           <p role="status">{status}</p>
@@ -168,19 +158,19 @@ export function Admin({ authorized, authenticated, mode = 'home', initial }: { a
           {visibleInquiries.length ? <div className="inquiry-list">
             {visibleInquiries.map(i => <button className={selected?.id === i.id ? 'selected' : ''} onClick={() => { setSelected(i); setStatus(''); }} key={i.id}>
               <strong>{i.name}</strong><small>{serviceName(i.service)} · {date(i.createdAt)}</small>
-              <span className="status-tag">{inquiryStatuses[i.status] ? t(inquiryStatuses[i.status][0], inquiryStatuses[i.status][1]) : i.status}</span>
+              <span className="status-tag">{messages.admin.inquiryStatus[i.status as keyof typeof messages.admin.inquiryStatus] ?? i.status}</span>
             </button>)}
-          </div> : <div className="empty-state"><Mail /><h3>{t('لا توجد طلبات', 'No inquiries')}</h3><p>{t('ستظهر الطلبات المحفوظة من نماذج الموقع هنا.', 'Saved form submissions will appear here.')}</p></div>}
+          </div> : <div className="empty-state"><Mail /><h3>{t('admin.page.inquiries3')}</h3><p>{t('admin.page.savedFormSubmissionsAppear')}</p></div>}
           {selected && <div className="inquiry-detail">
             <h2>{selected.name}</h2>
             <p dir="ltr"><a href={'mailto:' + selected.email}>{selected.email}</a><br />{selected.phone && <a href={'tel:' + selected.phone}>{selected.phone}</a>}</p>
             <pre>{selected.details}</pre>
-            {selected.attachment && <a className="small-btn" href={'/media/' + selected.attachment} target="_blank" rel="noreferrer">{t('تحميل المرفق الخاص', 'Download private attachment')}</a>}
-            <label>{t('الحالة', 'Status')}<select aria-label={t('الحالة', 'Status')} value={selected.status} onChange={e => setSelected({ ...selected, status: e.target.value })}>{Object.entries(inquiryStatuses).map(([id, label]) => <option key={id} value={id}>{t(label[0], label[1])}</option>)}</select></label>
-            <label>{t('ملاحظات داخلية', 'Internal notes')}<textarea maxLength={8000} value={selected.notes || ''} onChange={e => setSelected({ ...selected, notes: e.target.value })} /></label>
+            {selected.attachment && <a className="small-btn" href={'/media/' + selected.attachment} target="_blank" rel="noreferrer">{t('admin.page.downloadPrivateAttachment')}</a>}
+            <label>{t('admin.page.status')}<select aria-label={t('admin.page.status')} value={selected.status} onChange={e => setSelected({ ...selected, status: e.target.value })}>{Object.entries(messages.admin.inquiryStatus).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
+            <label>{t('admin.page.internalNotes')}<textarea maxLength={8000} value={selected.notes || ''} onChange={e => setSelected({ ...selected, notes: e.target.value })} /></label>
             <div className="admin-actions">
-              <button className="btn" disabled={busy} onClick={saveInquiry}>{t('حفظ التحديث', 'Save changes')}</button>
-              <button className="small-btn admin-delete" disabled={busy} onClick={deleteInquiry}><Trash2 size={15} />{t('حذف الطلب', 'Delete inquiry')}</button>
+              <button className="btn" disabled={busy} onClick={saveInquiry}>{t('admin.page.saveChanges')}</button>
+              <button className="small-btn admin-delete" disabled={busy} onClick={deleteInquiry}><Trash2 size={15} />{t('admin.page.deleteInquiry')}</button>
             </div>
           </div>}
         </div>

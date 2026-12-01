@@ -1,0 +1,1127 @@
+{
+  "common": {
+    "startProject": "Start a project",
+    "name": "Name",
+    "email": "Email",
+    "chooseService": "Choose a service",
+    "services": "Our services",
+    "contactUs": "Contact us",
+    "industriesServe": "Industries we serve",
+    "projectDetails": "Project details",
+    "faq": "FAQ",
+    "back": "Back",
+    "reset": "Reset",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home"
+  },
+  "about": {
+    "page": {
+      "aboutUs": "ABOUT US",
+      "partnerNextDigitalStep": "Your partner for the next digital step",
+      "designDevelopmentAutomationOperations": "Design, development, automation and operations shaped around one goal: a solution that fits your business and its users.",
+      "understandFirstBuildAround": "Understand first. Build around your needs.",
+      "buildWebsitesStoresApplications": "We build websites, stores, applications and business systems, alongside design, marketing and digital operations. We start by discussing needs, priorities and your existing content and systems.",
+      "bringTogetherSpecialistsAccording": "We bring together specialists according to project requirements, with unified communication and delivery management. Remote meetings and clear reviews keep you involved in the decisions that shape your project.",
+      "visitParentCompany": "Visit our parent company",
+      "visionMissionValues": "Our vision, mission and values",
+      "vision": "Our vision",
+      "everyOrganisationServeRuns": "Every organisation we serve runs its work and shows its value digitally, with clarity.",
+      "mission": "Our mission",
+      "designBuildRunDigital": "We design, build and run digital solutions that are easy to understand and ready to grow, starting from a real need and delivered with a clear scope.",
+      "values": "Our values",
+      "howCollaborate": "HOW WE COLLABORATE",
+      "clarityEveryStage": "Clarity at every stage",
+      "process": "OUR PROCESS",
+      "ideaReviewableHandover": "From idea to a reviewable handover",
+      "whatReceive": "WHAT YOU RECEIVE",
+      "costTimingOwnershipSubscriptions": "Cost, timing, ownership, subscriptions and support are defined in the proposal and agreement. Scope changes are reviewed before approval.",
+      "moreAboutDeliveryStages": "More about the delivery stages",
+      "valuesList": [
+        {
+          "title": "Clarity",
+          "text": "Scope and responsibilities written down before work starts."
+        },
+        {
+          "title": "Honesty",
+          "text": "We do not promise what we cannot deliver."
+        },
+        {
+          "title": "Craft",
+          "text": "Care for the details of experience and performance."
+        },
+        {
+          "title": "Partnership",
+          "text": "We work with you and review progress together."
+        }
+      ],
+      "principles": [
+        {
+          "title": "Understand the need",
+          "text": "Agree on the problem, users and goals before proposing implementation."
+        },
+        {
+          "title": "Organized execution",
+          "text": "Define scope and responsibilities, then review progress and feedback in stages."
+        },
+        {
+          "title": "Clear handover",
+          "text": "Prepare files, access, documentation and training as agreed."
+        }
+      ]
+    }
+  },
+  "admin": {
+    "page": {
+      "couldSave": "Could not save",
+      "changesSaved": "Changes saved",
+      "inquiryAttachmentPermanentlyDeleted": "This inquiry and its attachment will be permanently deleted and cannot be recovered. Continue?",
+      "inquiryDeleted": "Inquiry deleted",
+      "signOut": "Sign out",
+      "siteAdministration": "SITE ADMINISTRATION",
+      "manageProjectsInquiries": "Manage projects & inquiries.",
+      "protectedChatgptSignServer": "Protected by ChatGPT sign-in and server-side authorization.",
+      "ownerEnrollment": "Owner enrollment",
+      "initialEnrollmentAvailableOwner": "Initial enrollment is available to the owner in the private site only. Once enrolled, administration is restricted to this account.",
+      "enrolling": "Enrolling…",
+      "enrollMyAccount": "Enroll my account",
+      "signChatgpt": "Sign in with ChatGPT",
+      "adminProjects": "ADMIN / PROJECTS",
+      "editProject": "Edit project",
+      "addNewProject": "Add a new project",
+      "saveDraftPublishDisplay": "Save as a draft or publish to display the project on your site.",
+      "administration": "ADMINISTRATION",
+      "everythingOnePlace": "Everything, in one place.",
+      "addProjectsReviewInquiries": "Add projects, review inquiries and update their status.",
+      "publishedProjects": "Published projects",
+      "drafts": "Drafts",
+      "archived": "Archived",
+      "newInquiries": "New inquiries",
+      "adminSections": "Admin sections",
+      "projects": "Projects",
+      "inquiries": "Inquiries",
+      "addProject": "Add project",
+      "couldLoadData": "Could not load the data.",
+      "retry": "Retry",
+      "searchProjects": "Search projects",
+      "projectStatus": "Project status",
+      "statuses": "All statuses",
+      "preview": "Preview",
+      "edit": "Edit",
+      "matchingProjects": "No matching projects.",
+      "inquiryStatus": "Inquiry status",
+      "inquiries2": "All inquiries",
+      "inquiries3": "No inquiries",
+      "savedFormSubmissionsAppear": "Saved form submissions will appear here.",
+      "downloadPrivateAttachment": "Download private attachment",
+      "status": "Status",
+      "internalNotes": "Internal notes",
+      "saveChanges": "Save changes",
+      "deleteInquiry": "Delete inquiry"
+    },
+    "projectEditor": {
+      "imageLarger5Mb": "The image is larger than 5 MB.",
+      "couldUploadImage": "Could not upload the image.",
+      "connectionDroppedDuringUpload": "The connection dropped during upload.",
+      "archivingHidesProjectVisitors": "Archiving hides this project from visitors; you can restore it later. Continue?",
+      "couldConfirmProjectWas": "Could not confirm the project was saved.",
+      "projectSaved": "Project saved.",
+      "saveFailed": "Save failed",
+      "arabicTitle": "Arabic title",
+      "urlSlugLowercaseLetters": "URL slug — lowercase letters and hyphens",
+      "previousLinkRedirectNew": "The previous link will redirect to the new one after saving.",
+      "caseStudyEmptySections": "Case study — empty sections stay hidden",
+      "technologiesActuallyUsedComma": "Technologies actually used — comma separated",
+      "linksDemo": "Links and demo",
+      "externalWebsiteHttps": "External website — HTTPS",
+      "externalDemoUrlOptional": "External demo URL — optional",
+      "walkthroughVideoUrlOptional": "Walkthrough video URL — optional",
+      "linkedInternalDemoOptional": "Linked internal demo — optional",
+      "none": "None",
+      "galleryUp12Images": "Gallery — up to 12 images",
+      "galleryImage": "Gallery image",
+      "captionArabic": "Caption in Arabic ",
+      "captionArabic2": "Caption (Arabic)",
+      "captionEnglish": "Caption in English ",
+      "captionEnglish2": "Caption (English)",
+      "moveImageEarlier": "Move image earlier ",
+      "moveImageLater": "Move image later ",
+      "removeGallery": "Remove from gallery",
+      "workType": "Work type",
+      "clientProject": "Client project",
+      "teamWork": "Team work",
+      "conceptDemo": "Concept demo",
+      "relatedService": "Related service",
+      "sectorOptional": "Sector — optional",
+      "coverImage": "Cover image",
+      "uploadProgress": "Upload progress",
+      "retryUpload": "Retry upload",
+      "coverPreview": "Cover preview",
+      "existingImagePath": "Or an existing image path",
+      "displayOrderLowerFirst": "Display order — lower first",
+      "searchEngineTextOptional": "Search engine text — optional",
+      "published": "Published",
+      "featuredHome": "Featured on home",
+      "archivedReversible": "Archived — reversible",
+      "neededBeforePublishing": "Needed before publishing",
+      "working": "Working…",
+      "saveProject": "Save project",
+      "previewSavedVersion": "Preview saved version",
+      "viewPublishedProject": "View published project",
+      "backAdmin": "Back to admin",
+      "fields": {
+        "titleEn": "English title",
+        "description": "Arabic description",
+        "descriptionEn": "English description",
+        "challenge": "Idea and challenge",
+        "challengeEn": "Challenge in English",
+        "solution": "Solution",
+        "solutionEn": "Solution in English",
+        "scope": "Team contribution",
+        "scopeEn": "Contribution in English",
+        "results": "Documented results only",
+        "resultsEn": "Results in English",
+        "coverAlt": "Alt text for the cover (Arabic)",
+        "coverAltEn": "Alt text for the cover (English)",
+        "seoDescription": "Search text (Arabic)",
+        "seoDescriptionEn": "Search text (English)"
+      }
+    },
+    "meta": {
+      "siteAdmin": "Site administration",
+      "projectPreview": "Project preview"
+    },
+    "errors": {
+      "enrollUnavailable": "Enrollment is not available for this account.",
+      "completeBeforePublishing": "Complete before publishing: {fields}.",
+      "slugTaken": "This project link is already in use.",
+      "reviewFields": "Review the required fields and links.",
+      "saveFailed": "Could not save. Make sure the project link is not duplicated.",
+      "imageTooLarge": "Maximum size is 5 MB",
+      "imageType": "PNG / JPG / WEBP only",
+      "uploadFailed": "Could not upload the image"
+    },
+    "inquiryStatus": {
+      "new": "New",
+      "reviewing": "In review",
+      "contacted": "Contacted",
+      "closed": "Closed"
+    },
+    "projectState": {
+      "published": "Published",
+      "draft": "Draft",
+      "archived": "Archived"
+    }
+  },
+  "assistant": {
+    "panel": {
+      "digitalEdgeAssistant": "Digital Edge assistant",
+      "answersSiteInformation": "Answers from site information",
+      "minimizeChat": "Minimize chat",
+      "closeChat": "Close chat",
+      "chat": "Chat",
+      "sendMessageTeam": "Send a message to the team",
+      "chatHistory": "Chat history",
+      "temporaryUsageLimitWas": "The temporary usage limit was reached. Try later or send a message to the team.",
+      "couldLoadReplyRetry": "Could not load the reply. You can retry.",
+      "retry": "Retry",
+      "suggestedQuestions": "Suggested questions",
+      "typeQuestion": "Type your question",
+      "sendQuestion": "Send question",
+      "enterSendShiftEnter": "Enter to send · Shift+Enter for a new line",
+      "contactPage": "Contact page",
+      "disclosure": "An automated assistant that answers from site information and never promises unapproved prices or dates. Your messages may be forwarded to our team for follow-up; please don't share sensitive data.",
+      "typing": "The assistant is typing…",
+      "inputPlaceholder": "Type your question…",
+      "whatsapp": "Contact us on WhatsApp",
+      "sendToTeam": "Send my question to the team",
+      "notified": "Your message was forwarded to the team for follow-up.",
+      "followUps": "Related questions",
+      "restart": "New conversation",
+      "unavailable": "The assistant is temporarily unavailable. Send a message to the team or contact us on WhatsApp."
+    },
+    "widget": {
+      "openDigitalEdgeAssistant": "Open Digital Edge assistant",
+      "askMe": "Ask me"
+    },
+    "team": {
+      "intro": "Send your message to our team and it will reach the company inbox. No response time is promised here.",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Mobile or WhatsApp — optional",
+      "service": "Service",
+      "message": "Message",
+      "includeTranscript": "Include my conversation with the assistant for the team",
+      "consent": "I agree to processing my details to reply under the",
+      "privacyPolicy": "privacy policy",
+      "send": "Send message",
+      "sending": "Sending…",
+      "retry": "Try again",
+      "successTitle": "Your message reached our team",
+      "successText": "We sent your message to the team’s inbox and will contact you using the details you provided.",
+      "reference": "Reference",
+      "another": "Send another message",
+      "backToChat": "Back to the chat"
+    }
+  },
+  "contact": {
+    "page": {
+      "startProject": "START A PROJECT",
+      "contactUs": "CONTACT US",
+      "ideaClearSteps": "Your idea, in clear steps",
+      "letSDiscussNext": "Let’s discuss your next project",
+      "chooseServiceDescribeNeeds": "Choose a service, describe your needs and send your brief with contact details. Budget and timing are optional.",
+      "tellUsWhatWant": "Tell us what you want to achieve. We’ll review your inquiry and discuss scope and the next step.",
+      "whatHappensNext": "What happens next?",
+      "reviewNeedsBeforeProposing": "We review your needs before proposing implementation or defining cost and timing.",
+      "whatsapp": "WhatsApp",
+      "submittingInquiryQuotationDelivery": "Submitting an inquiry is not a quotation or delivery commitment. Your details are used to review and respond to your inquiry.",
+      "haveQuestion": "Have a question?",
+      "nextSteps": [
+        "Review your idea and requested service.",
+        "Discuss requirements and clarify questions.",
+        "Define a scope and a practical next step."
+      ]
+    }
+  },
+  "demos": {
+    "automationDemo": {
+      "requestReceived": "Request received",
+      "classifyNeed": "Classify need",
+      "createRecord": "Create record",
+      "humanReview": "Human review",
+      "updateStatus": "Update status",
+      "receiveDocument": "Receive document",
+      "extractData": "Extract data",
+      "validateFields": "Validate fields",
+      "humanApproval": "Human approval",
+      "saveResult": "Save result",
+      "illustrativeDemo": "ILLUSTRATIVE DEMO",
+      "scenario": "Scenario",
+      "customerRequest": "Customer request",
+      "documentProcessing": "Document processing",
+      "readyRun": "Ready to run",
+      "demoWorkflowComplete": "Demo workflow complete",
+      "humanApprovalBeforeProceeding": "Human approval before proceeding",
+      "sampleDataExternalIntegrations": "Sample data • no external integrations",
+      "pause": "Pause",
+      "runDemo": "Run demo",
+      "nextStep": "Next step"
+    },
+    "bookingDemo": {
+      "hello": "Hello there 👋",
+      "chooseTime": "Choose your time",
+      "demoBookingCompleted": "Demo booking completed",
+      "whatHelp": "What can we help you with?",
+      "chooseTime2": "Choose a time",
+      "demoAppointmentRealBooking": "Demo appointment. No real booking is sent.",
+      "appointmentDate": "Appointment date",
+      "confirmDemo": "Confirm demo",
+      "interactiveWebPrototypeNative": "Interactive web prototype, not a native app.",
+      "startAgain": "Start again"
+    },
+    "contentDemo": {
+      "illustrativeExample": "Illustrative example",
+      "platformsInstagramLinkedin": "Platforms: Instagram & LinkedIn",
+      "formatFocusedPostConsistent": "Format: A focused post with a consistent visual identity",
+      "readyReview": "Ready for review"
+    },
+    "demoPage": {
+      "webDemoSampleData": "WEB DEMO / SAMPLE DATA",
+      "realDataPaymentsBookings": "No real data, payments or bookings are used.",
+      "resetDemo": "Reset demo",
+      "couldTheseCapabilitiesWork": "Could these capabilities work for your project?",
+      "discussSimilarExperience": "Discuss a similar experience"
+    },
+    "demoWidgets": {
+      "preparingDemo": "Preparing the demo…"
+    },
+    "financeDemo": {
+      "resetExpenses": "Reset expenses",
+      "demoExpenses": "Demo expenses",
+      "entries": "Entries",
+      "expenseDescription": "Expense description",
+      "amount": "Amount",
+      "add": "Add",
+      "addExpenseUpdateSummary": "Add an expense to update the summary.",
+      "simplifiedIllustrationAccountingSystem": "A simplified illustration, not an accounting system for real use."
+    },
+    "inventoryDemo": {
+      "demoRevenue": "Demo revenue",
+      "unitsAvailable": "Units available",
+      "sales": "Sales",
+      "product": "Product",
+      "stock": "Stock",
+      "price": "Price",
+      "action": "Action",
+      "demoSaleRecordedInventory": "Demo sale recorded and inventory updated.",
+      "recordSale": "Record sale",
+      "recordSaleSeeTotals": "Record a sale and see the totals update."
+    },
+    "ordersDemo": {
+      "admin": "Admin",
+      "store": "Store",
+      "courier": "Courier",
+      "customer": "Customer",
+      "new": "New",
+      "preparing": "Preparing",
+      "courier2": "With courier",
+      "delivered": "Delivered",
+      "trackOrderStatus": "Track your order status",
+      "completed": "Completed",
+      "nextStage": "Next stage",
+      "rolesShareSameDemo": "Roles share the same demo orders. Change a status, then switch to customer view."
+    },
+    "page": {
+      "experienceLab": "THE EXPERIENCE LAB",
+      "understandingStartsTrying": "Understanding starts with trying.",
+      "workingWebDemonstrationsSample": "Working web demonstrations with sample data, designed to help you imagine your next solution.",
+      "interactiveConcept": "Interactive concept"
+    },
+    "storeDemo": {
+      "demoOrderCompleted": "Demo order completed",
+      "purchasePaymentWasMade": "No purchase or payment was made.",
+      "tryAgain": "Try again",
+      "demoProduct": "DEMO PRODUCT",
+      "everydayWorkBag": "Everyday work bag",
+      "exploreProductSelectionWorking": "Explore product selection and a working cart.",
+      "sar": "SAR",
+      "navy": "Navy",
+      "orange": "Orange",
+      "addCart": "Add to cart",
+      "quantity": "Quantity",
+      "decreaseQuantity": "Decrease quantity",
+      "increaseQuantity": "Increase quantity",
+      "completeDemoOrder": "Complete demo order"
+    },
+    "supportDemo": {
+      "demoSupportRequest": "Demo support request",
+      "intakeReviewResolutionConfirmation": "Intake → review → resolution → confirmation",
+      "localDemoOnlyActual": "Local demo only. No actual support ticket was sent.",
+      "describeIssue": "Describe the issue",
+      "priority": "Priority",
+      "normal": "Normal",
+      "high": "High",
+      "trySubmittingRequest": "Try submitting a request"
+    },
+    "websiteDemo": {
+      "desktopView": "Desktop view",
+      "mobileView": "Mobile view",
+      "company": "Company",
+      "services": "Services",
+      "studio": "Studio",
+      "explore": "Explore"
+    },
+    "meta": {
+      "interactiveDemo": "{name} — interactive demo",
+      "sampleData": "{task} An illustrative demo with sample data."
+    }
+  },
+  "designSystem": {
+    "motionReference": {
+      "motionGsap": "Motion (GSAP)",
+      "arabicMovesWholeLines": "Arabic moves by whole lines or words only. Nothing is hidden before hydration or without JavaScript. Edit values in animations/motion-tokens.ts.",
+      "replayDemos": "Replay demos",
+      "engineerDigitalFuture": "We engineer your digital future.",
+      "designBuildRunDigital": "We design, build and run digital solutions for factories, stores, companies and service organisations.",
+      "build": "We build",
+      "text": ", ",
+      "pauseAnimation": "Pause animation",
+      "playAnimation": "Play animation",
+      "simulateRouteChange": "Simulate a route change",
+      "page": "Page #",
+      "contentSlidesOnlyAfter": "Content slides in only after in-site navigation.",
+      "revealScroll": "Reveal on scroll",
+      "revealedOnceWhenReached": "Revealed once when reached.",
+      "item": "Item ",
+      "exampleSystemDashboard": "Example system dashboard",
+      "lineDriftsScrollingDesktop": "This line drifts with scrolling on desktop only."
+    },
+    "reference": {
+      "changesSaved": "Changes saved.",
+      "successToast": "Success toast",
+      "couldSendPleaseTry": "Could not send. Please try again.",
+      "errorToast": "Error toast",
+      "close": "Close",
+      "internalDevelopmentOnly": "INTERNAL — DEVELOPMENT ONLY",
+      "designSystem": "Design system",
+      "tokensComponentsTheirStates": "Tokens, components and their states. Switch language and theme from the header to review direction and colour. Full guide: docs/DESIGN-SYSTEM.md.",
+      "colourContrastWcag2": "Colour and contrast (WCAG 2.2 AA)",
+      "navyTextOrange": "Navy text on orange",
+      "whiteOrange": "White on orange",
+      "allowedText": "not allowed for text",
+      "colourBackground": "Colour / background",
+      "minimum": "Minimum",
+      "typography": "Typography",
+      "arabicIbmPlexSans": "Arabic: IBM Plex Sans Arabic. English: Manrope. Never letter-space Arabic.",
+      "engineerDigitalFuture": "We engineer your digital future",
+      "secondLevelSectionHeading": "A second-level section heading",
+      "thirdLevelSubheading": "A third-level subheading",
+      "bodyTextComfortableReading": "Body text at a comfortable reading size, with line height that keeps text clear on phones and desktops.",
+      "spacing": "Spacing",
+      "buttonsLinks": "Buttons and links",
+      "exploreWork": "Explore our work",
+      "quietAction": "Quiet action",
+      "archive": "Archive",
+      "icon": "With icon",
+      "disabled": "Disabled",
+      "sending": "Sending",
+      "small": "Small",
+      "linkButton": "Link as button",
+      "internalTextLink": "Internal text link:",
+      "external": "External:",
+      "opensNewTab": "opens in a new tab",
+      "formFields": "Form fields",
+      "howWouldLikeAddressed": "How you would like to be addressed.",
+      "required": "required",
+      "enterValidEmailAddress": "Enter a valid email address.",
+      "mobile": "Mobile",
+      "numberFormatValid": "The number format is valid.",
+      "disabledField": "Disabled field",
+      "editable": "Not editable",
+      "service": "Service",
+      "webDevelopment": "Web development",
+      "projectDetails": "Project details",
+      "pleaseAvoidSharingSensitive": "Please avoid sharing sensitive data.",
+      "iAgreeContactedAbout": "I agree to be contacted about my request.",
+      "requiredConsent": "Required consent",
+      "consentRequiredSendRequest": "Consent is required to send the request.",
+      "badgesCards": "Badges and cards",
+      "conceptDemo": "Concept demo",
+      "featured": "Featured",
+      "published": "Published",
+      "needsReview": "Needs review",
+      "clickableCard": "A clickable card",
+      "liveDemo": "Live demo",
+      "titleLinkCoversCard": "The title link covers the card while remaining a single link for screen readers.",
+      "staticCard": "A static card",
+      "link": "No link.",
+      "interactiveComponents": "Interactive components",
+      "openDialog": "Open dialog",
+      "confirmArchive": "Confirm archive",
+      "cancel": "Cancel",
+      "projectHiddenPublicPages": "The project will be hidden from public pages and kept in the admin.",
+      "howDoStart": "How do we start?",
+      "learnAboutNeedsDefine": "We learn about your needs, then define the scope together.",
+      "whoOwnsCode": "Who owns the code?",
+      "ownershipSetOutAgreement": "Ownership is set out in the agreement before work starts.",
+      "tabsExample": "Tabs example",
+      "build": "Build",
+      "websitesAppsSystems": "Websites, apps and systems.",
+      "design": "Design",
+      "identityInterfaces": "Identity and interfaces.",
+      "operate": "Operate",
+      "marketingStoreOperations": "Marketing and store operations.",
+      "loadingEmptyStates": "Loading and empty states",
+      "loading": "Loading",
+      "publishedWorkYet": "No published work yet",
+      "workAppearsOncePublished": "Work appears here once it is published from the admin.",
+      "requestProject": "Request a project"
+    },
+    "meta": {
+      "title": "Design system"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "pageFound": "Page not found.",
+      "linkMayHaveChanged": "The link may have changed or been mistyped. Head back home or explore our services.",
+      "backHome": "Back to home",
+      "metaTitle": "Page not found",
+      "metaDescription": "The page you requested does not exist on the Digital Edge website."
+    }
+  },
+  "faq": {
+    "page": {
+      "clearStartingPointProject": "A clear starting point for your project",
+      "answersAboutScopeDelivery": "Answers about scope, delivery and support. Project-specific commitments are defined in the agreement.",
+      "searchQuestions": "Search the questions",
+      "questions": "{length} questions",
+      "questionCategories": "Question categories",
+      "questionsMatchSearch": "No questions match your search",
+      "tryAnotherWordAsk": "Try another word, or ask us directly and we’ll answer.",
+      "clearSearch": "Clear search",
+      "resultOne": "{count} result",
+      "resultMany": "{count} results"
+    }
+  },
+  "home": {
+    "companyIntro": {
+      "aboutUs": "ABOUT US",
+      "partnerNextDigitalStep": "Your partner for the next digital step",
+      "bringDesignDevelopmentAutomation": "We bring design, development, automation and operations into a clear collaboration that starts with your needs. We agree priorities, review progress together and hand over the agreed work with documentation and access.",
+      "getKnowUs": "Get to know us",
+      "points": [
+        "Understand the need",
+        "Organized execution",
+        "Clear handover"
+      ]
+    },
+    "contactPrompt": {
+      "nextProjectStarts": "Your next project starts here",
+      "tellUsAboutIdea": "Tell us about your idea or challenge. We’ll shape the need and the next step together."
+    },
+    "faqPreview": {
+      "beforeStartFewAnswers": "Before we start, a few answers",
+      "haveIdea": "Have an idea?",
+      "letSDefineWhat": "Let’s define what your first step needs.",
+      "startProject": "Start your project",
+      "questions": "All questions"
+    },
+    "featuredCarousel": {
+      "projectCarousel": "project carousel",
+      "exploreProjects": "Explore projects",
+      "selectedProject": "Selected project",
+      "tryInterface": "Try the interface",
+      "previousProject": "Previous project",
+      "nextProject": "Next project"
+    },
+    "featuredWork": {
+      "selectedWork": "SELECTED WORK",
+      "exploreWhatBuild": "Explore what we can build",
+      "clearContextEachProject": "Clear context for each project, with an interactive demo where available.",
+      "selectedWorkAppear": "Selected work will appear here",
+      "exploreIllustrativeConceptsExperience": "Explore illustrative concepts in the experience lab.",
+      "experienceLab": "Experience lab",
+      "work": "All our work"
+    },
+    "hero": {
+      "partnerDigitalTransformation": "Your partner in digital transformation",
+      "playServices": "Play the services",
+      "pauseServices": "Pause the services",
+      "showcase": "{name} showcase"
+    },
+    "industriesPreview": {
+      "solutionsFitHowWork": "Solutions that fit how you work",
+      "industries": "All industries",
+      "servicesFit": "{length} services that fit"
+    },
+    "processSummary": {
+      "process": "OUR PROCESS",
+      "clearStepsDiscoveryHandover": "Clear steps from discovery to handover",
+      "projectStages": "Project stages",
+      "deliverable": "Deliverable: ",
+      "howWorkDetail": "How we work in detail"
+    },
+    "serviceFinder": {
+      "firstStep": "YOUR FIRST STEP",
+      "whatDoesProjectNeed": "What does your project need?",
+      "threeShortQuestionsClearer": "Three short questions for a clearer starting point. We review the final scope together.",
+      "chooseAnswer": "Choose an answer",
+      "showMySuggestion": "Show my suggestion",
+      "startingPointDiscuss": "A starting point to discuss",
+      "reviewExistingProjectBefore": "We review the existing project before defining improvements.",
+      "defineInitialScopePriorities": "We define the initial scope and priorities together.",
+      "startService": "Start with this service"
+    },
+    "servicesShowcase": {
+      "solutionsStartNeeds": "Solutions that start with your needs",
+      "eightServicesCoverBuilding": "Eight services that cover building, designing and running your solution. Choose a starting point and we’ll agree the scope together.",
+      "services": "All our services"
+    },
+    "technologies": {
+      "behindExperience": "BEHIND THE EXPERIENCE",
+      "technologyShapedAroundNeed": "Technology shaped around the need",
+      "theseToolsPowerSite": "These tools power this site. Your project stack depends on its requirements and integrations."
+    },
+    "whyEdge": {
+      "whyDigitalEdge": "WHY DIGITAL EDGE?",
+      "clearerCollaborationConsideredSteps": "Clearer collaboration. Considered steps.",
+      "whatMattersDuringDelivery": "What matters during delivery, and what you need afterward."
+    }
+  },
+  "industries": {
+    "industryDetail": {
+      "industries": "Industries",
+      "commonChallenges": "Common challenges",
+      "whatOftenHearBefore": "What we often hear before work starts, and what the solutions below address.",
+      "solutionsServices": "Solutions from our services",
+      "whereApplies": "Where it applies",
+      "industries2": "All industries"
+    },
+    "page": {
+      "digitalSolutionsShapedAround": "Digital solutions shaped around how you work.",
+      "workFactoriesStoresCompanies": "We work with factories, stores, companies and service organisations. Pick your sector to see the services that fit it.",
+      "industries": "Industries",
+      "examplesSector": "Examples in this sector",
+      "sectorDetails": "Sector details",
+      "servicesFitSector": "Services that fit this sector"
+    }
+  },
+  "insights": {
+    "article": {
+      "shapeProjectBrief": "Shape your project brief"
+    },
+    "page": {
+      "insights": "INSIGHTS",
+      "betterQuestionsClearerDecisions": "Better questions. Clearer decisions.",
+      "shortPracticalGuidesShape": "Short practical guides to shape your needs and understand your digital options.",
+      "readGuide": "Read the guide ↗"
+    }
+  },
+  "legal": {
+    "page": {
+      "legalPolicies": "LEGAL & POLICIES",
+      "informationAboutUsingWebsite": "Information about using this website and working with us.",
+      "draftUnderReview": "Draft under review",
+      "textInitialDraftAwaiting": "This text is an initial draft awaiting company approval and legal review; it is not a final binding version."
+    },
+    "documents": {
+      "privacy": {
+        "title": "Privacy policy",
+        "sections": [
+          {
+            "title": "Information we collect",
+            "body": "We collect information you submit through forms, including your name, email, contact details, project brief and attachments, plus limited technical data to prevent abuse."
+          },
+          {
+            "title": "Purpose",
+            "body": "Information is used to review and respond to your inquiry, manage agreed work and operate and protect the site."
+          },
+          {
+            "title": "Storage and access",
+            "body": "Inquiries are stored in a database and attachments in private file storage. Administrative access is restricted to the authorized account. Hosting and storage providers support site operation."
+          },
+          {
+            "title": "Your choices",
+            "body": "You can request correction or deletion using the contact form and your inquiry reference. Do not submit passwords, payment details or sensitive data."
+          },
+          {
+            "title": "Local preferences",
+            "body": "Browser storage may be used for non-sensitive interface preferences. Administration requires platform sign-in. No advertising trackers are added by default."
+          }
+        ]
+      },
+      "terms": {
+        "title": "Website terms",
+        "sections": [
+          {
+            "title": "Using the site",
+            "body": "The site presents services, examples and interactive concepts. Its content is not a binding offer or a guarantee of commercial results."
+          },
+          {
+            "title": "Interactive demos",
+            "body": "Demos use sample data and do not perform real payments or bookings. Do not use them for real data or production work."
+          },
+          {
+            "title": "Ownership and links",
+            "body": "Brand assets and work may not be reused without permission from their owners. External sites have their own policies."
+          }
+        ]
+      },
+      "contracting": {
+        "title": "Contracting, payment & cancellation",
+        "sections": [
+          {
+            "title": "Before work begins",
+            "body": "Requirements, deliverables, timing, fees, responsibilities and third-party costs are defined in a separate proposal and agreement. Submitting a form does not create a delivery commitment."
+          },
+          {
+            "title": "Payment and changes",
+            "body": "Payments, acceptance milestones and change requests are governed by the agreement. Scope changes require a review of cost and timing."
+          },
+          {
+            "title": "Cancellation and ownership",
+            "body": "Cancellation, amounts due and ownership of files, code and accounts are defined by the project agreement and completed work."
+          }
+        ]
+      },
+      "support": {
+        "title": "Support & maintenance",
+        "sections": [
+          {
+            "title": "Coverage",
+            "body": "Support covers the defects, updates, monitoring or backups defined in the agreement. Visiting the site does not establish an active support subscription."
+          },
+          {
+            "title": "Response and development",
+            "body": "Response times, hours, channels and priorities are defined in the plan. New features and out-of-scope changes are discussed separately."
+          }
+        ]
+      }
+    }
+  },
+  "portfolio": {
+    "demoShell": {
+      "sampleDataHasBeen": "Sample data has been reset.",
+      "fullScreenSupported": "Full screen is not supported here.",
+      "demoToolbar": "Demo toolbar",
+      "conceptDemoSampleData": "Concept demo · sample data",
+      "switchLanguage": "Switch language",
+      "reset": "Reset",
+      "exitFullScreen": "Exit full screen",
+      "fullScreen": "Full screen",
+      "requestSimilar": "Request similar",
+      "showToolbar": "Show toolbar",
+      "hideToolbar": "Hide toolbar",
+      "demoAvailableRightNow": "This demo is not available right now."
+    },
+    "pages": {
+      "tryProject": "Try the project",
+      "requestSimilarProject": "Request a similar project",
+      "services": "Services",
+      "service": "SERVICE ",
+      "exploreWork": "Explore the work",
+      "requestService": "Request this service",
+      "problemsSolve": "PROBLEMS WE SOLVE",
+      "who": "WHO IT IS FOR",
+      "capabilities": "CAPABILITIES",
+      "serviceScope": "Service scope",
+      "whatReceive": "WHAT YOU RECEIVE",
+      "agreedBeforeStart": "AGREED BEFORE WE START",
+      "whereUsed": "WHERE IT IS USED",
+      "solutionsService": "SOLUTIONS IN THIS SERVICE",
+      "solutionsService2": "Solutions in this service",
+      "solutionDetails": "Solution details",
+      "platformsWork": "PLATFORMS WE WORK ON",
+      "platforms": "Platforms",
+      "howDeliver": "HOW WE DELIVER",
+      "technologies": "Technologies",
+      "workServiceBeingPrepared": "Work for this service is being prepared and will be added when ready. You can request the service and discuss your needs with the team.",
+      "appliedConcepts": "APPLIED CONCEPTS",
+      "tryBeforeAsk": "Try before you ask.",
+      "conceptsBuiltTeamSample": "Concepts built by our team with sample data — not commissioned client work.",
+      "otherServices": "OTHER SERVICES",
+      "contactUs": "CONTACT US",
+      "letSShapeSimilar": "Let’s shape a similar experience for you.",
+      "describeIdeaTeamReview": "Describe your idea and the team will review it. Please avoid sharing sensitive data.",
+      "screens": "screens",
+      "problem": "THE PROBLEM",
+      "solution": "THE SOLUTION",
+      "features": "FEATURES",
+      "visualIdentity": "VISUAL IDENTITY",
+      "programmedScreens": "PROGRAMMED SCREENS",
+      "technology": "TECHNOLOGY",
+      "gallery": "GALLERY",
+      "conceptBuiltTeamSample": "A concept built by our team with sample data. No real payments, messages or orders are sent; demo data stays in your browser only.",
+      "projectBuildRoadmapLive": "This project is on the build roadmap and its live demo is not released yet. You can still request a similar project.",
+      "moreService": "MORE IN THIS SERVICE",
+      "appliedProjects": "APPLIED PROJECTS",
+      "builtAppliedConcepts": "{total} built applied concepts",
+      "all": "All",
+      "liveDemos": "Live demos",
+      "loadingDemo": "Loading demo…",
+      "threeUnavailable": "3D view unavailable on this device"
+    },
+    "relatedManagedProjects": {
+      "relatedProjects": "RELATED PROJECTS"
+    },
+    "showcase": {
+      "services": "{length} SERVICES",
+      "livingGalleryWhatBuild": "A living gallery of what we build.",
+      "scrollThroughServicesTheir": "Scroll through the services and their published work; applied concepts are built by our team with sample data.",
+      "live": "Live",
+      "demo": "Demo",
+      "workServiceBeingPrepared": "Work for this service is being prepared and will be added when ready. You can explore the service or request a project."
+    },
+    "status": {
+      "live": "Live demo available",
+      "in-progress": "In development",
+      "planned": "On the build roadmap"
+    },
+    "projectType": {
+      "website": "Website",
+      "store": "Online store",
+      "mobile-app": "Mobile app",
+      "admin-system": "Management system",
+      "ai-system": "AI system"
+    }
+  },
+  "process": {
+    "page": {
+      "wayWork": "THE WAY WE WORK",
+      "clarityEveryStep": "Clarity at every step.",
+      "structuredCommunicationStagedReviews": "Structured communication, staged reviews and deliverables you understand from the start.",
+      "stageProject": "A STAGE IN YOUR PROJECT",
+      "exampleDeliverable": "EXAMPLE DELIVERABLE",
+      "roleStage": "Your role in this stage",
+      "collaborationModelFits": "A collaboration model that fits.",
+      "clientRoles": [
+        "Share goals, users and known constraints.",
+        "Review scope, responsibilities and integrations.",
+        "Review the interfaces and consolidate feedback.",
+        "Try the features against agreed acceptance criteria.",
+        "Review handover, access, training and support."
+      ],
+      "models": [
+        {
+          "title": "Defined project",
+          "text": "Clear features, deliverables and price before execution."
+        },
+        {
+          "title": "Phased delivery",
+          "text": "An initial version followed by prioritized improvements."
+        },
+        {
+          "title": "Ongoing support",
+          "text": "Operations, maintenance and improvements within agreed coverage."
+        }
+      ]
+    }
+  },
+  "services": {
+    "page": {
+      "services": "OUR SERVICES",
+      "digitalServicesNextStep": "Digital services for your next step",
+      "designDevelopmentOperationsShaped": "Design, development and operations shaped around your needs. Every service has an agreed scope; demos illustrate possibilities and are not ready-made products.",
+      "serviceCategories": "Service categories",
+      "deliverablesCoverage": "Deliverables & coverage",
+      "details": "Details",
+      "tryConcept": "Try a concept",
+      "solutionsSector": "SOLUTIONS BY SECTOR",
+      "builtAroundHowWork": "Built around how you work",
+      "reviewWorkflowsUsersIntegrations": "We review workflows, users and integrations, then define the modules your business needs.",
+      "exploreSolution": "Explore solution →"
+    }
+  },
+  "site": {
+    "contactPopover": {
+      "contactChannels": "Contact channels",
+      "closeContactOptions": "Close contact options"
+    },
+    "footer": {
+      "commercialRegistration": "Commercial registration",
+      "vatNumber": "VAT number",
+      "companyVerificationQrCode": "Company verification QR code",
+      "explore": "Explore",
+      "exploreSite": "Explore the site",
+      "footerServices": "Footer services",
+      "sendMessageTeam": "Send a message to the team",
+      "rightsReserved": "All rights reserved.",
+      "legalLinks": "Legal links",
+      "backTop": "Back to top"
+    },
+    "header": {
+      "digitalEdgeHome": "Digital Edge — Home",
+      "mainNavigation": "Main navigation",
+      "showMenu": "Show {item} menu",
+      "switchLanguage": "التبديل إلى العربية",
+      "contactChannels": "Contact channels",
+      "closeMenu": "Close menu",
+      "openMenu": "Open menu",
+      "languageShort": "ع"
+    },
+    "mobileMenu": {
+      "mobileNavigation": "Mobile navigation",
+      "showMenu": "Show {item} menu"
+    },
+    "shell": {
+      "skipContent": "Skip to content",
+      "letSDiscussNext": "Let’s discuss your next project",
+      "tellUsAboutIdea": "Tell us about your idea or challenge and we’ll define the next step.",
+      "contribution": "Our contribution: ",
+      "tryProject": "Try project",
+      "backToTop": "Back to top"
+    },
+    "themeToggle": {
+      "useLightMode": "Use light mode",
+      "useDarkMode": "Use dark mode"
+    },
+    "meta": {
+      "defaultTitle": "DIGITAL EDGE | Digital & creative solutions",
+      "defaultDescription": "Websites, apps and business systems, design, marketing and automation."
+    }
+  },
+  "solutions": {
+    "page": {
+      "businessSolutions": "BUSINESS SOLUTIONS",
+      "businessWayWorking": "Your business. Your way of working.",
+      "solutionsShapedAroundOperations": "Solutions shaped around your operations and users, starting with today’s needs and a clear path forward.",
+      "customDevelopment": "CUSTOM DEVELOPMENT",
+      "exploreSolution": "Explore solution"
+    },
+    "solutionDetail": {
+      "solutionsCustomDevelopment": "SOLUTIONS / CUSTOM DEVELOPMENT",
+      "connectedModules": "CONNECTED MODULES",
+      "startWhatNeedGrow": "Start with what you need. Grow with clarity.",
+      "finalScopeDefinedAfter": "Final scope is defined after reviewing workflows, users and integrations.",
+      "dedicatedInterfaceModuleS": "A dedicated interface for this module’s data, tasks and permissions, with integrations defined around your organization.",
+      "discussSolution": "Discuss your solution",
+      "exploreWorkflow": "EXPLORE THE WORKFLOW",
+      "scenarioTry": "A scenario you can try.",
+      "illustrativeSampleCompleteReady": "An illustrative sample, not a complete ready-made product."
+    }
+  },
+  "three": {
+    "digitalScene": {
+      "digitalInterfacesSimplifiedView": "Digital interfaces — simplified view",
+      "n3dModelDragRotate": "3D model. Drag to rotate, or use direction controls.",
+      "simplifiedViewDevice": "Simplified view for this device",
+      "dragRotateModel": "Drag to rotate the model",
+      "webMobile": "Web & mobile",
+      "businessSystem": "Business system",
+      "automation": "Automation",
+      "rotateLeft": "Rotate left",
+      "rotateRight": "Rotate right",
+      "resetModel": "Reset model"
+    }
+  },
+  "work": {
+    "error": {
+      "projectsCouldLoaded": "Projects could not be loaded",
+      "pleaseTryAgainContact": "Please try again or contact us if the problem continues.",
+      "tryAgain": "Try again"
+    },
+    "page": {
+      "work": "OUR WORK",
+      "workExploreExperiencesTry": "Work to explore. Experiences to try.",
+      "clientProjectsTeamWork": "Client projects, team work and interactive concepts, with our contribution and demos where available.",
+      "projectCategory": "Project category",
+      "all": "All",
+      "searchProjects": "Search projects",
+      "searchProjects2": "Search projects",
+      "sortProjects": "Sort projects",
+      "featuredFirst": "Featured first",
+      "latest": "Latest",
+      "serviceSWorkShown": "This service’s work is shown above as built concepts.",
+      "projects": "projects",
+      "matchingProjects": "No matching projects",
+      "newWorkAppear": "New work will appear here",
+      "exploreExperienceLabAdjust": "Explore our experience lab or adjust your search.",
+      "resetFilters": "Reset filters",
+      "openExperienceLab": "Open the experience lab"
+    },
+    "projectDetail": {
+      "ideaChallenge": "The idea & challenge",
+      "solution": "The solution",
+      "contribution": "Our contribution",
+      "results": "Results",
+      "previewProjectPublished": "Preview — this project is published.",
+      "previewVisitorsCannotSee": "Preview — visitors cannot see this project.",
+      "backEditing": "Back to editing",
+      "behindExperience": "BEHIND THE EXPERIENCE",
+      "needExecution": "From need to execution.",
+      "technologies": "Technologies",
+      "illustrativeConceptSampleData": "An illustrative concept with sample data, not a client commission or a production-ready product.",
+      "exploreExperience": "Explore the experience",
+      "tryDemo": "Try the demo",
+      "openDemo": "Open demo",
+      "watchWalkthrough": "Watch walkthrough",
+      "openWebsite": "Open website",
+      "requestSimilarProject": "Request a similar project"
+    },
+    "projectGallery": {
+      "enlargeImage": "Enlarge image: ",
+      "enlargeImage2": "Enlarge image",
+      "viewProjectImage": "View project image ",
+      "projectImageGallery": "Project image gallery",
+      "closeGallery": "Close gallery",
+      "previousImage": "Previous image",
+      "nextImage": "Next image"
+    },
+    "kind": {
+      "demo": "Concept demo",
+      "team": "Team work",
+      "client": "Client project"
+    }
+  },
+  "inquiry": {
+    "options": {
+      "helpChoose": "Help me choose",
+      "audience": {
+        "customers": "Customers",
+        "employees": "Employees",
+        "businesses": "Businesses",
+        "multiple": "Multiple audiences"
+      },
+      "stage": {
+        "new": "New project",
+        "existing": "Improve an existing project"
+      },
+      "features": {
+        "admin-dashboard": "Admin dashboard",
+        "user-accounts": "User accounts",
+        "online-payments": "Online payments",
+        "notifications": "Notifications",
+        "reports": "Reports",
+        "multi-language": "Multiple languages",
+        "tool-integration": "Tool integration",
+        "document-processing": "Document processing",
+        "internal-assistant": "Internal assistant",
+        "approvals": "Approvals"
+      }
+    },
+    "fieldErrors": {
+      "service": "Choose a service or “Help me choose”.",
+      "detailsShort": "Enter a description of at least 10 characters.",
+      "detailsLong": "The description is longer than the 8,000-character limit.",
+      "detailsLinks": "The description contains too many links. Keep it to 5 or fewer.",
+      "name": "Enter a name of at least two characters.",
+      "email": "Enter a valid email address, such as name@example.com.",
+      "phone": "Enter a valid phone number with 7 to 15 digits, such as +966 5x xxx xxxx.",
+      "consent": "Please agree to the privacy policy to send your request.",
+      "summary": "Please review the fields highlighted in red."
+    },
+    "errors": {
+      "invalid": "The details could not be accepted. Review the fields and try again.",
+      "too_fast": "The form was submitted unusually fast. Wait a few seconds and send it again.",
+      "file_size": "The attachment must be no larger than 2 MB.",
+      "file_type": "Only PDF, PNG and JPG attachments are allowed.",
+      "rate_limit": "You reached the temporary sending limit. Try again shortly or contact us on WhatsApp.",
+      "save_failed": "Your request could not be saved right now. Your entries are still here; please try again.",
+      "origin": "The request origin could not be verified. Reload the page and try again.",
+      "email_unavailable": "The sending service is not available right now, so your request was not sent. Your entries are still here; try later or contact us on WhatsApp or email.",
+      "delivery_failed": "Your request could not be sent because of a temporary server problem. Your entries are still here; press “Try again”.",
+      "connection": "Could not reach the server. Check your connection; your entries are still here and you can try again."
+    },
+    "form": {
+      "required": "required",
+      "requiredNote": "Fields marked * are required.",
+      "optional": "optional",
+      "sending": "Sending…",
+      "retry": "Try again",
+      "send": "Send request",
+      "sendMessage": "Send message",
+      "nextStep": "Next step",
+      "back": "Back",
+      "attachment": "Attach a brief or reference — optional",
+      "attachmentRemove": "Remove attachment",
+      "successEyebrow": "SENT",
+      "successProjectTitle": "Your project request reached our team.",
+      "successContactTitle": "Your message reached our team.",
+      "successText": "We sent your details to the team’s inbox. We’ll review them and contact you using the details you provided.",
+      "successLogged": "Local development mode: the message was written to the server log, not sent to a real inbox.",
+      "reference": "Reference",
+      "newRequest": "Send another request"
+    },
+    "labels": {
+      "headings": [
+        "What would you like to build?",
+        "Shape the requirements",
+        "How can we reach you?",
+        "Review your project brief"
+      ],
+      "step": "Step {current} / {total}",
+      "service": "Service",
+      "chooseService": "Choose a service",
+      "whoUse": "Who will use it? — optional",
+      "chooseAudience": "Choose an audience",
+      "projectStage": "Project stage",
+      "initialFeatures": "Initial features — optional",
+      "details": "Project details",
+      "message": "Your request",
+      "detailsPlaceholder": "What would you like to achieve? What matters most?",
+      "budget": "Budget — optional",
+      "budgetPlaceholder": "You can write: I need an estimate",
+      "timeline": "Timeline or deadline — optional",
+      "timelinePlaceholder": "e.g. within 3 months",
+      "name": "Name",
+      "organization": "Organization — optional",
+      "email": "Email",
+      "phone": "Mobile or WhatsApp — optional",
+      "additional": "Additional details — optional",
+      "summaryService": "Service",
+      "summaryStage": "Project stage",
+      "summaryAudience": "Audience",
+      "summaryDescription": "Description",
+      "summaryFeatures": "Features",
+      "summaryBudget": "Budget and timeline",
+      "summaryContact": "Contact",
+      "briefNote": "This is an initial brief, not a quotation or commitment to deliver.",
+      "consent": "I agree to processing my information to respond to this request under the",
+      "privacyPolicy": "privacy policy",
+      "footnote": "Your details go to our team’s inbox only and are never sent to third parties for advertising.",
+      "exploreWork": "Explore our work",
+      "fallbackContact": "You can also reach us directly:"
+    }
+  }
+}

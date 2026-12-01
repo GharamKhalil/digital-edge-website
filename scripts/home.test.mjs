@@ -39,7 +39,8 @@ test('the industries section reads the four sectors from the registry and links 
 
 test('closing call to action and footer follow the plan', () => {
   const cta = read('features/home/sections/ContactPrompt.tsx');
-  assert.match(cta, /مشروعك القادم يبدأ هنا/);
+  assert.match(cta, /home.contactPrompt./);
+  assert.match(read('locales/ar.json'), /مشروعك القادم يبدأ هنا/);
   assert.match(cta, /\/project-builder/);
   const footer = loadTs(new URL('../config/footer.ts', import.meta.url));
   const {serviceCatalog} = loadTs(new URL('../content/catalog/services.ts', import.meta.url));

@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "matching": {
+    "minConfidence": 0.5,
+    "minMatchedWeight": 1.6,
+    "ambiguityMargin": 0.06
+  },
+  "messages": {
+    "greeting": {
+      "ar": "مرحبًا بك في ديجيتال إيدج! أستطيع الإجابة عن خدماتنا وطريقة بدء المشروع والتواصل مع الفريق. كيف أساعدك؟",
+      "en": "Welcome to Digital Edge! I can answer questions about our services, how to start a project and how to reach the team. How can I help?"
+    },
+    "greetingReply": {
+      "ar": "أهلًا بك! اسألني عن خدماتنا، أو طريقة بدء مشروعك، أو التواصل مع الفريق.",
+      "en": "Hello! Ask me about our services, how to start your project, or how to reach the team."
+    },
+    "thanksReply": {
+      "ar": "العفو! إذا احتجت أي شيء آخر فأنا هنا.",
+      "en": "You're welcome! I'm here if you need anything else."
+    },
+    "unknown": {
+      "ar": "لم أتمكن من العثور على إجابة دقيقة لهذا السؤال، ويسعد فريقنا بمساعدتك مباشرة.",
+      "en": "I couldn't find an accurate answer to this question, and our team will be happy to help you directly."
+    },
+    "unknownNotified": {
+      "ar": "أرسلتُ سؤالك إلى الفريق للمتابعة.",
+      "en": "I've forwarded your question to the team for follow-up."
+    },
+    "leadNote": {
+      "ar": "إذا أردت البدء، أرسل تفاصيل مشروعك من صفحة «ابدأ مشروعك»، وسيراجعها الفريق ويتواصل معك.",
+      "en": "When you're ready, send your project details from the “Start a project” page and the team will review them and contact you."
+    },
+    "contextPrefix": {
+      "ar": "بخصوص {topic}:",
+      "en": "About {topic}:"
+    },
+    "whatsappPrefill": {
+      "ar": "مرحبًا، لدي سؤال لم يجد المساعد في موقع ديجيتال إيدج إجابته:\n«{question}»",
+      "en": "Hello, I have a question the Digital Edge website assistant could not answer:\n“{question}”"
+    },
+    "whatsappGeneral": {
+      "ar": "مرحبًا، أود الاستفسار عن خدمات ديجيتال إيدج.",
+      "en": "Hello, I'd like to ask about Digital Edge services."
+    },
+    "contactReceived": {
+      "ar": "شكرًا لمشاركة بيانات تواصلك.",
+      "en": "Thanks for sharing your contact details."
+    },
+    "contactNotified": {
+      "ar": "أرسلتُها إلى الفريق مع محادثتنا ليتواصل معك.",
+      "en": "I've sent them to the team with our conversation so they can contact you."
+    },
+    "contactNotSent": {
+      "ar": "لإيصالها إلى الفريق، استخدم تبويب «إرسال رسالة للفريق» أعلى هذه النافذة.",
+      "en": "To pass them to the team, use the “Send a message to the team” tab above."
+    }
+  },
+  "suggestions": {
+    "ar": [
+      "ما الخدمات التي تقدمونها؟",
+      "كيف أبدأ مشروعًا معكم؟",
+      "ما المعلومات المطلوبة لتقدير المشروع؟",
+      "هل تطورون تطبيقات الجوال؟",
+      "كيف تُحدد التكلفة والمدة؟",
+      "كيف أتواصل معكم؟"
+    ],
+    "en": [
+      "What services do you offer?",
+      "How do I start a project with you?",
+      "What information do you need to estimate a project?",
+      "Do you build mobile apps?",
+      "How are cost and timing determined?",
+      "How can I contact you?"
+    ]
+  },
+  "templates": {
+    "serviceQuestions": {
+      "ar": [
+        "ما هي خدمة {name}؟",
+        "هل تقدمون {name}؟",
+        "هل تطورون {shortName}؟"
+      ],
+      "en": [
+        "What is your {name} service?",
+        "Do you offer {name}?",
+        "Do you build {shortName}?"
+      ]
+    },
+    "serviceAnswer": {
+      "ar": "{summary}\nمن قدراتها: {capabilities}.\nما تستلمه عادة: {deliverables}.",
+      "en": "{summary}\nCapabilities include: {capabilities}.\nWhat you typically receive: {deliverables}."
+    },
+    "supportQuestion": {
+      "ar": "هل تقدمون الصيانة والدعم الفني؟",
+      "en": "Do you offer maintenance and support?"
+    },
+    "supportAnswer": {
+      "ar": "{summary}\nتشمل بحسب الخطة: {features}.",
+      "en": "{summary}\nDepending on the plan it includes: {features}."
+    },
+    "projectQuestions": {
+      "ar": [
+        "ما هو مشروع {name}؟",
+        "نموذج {sector}"
+      ],
+      "en": [
+        "What is {name}?",
+        "{sector} example"
+      ]
+    },
+    "projectAnswerLive": {
+      "ar": "{summary} هذا نموذج تطبيقي ببيانات افتراضية، ويمكنك تجربته مباشرة.",
+      "en": "{summary} This is a concept project with sample data, and you can try it live."
+    },
+    "projectAnswerPlanned": {
+      "ar": "{summary} هذا نموذج تطبيقي ببيانات افتراضية، والتجربة المباشرة ضمن خطة التنفيذ.",
+      "en": "{summary} This is a concept project with sample data; a live demo is on the roadmap."
+    },
+    "projectListItem": {
+      "ar": "• {name} ({sector})",
+      "en": "• {name} ({sector})"
+    },
+    "projectListItemLive": {
+      "ar": "• {name} ({sector}) — تجربة مباشرة متاحة",
+      "en": "• {name} ({sector}) — live demo available"
+    },
+    "labels": {
+      "ar": {
+        "startProject": "ابدأ مشروعك",
+        "contact": "تواصل معنا",
+        "support": "الدعم والصيانة",
+        "faq": "الأسئلة الشائعة",
+        "projectDetails": "تفاصيل المشروع",
+        "tryProject": "جرّب {name}",
+        "requestSimilar": "اطلب مشروعًا مشابهًا"
+      },
+      "en": {
+        "startProject": "Start a project",
+        "contact": "Contact us",
+        "support": "Support & maintenance",
+        "faq": "FAQ",
+        "projectDetails": "Project details",
+        "tryProject": "Try {name}",
+        "requestSimilar": "Request a similar project"
+      }
+    }
+  }
+}

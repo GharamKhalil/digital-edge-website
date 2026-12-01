@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { useSite } from '../../../shared/site/LanguageProvider';
 
 export type StageContext = {
   THREE: typeof THREE;
@@ -28,6 +29,7 @@ export type StageBuild = (ctx: StageContext) => void | (() => void);
 export function ThreeStage({ build, className = '', label, fallback, deps = [] }: {
   build: StageBuild; className?: string; label: string; fallback?: React.ReactNode; deps?: unknown[];
 }) {
+  const { t } = useSite();
   const host = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -123,7 +125,7 @@ export function ThreeStage({ build, className = '', label, fallback, deps = [] }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
   return <div ref={host} className={'three-stage-host ' + className}>
-    {failed && <div className="three-fallback" role="status">{fallback ?? 'العرض ثلاثي الأبعاد غير متاح على هذا الجهاز / 3D view unavailable on this device'}</div>}
+    {failed && <div className="three-fallback" role="status">{fallback ?? t('portfolio.pages.threeUnavailable')}</div>}
   </div>;
 }
 

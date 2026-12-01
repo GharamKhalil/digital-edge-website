@@ -1,0 +1,532 @@
+{
+  "version": 1,
+  "note": "كل مجموعة تجمع كلمات بنفس المعنى (عربية فصحى وعامية وإنجليزية). أضف كلمة إلى مجموعة ليفهمها المساعد كمرادف. العبارات متعددة الكلمات مسموحة.",
+  "groups": [
+    {
+      "id": "price",
+      "terms": [
+        "سعر",
+        "اسعار",
+        "تكلفه",
+        "تكاليف",
+        "كم يكلف",
+        "كم تكلف",
+        "بكم",
+        "كم السعر",
+        "ميزانيه",
+        "تسعير",
+        "فلوس",
+        "price",
+        "prices",
+        "pricing",
+        "cost",
+        "costs",
+        "how much",
+        "budget",
+        "rate",
+        "rates",
+        "charge",
+        "كم تاخذون",
+        "تاخذون",
+        "يكلفني",
+        "تكلفني",
+        "fee",
+        "fees"
+      ]
+    },
+    {
+      "id": "duration",
+      "terms": [
+        "مده",
+        "وقت",
+        "كم يستغرق",
+        "كم ياخذ",
+        "متى يخلص",
+        "متى تسلمون",
+        "موعد التسليم",
+        "جدول زمني",
+        "how long",
+        "duration",
+        "timeline",
+        "time",
+        "deadline",
+        "turnaround",
+        "تخلصون",
+        "تخلص",
+        "يخلص",
+        "تنتهون",
+        "تسلمون",
+        "finish",
+        "finished",
+        "ready"
+      ]
+    },
+    {
+      "id": "start",
+      "terms": [
+        "ابدا",
+        "ابدأ",
+        "بدء",
+        "بدايه",
+        "انطلاق",
+        "start",
+        "begin",
+        "kick off",
+        "get started",
+        "يبدا",
+        "نبدا",
+        "تبدا",
+        "يبدأ",
+        "البدء"
+      ]
+    },
+    {
+      "id": "request",
+      "terms": [
+        "طلب",
+        "اطلب",
+        "ارسال طلب",
+        "نموذج",
+        "استماره",
+        "request",
+        "order",
+        "form",
+        "submit",
+        "apply",
+        "hire"
+      ]
+    },
+    {
+      "id": "contact",
+      "terms": [
+        "تواصل",
+        "اتواصل",
+        "اتصال",
+        "اكلمكم",
+        "اكلم",
+        "كلموني",
+        "contact",
+        "reach",
+        "get in touch",
+        "call",
+        "talk",
+        "يتواصل",
+        "نتواصل",
+        "تتواصلون"
+      ]
+    },
+    {
+      "id": "website",
+      "terms": [
+        "موقع",
+        "مواقع",
+        "موقع الكتروني",
+        "ويب",
+        "صفحه",
+        "website",
+        "websites",
+        "site",
+        "web",
+        "webpage"
+      ]
+    },
+    {
+      "id": "webapp",
+      "terms": [
+        "تطبيق ويب",
+        "منصه ويب",
+        "web app",
+        "web application",
+        "web platform"
+      ]
+    },
+    {
+      "id": "app",
+      "terms": [
+        "تطبيق",
+        "تطبيقات",
+        "ابلكيشن",
+        "جوال",
+        "موبايل",
+        "اندرويد",
+        "ايفون",
+        "ايوس",
+        "app",
+        "apps",
+        "application",
+        "mobile",
+        "android",
+        "ios",
+        "iphone"
+      ]
+    },
+    {
+      "id": "store",
+      "terms": [
+        "متجر",
+        "متاجر",
+        "محل الكتروني",
+        "تجاره الكترونيه",
+        "بيع اونلاين",
+        "store",
+        "stores",
+        "shop",
+        "ecommerce",
+        "e-commerce",
+        "online store",
+        "sell online"
+      ]
+    },
+    {
+      "id": "system",
+      "terms": [
+        "نظام",
+        "انظمه",
+        "لوحه تحكم",
+        "داشبورد",
+        "برنامج اداري",
+        "erp",
+        "crm",
+        "system",
+        "systems",
+        "dashboard",
+        "admin panel",
+        "management system",
+        "software"
+      ]
+    },
+    {
+      "id": "design",
+      "terms": [
+        "تصميم",
+        "تصاميم",
+        "واجهات",
+        "واجهه",
+        "ui",
+        "ux",
+        "ui/ux",
+        "تجربه المستخدم",
+        "design",
+        "designs",
+        "interface",
+        "user experience"
+      ]
+    },
+    {
+      "id": "branding",
+      "terms": [
+        "هويه",
+        "هويه بصريه",
+        "شعار",
+        "لوقو",
+        "لوجو",
+        "براند",
+        "علامه تجاريه",
+        "branding",
+        "brand",
+        "logo",
+        "identity"
+      ]
+    },
+    {
+      "id": "ai",
+      "terms": [
+        "ذكاء اصطناعي",
+        "ذكاء",
+        "اتمته",
+        "شات بوت",
+        "روبوت",
+        "بوت",
+        "مساعد ذكي",
+        "وكيل",
+        "ai",
+        "artificial intelligence",
+        "automation",
+        "chatbot",
+        "bot",
+        "agent"
+      ]
+    },
+    {
+      "id": "marketing",
+      "terms": [
+        "تسويق",
+        "سوشيال ميديا",
+        "سوشل ميديا",
+        "تواصل اجتماعي",
+        "انستقرام",
+        "انستا",
+        "تيك توك",
+        "سناب",
+        "اعلانات",
+        "حملات",
+        "marketing",
+        "social media",
+        "instagram",
+        "tiktok",
+        "snapchat",
+        "ads",
+        "campaigns"
+      ]
+    },
+    {
+      "id": "store-ops",
+      "terms": [
+        "اداره المتجر",
+        "تشغيل المتجر",
+        "ادارة متجر",
+        "تشغيل متجر",
+        "نون",
+        "امازون",
+        "سله",
+        "زد",
+        "ترينديول",
+        "store operations",
+        "manage my store",
+        "run my store",
+        "noon",
+        "amazon",
+        "salla",
+        "zid",
+        "trendyol",
+        "marketplace"
+      ]
+    },
+    {
+      "id": "support",
+      "terms": [
+        "دعم",
+        "دعم فني",
+        "صيانه",
+        "متابعه فنيه",
+        "support",
+        "maintenance",
+        "technical support"
+      ]
+    },
+    {
+      "id": "existing",
+      "terms": [
+        "قائم",
+        "موجود",
+        "حالي",
+        "قديم",
+        "جاهز",
+        "existing",
+        "current",
+        "old",
+        "already have"
+      ]
+    },
+    {
+      "id": "modify",
+      "terms": [
+        "تعديل",
+        "اعدل",
+        "تحديث",
+        "تحسين",
+        "اعاده تصميم",
+        "modify",
+        "edit",
+        "update",
+        "improve",
+        "redesign",
+        "upgrade"
+      ]
+    },
+    {
+      "id": "demo",
+      "terms": [
+        "تجربه",
+        "تجارب",
+        "ديمو",
+        "نموذج تجريبي",
+        "نماذج",
+        "demo",
+        "demos",
+        "try",
+        "sample",
+        "example"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "terms": [
+        "اعمال",
+        "اعمالكم",
+        "مشاريع",
+        "مشاريعكم",
+        "معرض",
+        "بورتفوليو",
+        "portfolio",
+        "work",
+        "projects",
+        "case studies"
+      ]
+    },
+    {
+      "id": "ownership",
+      "terms": [
+        "ملكيه",
+        "يملك",
+        "الكود",
+        "سورس",
+        "السورس كود",
+        "ownership",
+        "own",
+        "source code",
+        "code"
+      ]
+    },
+    {
+      "id": "payment",
+      "terms": [
+        "دفع",
+        "دفعات",
+        "الدفع",
+        "بوابه دفع",
+        "مدى",
+        "فيزا",
+        "payment",
+        "payments",
+        "pay",
+        "payment gateway",
+        "visa"
+      ]
+    },
+    {
+      "id": "hosting",
+      "terms": [
+        "استضافه",
+        "دومين",
+        "نطاق",
+        "سيرفر",
+        "hosting",
+        "domain",
+        "server"
+      ]
+    },
+    {
+      "id": "language",
+      "terms": [
+        "لغتين",
+        "عربي",
+        "انجليزي",
+        "ثنائي اللغه",
+        "bilingual",
+        "arabic",
+        "english",
+        "two languages",
+        "multilingual"
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "terms": [
+        "واتساب",
+        "واتس اب",
+        "واتس",
+        "whatsapp",
+        "whats app"
+      ]
+    },
+    {
+      "id": "email",
+      "terms": [
+        "بريد",
+        "ايميل",
+        "البريد الالكتروني",
+        "email",
+        "e-mail",
+        "mail"
+      ]
+    },
+    {
+      "id": "phone",
+      "terms": [
+        "هاتف",
+        "جوال",
+        "رقم",
+        "رقمكم",
+        "phone",
+        "number",
+        "mobile number"
+      ]
+    },
+    {
+      "id": "meeting",
+      "terms": [
+        "اجتماع",
+        "موعد",
+        "استشاره",
+        "مكالمه",
+        "meeting",
+        "call",
+        "consultation",
+        "appointment"
+      ]
+    },
+    {
+      "id": "company",
+      "terms": [
+        "شركه",
+        "الشركه",
+        "ديجيتال ايدج",
+        "digital edge",
+        "company",
+        "agency"
+      ]
+    },
+    {
+      "id": "process",
+      "terms": [
+        "مراحل",
+        "خطوات",
+        "منهجيه",
+        "طريقه العمل",
+        "process",
+        "stages",
+        "steps",
+        "phases",
+        "methodology"
+      ]
+    },
+    {
+      "id": "factory",
+      "terms": [
+        "مصنع",
+        "مصانع",
+        "انتاج",
+        "factory",
+        "factories",
+        "manufacturing",
+        "production"
+      ]
+    },
+    {
+      "id": "human",
+      "terms": [
+        "موظف",
+        "شخص",
+        "بشري",
+        "خدمه العملاء",
+        "human",
+        "person",
+        "agent",
+        "customer service",
+        "someone"
+      ]
+    },
+    {
+      "id": "info",
+      "terms": [
+        "معلومات",
+        "بيانات",
+        "تفاصيل",
+        "info",
+        "information",
+        "details"
+      ]
+    }
+  ]
+}

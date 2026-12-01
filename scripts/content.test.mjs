@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {bilingualProblems, pairProblems, sourceFiles, translationPairs} from './i18n-scan.mjs';
+import {bilingualProblems, inlinePairs, localeLeaves, localeProblems, messageKeysUsed, sourceFiles} from './i18n-scan.mjs';
 import {loadTs} from './load-ts.mjs';
 
 const load = file => loadTs(new URL('../' + file, import.meta.url));
@@ -15,18 +15,26 @@ const {articles} = load('content/articles.ts');
 const {pageSeo} = load('content/seo.ts');
 const seo = load('lib/seo.ts');
 
-test('every inline translation pair has both languages, each in its own script', () => {
-  const problems = [];
-  let pairs = 0;
-  for (const file of sourceFiles()) {
-    if (file.split(path.sep).includes('admin')) continue; // لوحة الإدارة عربية للمالكة (المرحلة 11)
-    for (const pair of translationPairs(fs.readFileSync(file, 'utf8'))) {
-      pairs++;
-      for (const problem of pairProblems(pair)) problems.push(file + ': ' + problem + ' — ' + pair.ar.slice(0, 40) + ' / ' + pair.en.slice(0, 40));
-    }
+const locales = {ar: JSON.parse(fs.readFileSync('locales/ar.json', 'utf8')), en: JSON.parse(fs.readFileSync('locales/en.json', 'utf8'))};
+
+test('interface text lives in locales/ar.json and locales/en.json with matching keys, placeholders and scripts', () => {
+  assert.ok(localeLeaves(locales.en).length > 700, 'translation files hold the interface text');
+  assert.deepEqual(localeProblems(locales.ar, locales.en), []);
+});
+
+test('components use translation keys that exist and contain no inline text pairs', () => {
+  const keys = new Set(localeLeaves(locales.en).map(([key]) => key));
+  const missing = [], inline = [];
+  let used = 0;
+  for (const file of sourceFiles(['app', 'features', 'shared', 'components', 'lib'])) {
+    if (file.split(path.sep).includes('ui')) continue;
+    const source = fs.readFileSync(file, 'utf8');
+    for (const key of messageKeysUsed(source)) { used++; if (!keys.has(key)) missing.push(file + ': ' + key); }
+    for (const pair of inlinePairs(source)) inline.push(file + ': ' + pair);
   }
-  assert.ok(pairs > 500, 'scanner found ' + pairs + ' pairs');
-  assert.deepEqual(problems, []);
+  assert.ok(used > 600, 'found ' + used + ' translated texts');
+  assert.deepEqual(missing, []);
+  assert.deepEqual(inline, []);
 });
 
 test('the language is read from useSite, not inferred from a translation pair', () => {

@@ -4,10 +4,10 @@ import { RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { useSite } from '../../../components/site';
 export function OrdersDemo() {
-  const { t } = useSite(); const init = [0, 0, 1]; const [orders, setOrders] = useState(init); const [role, setRole] = useState(0); const roles = [t('الإدارة', 'Admin'), t('المتجر', 'Store'), t('المندوب', 'Courier'), t('العميل', 'Customer')]; const states = [t('جديد', 'New'), t('قيد التجهيز', 'Preparing'), t('مع المندوب', 'With courier'), t('تم التسليم', 'Delivered')]; return <div className="demo-panel">
+  const { t } = useSite(); const init = [0, 0, 1]; const [orders, setOrders] = useState(init); const [role, setRole] = useState(0); const roles = [t('demos.ordersDemo.admin'), t('demos.ordersDemo.store'), t('demos.ordersDemo.courier'), t('demos.ordersDemo.customer')]; const states = [t('demos.ordersDemo.new'), t('demos.ordersDemo.preparing'), t('demos.ordersDemo.courier2'), t('demos.ordersDemo.delivered')]; return <div className="demo-panel">
     <div className="demo-panel-top">
       <span>ORDERS / DEMO</span>
-      <button className="icon-button" onClick={() => setOrders(init)} aria-label={t('إعادة البداية', 'Reset')}>
+      <button className="icon-button" onClick={() => setOrders(init)} aria-label={t('common.reset')}>
         <RotateCcw size={16} />
       </button>
     </div>
@@ -23,14 +23,14 @@ export function OrdersDemo() {
           {states[o]}
         </span>
         {role === 3 ? <small>
-          {t('تتبّع حالة طلبك', 'Track your order status')}
+          {t('demos.ordersDemo.trackOrderStatus')}
         </small> : <button className="small-btn" disabled={o === 3 || (role === 1 && o >= 2) || (role === 2 && o !== 2)} onClick={() => setOrders(all => all.map((x, n) => i === n ? Math.min(3, x + 1) : x))}>
-          {o === 3 ? t('مكتمل', 'Completed') : t('المرحلة التالية', 'Next stage')}
+          {o === 3 ? t('demos.ordersDemo.completed') : t('demos.ordersDemo.nextStage')}
         </button>}
       </div>)}
     </div>
     <p className="demo-notice">
-      {t('الأدوار تعرض الطلبات نفسها. غيّر الحالة ثم انتقل لواجهة العميل.', 'Roles share the same demo orders. Change a status, then switch to customer view.')}
+      {t('demos.ordersDemo.rolesShareSameDemo')}
     </p>
   </div>;
 }

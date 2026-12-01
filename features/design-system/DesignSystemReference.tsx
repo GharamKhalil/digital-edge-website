@@ -19,8 +19,8 @@ function ToastDemo() {
   const {t} = useSite();
   const show = useToast();
   return <div className="dsr-row">
-    <Button variant="secondary" onClick={() => show(t('حُفظت التغييرات.', 'Changes saved.'), 'success')}>{t('تنبيه نجاح', 'Success toast')}</Button>
-    <Button variant="secondary" onClick={() => show(t('تعذّر الإرسال. حاول مرة أخرى.', 'Could not send. Please try again.'), 'error')}>{t('تنبيه خطأ', 'Error toast')}</Button>
+    <Button variant="secondary" onClick={() => show(t('designSystem.reference.changesSaved'), 'success')}>{t('designSystem.reference.successToast')}</Button>
+    <Button variant="secondary" onClick={() => show(t('designSystem.reference.couldSendPleaseTry'), 'error')}>{t('designSystem.reference.errorToast')}</Button>
   </div>;
 }
 
@@ -28,19 +28,19 @@ export function DesignSystemReference() {
   const {t, lang} = useSite();
   const [dialogOpen, setDialogOpen] = useState(false);
   const themes = Object.keys(brand.themes) as ThemeName[];
-  return <ToastProvider closeLabel={t('إغلاق', 'Close')}>
+  return <ToastProvider closeLabel={t('designSystem.reference.close')}>
     <div className="container dsr">
-      <SectionHeading level="h1" eyebrow={t('داخلي — التطوير فقط', 'INTERNAL — DEVELOPMENT ONLY')} title={t('نظام التصميم', 'Design system')}
-        description={t('الرموز والمكونات وحالاتها. بدّل اللغة والوضع من الهيدر لمراجعة الاتجاه والألوان. الدليل الكامل: docs/DESIGN-SYSTEM.md.', 'Tokens, components and their states. Switch language and theme from the header to review direction and colour. Full guide: docs/DESIGN-SYSTEM.md.')} />
+      <SectionHeading level="h1" eyebrow={t('designSystem.reference.internalDevelopmentOnly')} title={t('designSystem.reference.designSystem')}
+        description={t('designSystem.reference.tokensComponentsTheirStates')} />
 
-      <Section id="dsr-colors" title={t('الألوان والتباين (WCAG 2.2 AA)', 'Colour and contrast (WCAG 2.2 AA)')}>
+      <Section id="dsr-colors" title={t('designSystem.reference.colourContrastWcag2')}>
         <div className="dsr-swatches">
           {Object.entries({navy: brand.colors.navy, accent: brand.colors.accent, white: brand.colors.white}).map(([name, value]) =>
             <div key={name} className="dsr-swatch"><span style={{background: value}} /><b>{name}</b><code dir="ltr">{value}</code></div>)}
         </div>
-        <p className="ds-muted">{t('نسبة النص الكحلي فوق البرتقالي', 'Navy text on orange')}: <b dir="ltr">{contrastRatio(brand.colors.navy, brand.colors.accent).toFixed(2)}:1</b> · {t('الأبيض فوق البرتقالي', 'White on orange')}: <b dir="ltr">{contrastRatio('#FFFFFF', brand.colors.accent).toFixed(2)}:1</b> ({t('غير مسموح للنص', 'not allowed for text')})</p>
+        <p className="ds-muted">{t('designSystem.reference.navyTextOrange')}: <b dir="ltr">{contrastRatio(brand.colors.navy, brand.colors.accent).toFixed(2)}:1</b> · {t('designSystem.reference.whiteOrange')}: <b dir="ltr">{contrastRatio('#FFFFFF', brand.colors.accent).toFixed(2)}:1</b> ({t('designSystem.reference.allowedText')})</p>
         <div className="dsr-table-wrap"><table className="dsr-table">
-          <thead><tr><th>{t('اللون / الخلفية', 'Colour / background')}</th>{themes.map(mode => <th key={mode}>{mode}</th>)}<th>{t('الحد الأدنى', 'Minimum')}</th></tr></thead>
+          <thead><tr><th>{t('designSystem.reference.colourBackground')}</th>{themes.map(mode => <th key={mode}>{mode}</th>)}<th>{t('designSystem.reference.minimum')}</th></tr></thead>
           <tbody>{pairs.map(([fg, bg, min]) => <tr key={fg + bg}><td><code dir="ltr">{fg} / {bg}</code></td>
             {themes.map(mode => { const colors = brand.themes[mode] as Record<string, string>; const ratio = contrastRatio(colors[fg], colors[bg]);
               return <td key={mode} dir="ltr"><span className="dsr-chip" style={{color: colors[fg], background: colors[bg]}}>Aa أب</span> {ratio.toFixed(2)} {ratio >= min ? '✓' : '✗'}</td>; })}
@@ -48,81 +48,81 @@ export function DesignSystemReference() {
         </table></div>
       </Section>
 
-      <Section id="dsr-type" title={t('الطباعة', 'Typography')}>
-        <p className="ds-muted">{t('العربية: IBM Plex Sans Arabic. الإنجليزية: Manrope. لا تباعد بين حروف العربية.', 'Arabic: IBM Plex Sans Arabic. English: Manrope. Never letter-space Arabic.')}</p>
-        <p className="ds-h1">{t('نبني مستقبل أعمالك رقميًا', 'We engineer your digital future')}</p>
-        <p className="ds-h2">{t('عنوان قسم من المستوى الثاني', 'A second-level section heading')}</p>
-        <p className="ds-h3">{t('عنوان فرعي من المستوى الثالث', 'A third-level subheading')}</p>
-        <p className="ds-body">{t('نص أساسي بحجم مريح للقراءة وارتفاع سطر يحافظ على وضوح الحروف العربية المتصلة على الجوال والكمبيوتر.', 'Body text at a comfortable reading size, with line height that keeps text clear on phones and desktops.')}</p>
+      <Section id="dsr-type" title={t('designSystem.reference.typography')}>
+        <p className="ds-muted">{t('designSystem.reference.arabicIbmPlexSans')}</p>
+        <p className="ds-h1">{t('designSystem.reference.engineerDigitalFuture')}</p>
+        <p className="ds-h2">{t('designSystem.reference.secondLevelSectionHeading')}</p>
+        <p className="ds-h3">{t('designSystem.reference.thirdLevelSubheading')}</p>
+        <p className="ds-body">{t('designSystem.reference.bodyTextComfortableReading')}</p>
         <ul className="dsr-tokens" dir="ltr">{Object.entries(brand.text).map(([name, value]) => <li key={name}><code>--text-{name}</code> {value}</li>)}</ul>
       </Section>
 
-      <Section id="dsr-space" title={t('المسافات', 'Spacing')}>
+      <Section id="dsr-space" title={t('designSystem.reference.spacing')}>
         <div className="dsr-space">{Object.entries(brand.space).map(([step, value]) => <div key={step}><span style={{inlineSize: value}} /><code dir="ltr">--space-{step} · {value}</code></div>)}</div>
       </Section>
 
-      <Section id="dsr-buttons" title={t('الأزرار والروابط', 'Buttons and links')}>
+      <Section id="dsr-buttons" title={t('designSystem.reference.buttonsLinks')}>
         <div className="dsr-row">
-          <Button>{t('ابدأ مشروعك', 'Start a project')}</Button>
-          <Button variant="secondary">{t('استكشف أعمالنا', 'Explore our work')}</Button>
-          <Button variant="ghost">{t('إجراء خفيف', 'Quiet action')}</Button>
-          <Button variant="danger">{t('أرشفة', 'Archive')}</Button>
-          <Button icon={<Send size={16} aria-hidden="true" />}>{t('مع أيقونة', 'With icon')}</Button>
+          <Button>{t('common.startProject')}</Button>
+          <Button variant="secondary">{t('designSystem.reference.exploreWork')}</Button>
+          <Button variant="ghost">{t('designSystem.reference.quietAction')}</Button>
+          <Button variant="danger">{t('designSystem.reference.archive')}</Button>
+          <Button icon={<Send size={16} aria-hidden="true" />}>{t('designSystem.reference.icon')}</Button>
         </div>
         <div className="dsr-row">
-          <Button disabled>{t('معطل', 'Disabled')}</Button>
-          <Button loading loadingLabel={t('جارٍ الإرسال', 'Sending')}>{t('جارٍ الإرسال', 'Sending')}</Button>
-          <Button size="sm" variant="secondary">{t('صغير', 'Small')}</Button>
-          <ButtonLink href={'/services?lang=' + lang} variant="secondary">{t('رابط بشكل زر', 'Link as button')}</ButtonLink>
+          <Button disabled>{t('designSystem.reference.disabled')}</Button>
+          <Button loading loadingLabel={t('designSystem.reference.sending')}>{t('designSystem.reference.sending')}</Button>
+          <Button size="sm" variant="secondary">{t('designSystem.reference.small')}</Button>
+          <ButtonLink href={'/services?lang=' + lang} variant="secondary">{t('designSystem.reference.linkButton')}</ButtonLink>
         </div>
-        <p className="ds-body">{t('رابط نصي داخلي:', 'Internal text link:')} <TextLink href={'/faq?lang=' + lang}>{t('الأسئلة الشائعة', 'FAQ')}</TextLink> · {t('خارجي:', 'External:')} <TextLink href="https://www.w3.org/WAI/WCAG22/quickref/" newTabLabel={t('يفتح في تبويب جديد', 'opens in a new tab')}>WCAG 2.2</TextLink></p>
+        <p className="ds-body">{t('designSystem.reference.internalTextLink')} <TextLink href={'/faq?lang=' + lang}>{t('common.faq')}</TextLink> · {t('designSystem.reference.external')} <TextLink href="https://www.w3.org/WAI/WCAG22/quickref/" newTabLabel={t('designSystem.reference.opensNewTab')}>WCAG 2.2</TextLink></p>
       </Section>
 
-      <Section id="dsr-forms" title={t('حقول النماذج', 'Form fields')}>
+      <Section id="dsr-forms" title={t('designSystem.reference.formFields')}>
         <div className="dsr-grid">
-          <Input id="dsr-name" label={t('الاسم', 'Name')} hint={t('كما تحب أن نناديك.', 'How you would like to be addressed.')} required requiredLabel={t('مطلوب', 'required')} />
-          <Input id="dsr-email" type="email" label={t('البريد الإلكتروني', 'Email')} defaultValue="name@" error={t('أدخل بريدًا إلكترونيًا صحيحًا.', 'Enter a valid email address.')} />
-          <Input id="dsr-phone" label={t('الجوال', 'Mobile')} defaultValue="0500000000" success={t('الرقم بالصيغة الصحيحة.', 'The number format is valid.')} dir="ltr" />
-          <Input id="dsr-disabled" label={t('حقل معطل', 'Disabled field')} disabled defaultValue={t('غير قابل للتعديل', 'Not editable')} />
-          <Select id="dsr-service" label={t('الخدمة', 'Service')} defaultValue=""><option value="" disabled>{t('اختر الخدمة', 'Choose a service')}</option><option>{t('تطوير المواقع', 'Web development')}</option></Select>
-          <Textarea id="dsr-details" label={t('تفاصيل الاحتياج', 'Project details')} hint={t('لا تشارك بيانات حساسة.', 'Please avoid sharing sensitive data.')} />
+          <Input id="dsr-name" label={t('common.name')} hint={t('designSystem.reference.howWouldLikeAddressed')} required requiredLabel={t('designSystem.reference.required')} />
+          <Input id="dsr-email" type="email" label={t('common.email')} defaultValue="name@" error={t('designSystem.reference.enterValidEmailAddress')} />
+          <Input id="dsr-phone" label={t('designSystem.reference.mobile')} defaultValue="0500000000" success={t('designSystem.reference.numberFormatValid')} dir="ltr" />
+          <Input id="dsr-disabled" label={t('designSystem.reference.disabledField')} disabled defaultValue={t('designSystem.reference.editable')} />
+          <Select id="dsr-service" label={t('designSystem.reference.service')} defaultValue=""><option value="" disabled>{t('common.chooseService')}</option><option>{t('designSystem.reference.webDevelopment')}</option></Select>
+          <Textarea id="dsr-details" label={t('designSystem.reference.projectDetails')} hint={t('designSystem.reference.pleaseAvoidSharingSensitive')} />
         </div>
-        <Checkbox id="dsr-consent" label={t('أوافق على التواصل بخصوص طلبي.', 'I agree to be contacted about my request.')} />
-        <Checkbox id="dsr-consent-error" label={t('موافقة مطلوبة', 'Required consent')} error={t('يلزم الموافقة لإرسال الطلب.', 'Consent is required to send the request.')} />
+        <Checkbox id="dsr-consent" label={t('designSystem.reference.iAgreeContactedAbout')} />
+        <Checkbox id="dsr-consent-error" label={t('designSystem.reference.requiredConsent')} error={t('designSystem.reference.consentRequiredSendRequest')} />
       </Section>
 
-      <Section id="dsr-display" title={t('الشارات والبطاقات', 'Badges and cards')}>
-        <div className="dsr-row"><Badge>{t('نموذج استعراضي', 'Concept demo')}</Badge><Badge tone="accent">{t('مميز', 'Featured')}</Badge><Badge tone="success">{t('منشور', 'Published')}</Badge><Badge tone="error">{t('يحتاج مراجعة', 'Needs review')}</Badge></div>
+      <Section id="dsr-display" title={t('designSystem.reference.badgesCards')}>
+        <div className="dsr-row"><Badge>{t('designSystem.reference.conceptDemo')}</Badge><Badge tone="accent">{t('designSystem.reference.featured')}</Badge><Badge tone="success">{t('designSystem.reference.published')}</Badge><Badge tone="error">{t('designSystem.reference.needsReview')}</Badge></div>
         <div className="dsr-grid">
-          <Card eyebrow={t('تطوير المواقع', 'Web development')} title={t('بطاقة قابلة للنقر', 'A clickable card')} href={'/services/websites?lang=' + lang} footer={<Badge tone="success">{t('تجربة مباشرة', 'Live demo')}</Badge>}>
-            <p className="ds-muted">{t('الرابط في العنوان يغطي البطاقة، ويبقى رابطًا واحدًا لقارئ الشاشة.', 'The title link covers the card while remaining a single link for screen readers.')}</p>
+          <Card eyebrow={t('designSystem.reference.webDevelopment')} title={t('designSystem.reference.clickableCard')} href={'/services/websites?lang=' + lang} footer={<Badge tone="success">{t('designSystem.reference.liveDemo')}</Badge>}>
+            <p className="ds-muted">{t('designSystem.reference.titleLinkCoversCard')}</p>
           </Card>
-          <Card title={t('بطاقة ثابتة', 'A static card')}><p className="ds-muted">{t('بلا رابط.', 'No link.')}</p></Card>
+          <Card title={t('designSystem.reference.staticCard')}><p className="ds-muted">{t('designSystem.reference.link')}</p></Card>
         </div>
       </Section>
 
-      <Section id="dsr-interactive" title={t('مكونات تفاعلية', 'Interactive components')}>
-        <div className="dsr-row"><Button variant="secondary" onClick={() => setDialogOpen(true)}>{t('افتح نافذة', 'Open dialog')}</Button></div>
-        <Dialog id="dsr-dialog" open={dialogOpen} onClose={() => setDialogOpen(false)} title={t('تأكيد الأرشفة', 'Confirm archive')} closeLabel={t('إغلاق', 'Close')}
-          actions={<><Button variant="ghost" onClick={() => setDialogOpen(false)}>{t('إلغاء', 'Cancel')}</Button><Button variant="danger" onClick={() => setDialogOpen(false)}>{t('أرشفة', 'Archive')}</Button></>}>
-          <p className="ds-body">{t('سيختفي المشروع من الصفحات العامة ويبقى في لوحة الإدارة.', 'The project will be hidden from public pages and kept in the admin.')}</p>
+      <Section id="dsr-interactive" title={t('designSystem.reference.interactiveComponents')}>
+        <div className="dsr-row"><Button variant="secondary" onClick={() => setDialogOpen(true)}>{t('designSystem.reference.openDialog')}</Button></div>
+        <Dialog id="dsr-dialog" open={dialogOpen} onClose={() => setDialogOpen(false)} title={t('designSystem.reference.confirmArchive')} closeLabel={t('designSystem.reference.close')}
+          actions={<><Button variant="ghost" onClick={() => setDialogOpen(false)}>{t('designSystem.reference.cancel')}</Button><Button variant="danger" onClick={() => setDialogOpen(false)}>{t('designSystem.reference.archive')}</Button></>}>
+          <p className="ds-body">{t('designSystem.reference.projectHiddenPublicPages')}</p>
         </Dialog>
         <Accordion items={[
-          {id: 'dsr-acc-1', title: t('كيف نبدأ؟', 'How do we start?'), content: t('نتعرف على احتياجك ثم نحدد النطاق معًا.', 'We learn about your needs, then define the scope together.')},
-          {id: 'dsr-acc-2', title: t('من يملك الكود؟', 'Who owns the code?'), content: t('تُوضح الملكية في الاتفاق قبل البدء.', 'Ownership is set out in the agreement before work starts.')},
+          {id: 'dsr-acc-1', title: t('designSystem.reference.howDoStart'), content: t('designSystem.reference.learnAboutNeedsDefine')},
+          {id: 'dsr-acc-2', title: t('designSystem.reference.whoOwnsCode'), content: t('designSystem.reference.ownershipSetOutAgreement')},
         ]} />
-        <Tabs id="dsr-tabs" label={t('مثال تبويبات', 'Tabs example')} items={[
-          {id: 'build', label: t('نبني', 'Build'), content: <p className="ds-body">{t('مواقع وتطبيقات وأنظمة.', 'Websites, apps and systems.')}</p>},
-          {id: 'design', label: t('نصمّم', 'Design'), content: <p className="ds-body">{t('هوية وواجهات.', 'Identity and interfaces.')}</p>},
-          {id: 'operate', label: t('نشغّل', 'Operate'), content: <p className="ds-body">{t('تسويق وتشغيل متاجر.', 'Marketing and store operations.')}</p>},
+        <Tabs id="dsr-tabs" label={t('designSystem.reference.tabsExample')} items={[
+          {id: 'build', label: t('designSystem.reference.build'), content: <p className="ds-body">{t('designSystem.reference.websitesAppsSystems')}</p>},
+          {id: 'design', label: t('designSystem.reference.design'), content: <p className="ds-body">{t('designSystem.reference.identityInterfaces')}</p>},
+          {id: 'operate', label: t('designSystem.reference.operate'), content: <p className="ds-body">{t('designSystem.reference.marketingStoreOperations')}</p>},
         ]} />
         <ToastDemo />
       </Section>
 
-      <Section id="dsr-states" title={t('التحميل والحالة الفارغة', 'Loading and empty states')}>
+      <Section id="dsr-states" title={t('designSystem.reference.loadingEmptyStates')}>
         <div className="dsr-grid">
-          <div aria-busy="true"><Skeleton height="10rem" /><SkeletonText lines={3} /><span className="ds-visually-hidden">{t('جارٍ التحميل', 'Loading')}</span></div>
-          <EmptyState icon={<Inbox size={32} aria-hidden="true" />} title={t('لا توجد أعمال منشورة بعد', 'No published work yet')} description={t('ستظهر الأعمال هنا عند نشرها من لوحة الإدارة.', 'Work appears here once it is published from the admin.')} action={<Button variant="secondary" size="sm">{t('طلب مشروع', 'Request a project')}</Button>} />
+          <div aria-busy="true"><Skeleton height="10rem" /><SkeletonText lines={3} /><span className="ds-visually-hidden">{t('designSystem.reference.loading')}</span></div>
+          <EmptyState icon={<Inbox size={32} aria-hidden="true" />} title={t('designSystem.reference.publishedWorkYet')} description={t('designSystem.reference.workAppearsOncePublished')} action={<Button variant="secondary" size="sm">{t('designSystem.reference.requestProject')}</Button>} />
         </div>
       </Section>
 

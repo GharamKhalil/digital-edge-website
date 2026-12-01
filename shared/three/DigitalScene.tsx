@@ -120,25 +120,25 @@ export default function DigitalScene() {
   } | null>(null);
   return <div className="three-lab">
     <div className="three-stage">
-      {failed ? <img width={1200} height={900} style={{ transform: `perspective(900px) rotateY(${fallbackRotation}deg)` }} src={['/assets/hero.webp', '/assets/systems.webp', '/assets/ai.webp'][preset]} alt={t('واجهات رقمية — عرض مبسّط', 'Digital interfaces — simplified view')} /> : <canvas ref={canvas} aria-label={t('مجسّم ثلاثي الأبعاد. اسحب لتدويره، أو استخدم أزرار الاتجاه.', '3D model. Drag to rotate, or use direction controls.')} onPointerDown={e => { drag.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => {
+      {failed ? <img width={1200} height={900} style={{ transform: `perspective(900px) rotateY(${fallbackRotation}deg)` }} src={['/assets/hero.webp', '/assets/systems.webp', '/assets/ai.webp'][preset]} alt={t('three.digitalScene.digitalInterfacesSimplifiedView')} /> : <canvas ref={canvas} aria-label={t('three.digitalScene.n3dModelDragRotate')} onPointerDown={e => { drag.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => {
         if (!drag.current)
           return; angles.current.y += (e.clientX - drag.current.x) * .008; angles.current.x = Math.max(-.8, Math.min(.8, angles.current.x + (e.clientY - drag.current.y) * .006)); drag.current = { x: e.clientX, y: e.clientY }; invalidate.current();
       }} onPointerUp={() => drag.current = null} onPointerCancel={() => drag.current = null} />}
       <small>
         <Move size={13} />
-        {failed ? t('عرض مبسّط متاح لهذا الجهاز', 'Simplified view for this device') : t('اسحب لتدوير المجسّم', 'Drag to rotate the model')}
+        {failed ? t('three.digitalScene.simplifiedViewDevice') : t('three.digitalScene.dragRotateModel')}
       </small>
     </div>
     <div className="three-toolbar">
       <div className="pills">
-        {[t('موقع وتطبيق', 'Web & mobile'), t('نظام أعمال', 'Business system'), t('ربط وأتمتة', 'Automation')].map((x, i) => <button key={i} aria-pressed={preset === i} className={preset === i ? 'active' : ''} onClick={() => setPreset(i)}>
+        {[t('three.digitalScene.webMobile'), t('three.digitalScene.businessSystem'), t('three.digitalScene.automation')].map((x, i) => <button key={i} aria-pressed={preset === i} className={preset === i ? 'active' : ''} onClick={() => setPreset(i)}>
           {x}
         </button>)}
       </div>
       <div className="demo-controls">
-        <button className="icon-button" aria-label={t('تدوير لليسار', 'Rotate left')} onClick={() => { angles.current.y -= .3; setFallbackRotation(r => r - 10); invalidate.current(); }}>←</button>
-        <button className="icon-button" aria-label={t('تدوير لليمين', 'Rotate right')} onClick={() => { angles.current.y += .3; setFallbackRotation(r => r + 10); invalidate.current(); }}>→</button>
-        <button className="icon-button" aria-label={t('إعادة ضبط المجسم', 'Reset model')} onClick={() => { angles.current = { x: -.15, y: -.3 }; setFallbackRotation(0); invalidate.current(); }}>
+        <button className="icon-button" aria-label={t('three.digitalScene.rotateLeft')} onClick={() => { angles.current.y -= .3; setFallbackRotation(r => r - 10); invalidate.current(); }}>←</button>
+        <button className="icon-button" aria-label={t('three.digitalScene.rotateRight')} onClick={() => { angles.current.y += .3; setFallbackRotation(r => r + 10); invalidate.current(); }}>→</button>
+        <button className="icon-button" aria-label={t('three.digitalScene.resetModel')} onClick={() => { angles.current = { x: -.15, y: -.3 }; setFallbackRotation(0); invalidate.current(); }}>
           <RotateCcw size={16} />
         </button>
       </div>

@@ -17,7 +17,7 @@ export function MobileMenu({open, onNavigate, isActive, isCurrent}: {
   isActive: (url: string) => boolean;
   isCurrent: (href: string) => boolean;
 }) {
-  const {t, lang, href} = useSite();
+  const {t, pick, lang, href} = useSite();
   const {ref, shown} = useMenuMotion<HTMLElement>(open);
   const [section, setSection] = useState<NavMenu | null>(null);
   // كل فتح جديد يبدأ بالأقسام مطوية.
@@ -35,7 +35,7 @@ export function MobileMenu({open, onNavigate, isActive, isCurrent}: {
     if (scrollbarTakesSpace) root.style.scrollbarGutter = 'stable';
     return () => { root.style.overflow = previous.overflow; root.style.scrollbarGutter = previous.gutter; };
   }, [open]);
-  return <nav ref={ref} id={MOBILE_MENU_ID} className="me-mobile-nav" aria-label={t('قائمة الجوال', 'Mobile navigation')} data-menu-panel="" hidden={!shown}>
+  return <nav ref={ref} id={MOBILE_MENU_ID} className="me-mobile-nav" aria-label={t('site.mobileMenu.mobileNavigation')} data-menu-panel="" hidden={!shown}>
     <ul className="mobile-nav-list">
       {mainNavigation.map(item => {
         const active = isActive(item.url);
@@ -44,7 +44,7 @@ export function MobileMenu({open, onNavigate, isActive, isCurrent}: {
           <div className="nav-item-row">
             <Link href={href(item.url)} onClick={onNavigate} className={active ? 'is-current' : ''} aria-current={active ? (isCurrent(item.url) ? 'page' : 'true') : undefined}>{item[lang]}</Link>
             {item.menu && <button type="button" className="menu-expand" data-menu={item.menu} aria-expanded={section === item.menu} aria-controls={sectionId}
-              aria-label={t('عرض قائمة ' + item.ar, 'Show ' + item.en + ' menu')} onClick={() => setSection(section === item.menu ? null : item.menu!)}><ChevronDown size={20}/></button>}
+              aria-label={t('site.mobileMenu.showMenu', {item: pick(item.ar, item.en)})} onClick={() => setSection(section === item.menu ? null : item.menu!)}><ChevronDown size={20}/></button>}
           </div>
           {item.menu && <MobileSection id={sectionId!} menu={item.menu} open={open && section === item.menu} onNavigate={onNavigate} isCurrent={isCurrent}/>}
         </li>;
@@ -56,7 +56,7 @@ export function MobileMenu({open, onNavigate, isActive, isCurrent}: {
       </li>
     </ul>
     <div className="mobile-nav-foot" data-menu-item="">
-      <Link className="me-project-mobile" href={href('/project-builder')} onClick={onNavigate}>{t('ابدأ مشروعك', 'Start a project')}</Link>
+      <Link className="me-project-mobile" href={href('/project-builder')} onClick={onNavigate}>{t('common.startProject')}</Link>
     </div>
   </nav>;
 }

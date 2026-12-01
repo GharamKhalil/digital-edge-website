@@ -1,0 +1,1127 @@
+{
+  "common": {
+    "startProject": "ابدأ مشروعك",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "chooseService": "اختر الخدمة",
+    "services": "خدماتنا",
+    "contactUs": "تواصل معنا",
+    "industriesServe": "القطاعات التي نخدمها",
+    "projectDetails": "تفاصيل المشروع",
+    "faq": "الأسئلة الشائعة",
+    "back": "رجوع",
+    "reset": "إعادة البداية",
+    "breadcrumb": "مسار الصفحة",
+    "home": "الرئيسية"
+  },
+  "about": {
+    "page": {
+      "aboutUs": "من نحن",
+      "partnerNextDigitalStep": "شريكك في بناء الخطوة الرقمية القادمة",
+      "designDevelopmentAutomationOperations": "نجمع التصميم والتطوير والأتمتة والتشغيل حول هدف واحد: حل يناسب عملك ومستخدميك.",
+      "understandFirstBuildAround": "نفهم مشروعك، ثم نبني حوله",
+      "buildWebsitesStoresApplications": "نطوّر المواقع والمتاجر والتطبيقات وأنظمة الأعمال، ونقدّم خدمات التصميم والتسويق والتشغيل الرقمي. يبدأ تعاوننا بنقاش الاحتياج والأولويات وما هو متاح من محتوى وأنظمة.",
+      "bringTogetherSpecialistsAccording": "نشكّل فريق التنفيذ بحسب متطلبات المشروع، مع إدارة موحّدة للتواصل والمتابعة والتسليم. نعمل عن بُعد باجتماعات ومراجعات واضحة، دون أن نفصل العميل عن القرارات التي تخص مشروعه.",
+      "visitParentCompany": "زيارة موقع الشركة الأم",
+      "visionMissionValues": "رؤيتنا ورسالتنا وقيمنا",
+      "vision": "رؤيتنا",
+      "everyOrganisationServeRuns": "أن تدير كل منشأة نخدمها عملها وتعرض قيمتها رقميًا بوضوح.",
+      "mission": "رسالتنا",
+      "designBuildRunDigital": "نصمم ونطور ونشغّل حلولًا رقمية مفهومة وقابلة للنمو، تبدأ من احتياج حقيقي وتُسلَّم بنطاق واضح.",
+      "values": "قيمنا",
+      "howCollaborate": "أسلوب التعاون",
+      "clarityEveryStage": "وضوح في كل مرحلة",
+      "process": "طريقة التنفيذ",
+      "ideaReviewableHandover": "من الفكرة إلى تسليم يمكن مراجعته",
+      "whatReceive": "ما تستلمه",
+      "costTimingOwnershipSubscriptions": "التكلفة والمدة والملكية والاشتراكات وخيارات الدعم تحدد في العرض والعقد. التغييرات خارج النطاق تُراجع قبل اعتمادها.",
+      "moreAboutDeliveryStages": "تفاصيل إضافية عن مراحل العمل",
+      "valuesList": [
+        {
+          "title": "الوضوح",
+          "text": "نطاق ومسؤوليات مكتوبة قبل البدء."
+        },
+        {
+          "title": "الصدق",
+          "text": "لا نعد بما لا نستطيع تقديمه."
+        },
+        {
+          "title": "الإتقان",
+          "text": "عناية بتفاصيل التجربة والأداء."
+        },
+        {
+          "title": "الشراكة",
+          "text": "نعمل معك ونراجع التقدم معًا."
+        }
+      ],
+      "principles": [
+        {
+          "title": "فهم الاحتياج",
+          "text": "نتفق على المشكلة والمستخدمين والأهداف قبل اقتراح التنفيذ."
+        },
+        {
+          "title": "تنفيذ منظم",
+          "text": "نحدد النطاق والمسؤوليات ونراجع المستجدات والملاحظات على مراحل."
+        },
+        {
+          "title": "تسليم واضح",
+          "text": "نرتب الملفات والصلاحيات والوثائق والتدريب بحسب الاتفاق."
+        }
+      ]
+    }
+  },
+  "admin": {
+    "page": {
+      "couldSave": "تعذر الحفظ",
+      "changesSaved": "حُفظت التعديلات",
+      "inquiryAttachmentPermanentlyDeleted": "سيُحذف هذا الطلب ومرفقه نهائيًا ولا يمكن استعادته. هل تريد المتابعة؟",
+      "inquiryDeleted": "حُذف الطلب",
+      "signOut": "تسجيل الخروج",
+      "siteAdministration": "إدارة الموقع",
+      "manageProjectsInquiries": "إدارة أعمالك وطلباتك.",
+      "protectedChatgptSignServer": "دخول محمي بحساب ChatGPT وصلاحية إدارية على الخادم.",
+      "ownerEnrollment": "تفعيل الإدارة للمالك",
+      "initialEnrollmentAvailableOwner": "تفعيل أول حساب إداري متاح للمالك في النسخة الخاصة فقط. بعد التفعيل يصبح الوصول محصورًا بهذا الحساب.",
+      "enrolling": "جارٍ التفعيل…",
+      "enrollMyAccount": "تفعيل حسابي كمدير",
+      "signChatgpt": "الدخول باستخدام ChatGPT",
+      "adminProjects": "إدارة الموقع / المشاريع",
+      "editProject": "تعديل المشروع",
+      "addNewProject": "إضافة عمل جديد",
+      "saveDraftPublishDisplay": "يمكنك حفظ مسودة أو نشر العمل لعرضه في الموقع.",
+      "administration": "لوحة الإدارة",
+      "everythingOnePlace": "كل أعمالك، في مكان واحد.",
+      "addProjectsReviewInquiries": "إضافة المشاريع ومراجعة الطلبات وتحديث حالتها.",
+      "publishedProjects": "الأعمال المنشورة",
+      "drafts": "المسودات",
+      "archived": "المؤرشفة",
+      "newInquiries": "الطلبات الجديدة",
+      "adminSections": "أقسام الإدارة",
+      "projects": "الأعمال",
+      "inquiries": "طلبات العملاء",
+      "addProject": "إضافة مشروع",
+      "couldLoadData": "تعذر تحميل البيانات.",
+      "retry": "إعادة المحاولة",
+      "searchProjects": "ابحث عن عمل",
+      "projectStatus": "حالة المشروع",
+      "statuses": "كل الحالات",
+      "preview": "معاينة",
+      "edit": "تعديل",
+      "matchingProjects": "لا توجد أعمال مطابقة.",
+      "inquiryStatus": "حالة الطلب",
+      "inquiries2": "كل الطلبات",
+      "inquiries3": "لا توجد طلبات",
+      "savedFormSubmissionsAppear": "ستظهر الطلبات المحفوظة من نماذج الموقع هنا.",
+      "downloadPrivateAttachment": "تحميل المرفق الخاص",
+      "status": "الحالة",
+      "internalNotes": "ملاحظات داخلية",
+      "saveChanges": "حفظ التحديث",
+      "deleteInquiry": "حذف الطلب"
+    },
+    "projectEditor": {
+      "imageLarger5Mb": "الصورة أكبر من ٥ ميجابايت.",
+      "couldUploadImage": "تعذر رفع الصورة.",
+      "connectionDroppedDuringUpload": "انقطع الاتصال أثناء الرفع.",
+      "archivingHidesProjectVisitors": "أرشفة المشروع تخفيه عن الزوار، ويمكن استعادته لاحقًا. هل تريد المتابعة؟",
+      "couldConfirmProjectWas": "تعذر تأكيد حفظ المشروع.",
+      "projectSaved": "حُفظ المشروع بنجاح.",
+      "saveFailed": "تعذر الحفظ.",
+      "arabicTitle": "الاسم بالعربية",
+      "urlSlugLowercaseLetters": "الرابط المختصر — حروف إنجليزية وشرطات",
+      "previousLinkRedirectNew": "سيُحوَّل الرابط السابق تلقائيًا إلى الرابط الجديد بعد الحفظ.",
+      "caseStudyEmptySections": "دراسة الحالة — الأقسام الفارغة لا تظهر",
+      "technologiesActuallyUsedComma": "التقنيات المستخدمة فعلًا — تفصل بينها فاصلة",
+      "linksDemo": "الروابط والتجربة",
+      "externalWebsiteHttps": "رابط الموقع الخارجي — HTTPS",
+      "externalDemoUrlOptional": "رابط تجربة خارجية — اختياري",
+      "walkthroughVideoUrlOptional": "رابط فيديو الاستخدام — اختياري",
+      "linkedInternalDemoOptional": "تجربة داخلية مرتبطة — اختياري",
+      "none": "بدون",
+      "galleryUp12Images": "معرض الصور — حتى ١٢ صورة",
+      "galleryImage": "صورة من المعرض",
+      "captionArabic": "تعليق الصورة بالعربية ",
+      "captionArabic2": "تعليق بالعربية",
+      "captionEnglish": "تعليق الصورة بالإنجليزية ",
+      "captionEnglish2": "تعليق بالإنجليزية",
+      "moveImageEarlier": "تقديم الصورة ",
+      "moveImageLater": "تأخير الصورة ",
+      "removeGallery": "إزالة من المعرض",
+      "workType": "نوع العمل",
+      "clientProject": "مشروع عميل",
+      "teamWork": "من أعمال الفريق",
+      "conceptDemo": "نموذج تطبيقي",
+      "relatedService": "الخدمة المرتبطة",
+      "sectorOptional": "القطاع — اختياري",
+      "coverImage": "صورة الغلاف",
+      "uploadProgress": "تقدم الرفع",
+      "retryUpload": "إعادة محاولة الرفع",
+      "coverPreview": "معاينة الغلاف",
+      "existingImagePath": "أو مسار صورة موجودة",
+      "displayOrderLowerFirst": "ترتيب الظهور — الأصغر أولًا",
+      "searchEngineTextOptional": "وصف محركات البحث — اختياري",
+      "published": "منشور للزوار",
+      "featuredHome": "مميز في الرئيسية",
+      "archivedReversible": "مؤرشف — يمكن استعادته",
+      "neededBeforePublishing": "مطلوب قبل النشر",
+      "working": "جارٍ العمل…",
+      "saveProject": "حفظ المشروع",
+      "previewSavedVersion": "معاينة النسخة المحفوظة",
+      "viewPublishedProject": "عرض المشروع المنشور",
+      "backAdmin": "العودة للإدارة",
+      "fields": {
+        "titleEn": "الاسم بالإنجليزية",
+        "description": "وصف عربي",
+        "descriptionEn": "وصف إنجليزي",
+        "challenge": "الفكرة والاحتياج",
+        "challengeEn": "الاحتياج بالإنجليزية",
+        "solution": "الحل",
+        "solutionEn": "الحل بالإنجليزية",
+        "scope": "نطاق عمل الفريق",
+        "scopeEn": "نطاق العمل بالإنجليزية",
+        "results": "نتائج موثقة فقط",
+        "resultsEn": "النتائج بالإنجليزية",
+        "coverAlt": "النص البديل للغلاف بالعربية",
+        "coverAltEn": "النص البديل للغلاف بالإنجليزية",
+        "seoDescription": "وصف البحث بالعربية",
+        "seoDescriptionEn": "وصف البحث بالإنجليزية"
+      }
+    },
+    "meta": {
+      "siteAdmin": "إدارة الموقع",
+      "projectPreview": "معاينة مشروع"
+    },
+    "errors": {
+      "enrollUnavailable": "التسجيل غير متاح لهذا الحساب.",
+      "completeBeforePublishing": "أكمل قبل النشر: {fields}.",
+      "slugTaken": "رابط المشروع مستخدم بالفعل.",
+      "reviewFields": "راجع الحقول المطلوبة والروابط.",
+      "saveFailed": "تعذر الحفظ. تأكد من عدم تكرار رابط المشروع.",
+      "imageTooLarge": "الحد ٥ ميجابايت",
+      "imageType": "PNG / JPG / WEBP فقط",
+      "uploadFailed": "تعذر رفع الصورة"
+    },
+    "inquiryStatus": {
+      "new": "جديد",
+      "reviewing": "قيد المراجعة",
+      "contacted": "تم التواصل",
+      "closed": "مغلق"
+    },
+    "projectState": {
+      "published": "منشور",
+      "draft": "مسودة",
+      "archived": "مؤرشف"
+    }
+  },
+  "assistant": {
+    "panel": {
+      "digitalEdgeAssistant": "مساعد ديجيتال إيدج",
+      "answersSiteInformation": "إجابات من معلومات الموقع",
+      "minimizeChat": "تصغير المحادثة",
+      "closeChat": "إغلاق المحادثة",
+      "chat": "المحادثة",
+      "sendMessageTeam": "إرسال رسالة للفريق",
+      "chatHistory": "سجل المحادثة",
+      "temporaryUsageLimitWas": "بلغت حد الاستخدام المؤقت. حاول لاحقًا أو أرسل رسالة للفريق.",
+      "couldLoadReplyRetry": "تعذر تحميل الرد. يمكنك إعادة المحاولة.",
+      "retry": "إعادة المحاولة",
+      "suggestedQuestions": "اقتراحات للأسئلة",
+      "typeQuestion": "اكتب سؤالك",
+      "sendQuestion": "إرسال السؤال",
+      "enterSendShiftEnter": "Enter للإرسال · Shift+Enter لسطر جديد",
+      "contactPage": "صفحة التواصل",
+      "disclosure": "مساعد آلي يجيب من معلومات الموقع، ولا يحدد أسعارًا أو مواعيد غير معتمدة. قد تُرسل رسائلك إلى فريق الشركة للمتابعة؛ لا تشارك بيانات حساسة.",
+      "typing": "المساعد يكتب…",
+      "inputPlaceholder": "اكتب سؤالك…",
+      "whatsapp": "تواصل معنا عبر واتساب",
+      "sendToTeam": "أرسل سؤالي للفريق",
+      "notified": "أُرسلت رسالتك إلى الفريق للمتابعة.",
+      "followUps": "أسئلة ذات صلة",
+      "restart": "محادثة جديدة",
+      "unavailable": "المساعد غير متاح مؤقتًا. أرسل رسالتك للفريق أو تواصل عبر واتساب."
+    },
+    "widget": {
+      "openDigitalEdgeAssistant": "فتح مساعد ديجيتال إيدج",
+      "askMe": "اسألني"
+    },
+    "team": {
+      "intro": "أرسل رسالتك إلى فريقنا وستصل إلى بريد الشركة. لا نحدد وقت رد غير معتمد.",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الجوال أو واتساب — اختياري",
+      "service": "الخدمة المطلوبة",
+      "message": "الرسالة",
+      "includeTranscript": "أرفق محادثتي مع المساعد ليطّلع عليها الفريق",
+      "consent": "أوافق على معالجة بياناتي للرد وفق",
+      "privacyPolicy": "سياسة الخصوصية",
+      "send": "إرسال الرسالة",
+      "sending": "جارٍ الإرسال…",
+      "retry": "إعادة المحاولة",
+      "successTitle": "وصلت رسالتك إلى فريقنا",
+      "successText": "أرسلنا رسالتك إلى بريد الفريق، وسنتواصل معك عبر البيانات التي أدخلتها.",
+      "reference": "الرقم المرجعي",
+      "another": "إرسال رسالة أخرى",
+      "backToChat": "العودة إلى المحادثة"
+    }
+  },
+  "contact": {
+    "page": {
+      "startProject": "ابدأ مشروعك",
+      "contactUs": "تواصل معنا",
+      "ideaClearSteps": "فكرتك، بخطوات واضحة",
+      "letSDiscussNext": "لنناقش مشروعك القادم",
+      "chooseServiceDescribeNeeds": "اختر الخدمة، وضّح الاحتياج، ثم أرسل ملخصك ووسيلة التواصل. الميزانية والموعد اختياريان.",
+      "tellUsWhatWant": "أخبرنا بما تريد تحقيقه. نراجع طلبك ونتواصل معك لمناقشة النطاق والخطوة التالية.",
+      "whatHappensNext": "ما الخطوة التالية؟",
+      "reviewNeedsBeforeProposing": "نبدأ بمراجعة احتياجك قبل اقتراح التنفيذ أو تحديد التكلفة والمدة.",
+      "whatsapp": "واتساب",
+      "submittingInquiryQuotationDelivery": "إرسال الطلب ليس عرض سعر أو التزامًا بالتنفيذ. بياناتك تستخدم لمراجعة الطلب والتواصل بشأنه.",
+      "haveQuestion": "لديك سؤال؟",
+      "nextSteps": [
+        "نراجع الفكرة والخدمة المطلوبة.",
+        "نناقش المتطلبات ونوضّح الأسئلة.",
+        "نحدّد نطاقًا وخطوة تالية مناسبة."
+      ]
+    }
+  },
+  "demos": {
+    "automationDemo": {
+      "requestReceived": "استقبال الطلب",
+      "classifyNeed": "تصنيف الاحتياج",
+      "createRecord": "تسجيل البيانات",
+      "humanReview": "مراجعة الموظف",
+      "updateStatus": "تحديث المتابعة",
+      "receiveDocument": "استلام المستند",
+      "extractData": "استخراج البيانات",
+      "validateFields": "التحقق من الحقول",
+      "humanApproval": "اعتماد الموظف",
+      "saveResult": "حفظ النتيجة",
+      "illustrativeDemo": "تجربة توضيحية",
+      "scenario": "السيناريو",
+      "customerRequest": "متابعة طلب عميل",
+      "documentProcessing": "معالجة مستند",
+      "readyRun": "جاهز للتشغيل",
+      "demoWorkflowComplete": "اكتمل السيناريو التجريبي",
+      "humanApprovalBeforeProceeding": "خطوة اعتماد بشرية قبل المتابعة",
+      "sampleDataExternalIntegrations": "بيانات افتراضية • لا يوجد ربط خارجي",
+      "pause": "إيقاف مؤقت",
+      "runDemo": "شغّل التجربة",
+      "nextStep": "خطوة تالية"
+    },
+    "bookingDemo": {
+      "hello": "مرحبًا بك 👋",
+      "chooseTime": "اختر موعدك",
+      "demoBookingCompleted": "اكتمل الحجز التجريبي",
+      "whatHelp": "ما الخدمة التي تحتاجها؟",
+      "chooseTime2": "اختر الموعد",
+      "demoAppointmentRealBooking": "موعد تجريبي دون إرسال حجز فعلي.",
+      "appointmentDate": "تاريخ الموعد",
+      "confirmDemo": "تأكيد تجريبي",
+      "interactiveWebPrototypeNative": "نموذج ويب تفاعلي، وليس تطبيقًا أصليًا.",
+      "startAgain": "حجز جديد"
+    },
+    "contentDemo": {
+      "illustrativeExample": "مثال توضيحي",
+      "platformsInstagramLinkedin": "المنصة: إنستغرام ولينكدإن",
+      "formatFocusedPostConsistent": "الصيغة: منشور تعريفي مع تصميم بصري متّسق",
+      "readyReview": "جاهز للمراجعة"
+    },
+    "demoPage": {
+      "webDemoSampleData": "تجربة ويب / بيانات افتراضية",
+      "realDataPaymentsBookings": "لا تُستخدم بيانات حقيقية، ولا تُنفّذ مدفوعات أو حجوزات فعلية.",
+      "resetDemo": "إعادة البداية",
+      "couldTheseCapabilitiesWork": "هل تناسب هذه الإمكانيات مشروعك؟",
+      "discussSimilarExperience": "ناقش تجربة مشابهة"
+    },
+    "demoWidgets": {
+      "preparingDemo": "جارٍ تجهيز التجربة…"
+    },
+    "financeDemo": {
+      "resetExpenses": "مسح المصروفات",
+      "demoExpenses": "المصروفات التجريبية",
+      "entries": "عدد العمليات",
+      "expenseDescription": "وصف المصروف",
+      "amount": "المبلغ",
+      "add": "إضافة",
+      "addExpenseUpdateSummary": "أضف مصروفًا لرؤية تحديث الملخص.",
+      "simplifiedIllustrationAccountingSystem": "مثال مبسّط للشرح، لا يصلح للاستخدام المحاسبي الفعلي."
+    },
+    "inventoryDemo": {
+      "demoRevenue": "المبيعات التجريبية",
+      "unitsAvailable": "الوحدات المتاحة",
+      "sales": "عمليات البيع",
+      "product": "المنتج",
+      "stock": "المخزون",
+      "price": "السعر",
+      "action": "الإجراء",
+      "demoSaleRecordedInventory": "تم تسجيل بيع تجريبي وتحديث المخزون.",
+      "recordSale": "سجّل بيعًا",
+      "recordSaleSeeTotals": "جرّب تسجيل عملية بيع، وراقب تغيّر الأرقام."
+    },
+    "ordersDemo": {
+      "admin": "الإدارة",
+      "store": "المتجر",
+      "courier": "المندوب",
+      "customer": "العميل",
+      "new": "جديد",
+      "preparing": "قيد التجهيز",
+      "courier2": "مع المندوب",
+      "delivered": "تم التسليم",
+      "trackOrderStatus": "تتبّع حالة طلبك",
+      "completed": "مكتمل",
+      "nextStage": "المرحلة التالية",
+      "rolesShareSameDemo": "الأدوار تعرض الطلبات نفسها. غيّر الحالة ثم انتقل لواجهة العميل."
+    },
+    "page": {
+      "experienceLab": "مركز التجارب",
+      "understandingStartsTrying": "الشرح يصبح أوضح عندما تجرّب.",
+      "workingWebDemonstrationsSample": "تجارب ويب فعلية ببيانات افتراضية، تساعدك على تصور ما يمكن تطويره لنشاطك.",
+      "interactiveConcept": "نموذج تفاعلي"
+    },
+    "storeDemo": {
+      "demoOrderCompleted": "تم الطلب التجريبي",
+      "purchasePaymentWasMade": "لم تُنفّذ أي عملية شراء أو دفع.",
+      "tryAgain": "جرّب من جديد",
+      "demoProduct": "منتج تجريبي",
+      "everydayWorkBag": "حقيبة العمل اليومية",
+      "exploreProductSelectionWorking": "تجربة لاختيار المنتج وإدارة السلة.",
+      "sar": "ر.س",
+      "navy": "كحلي",
+      "orange": "برتقالي",
+      "addCart": "أضف للسلة",
+      "quantity": "الكمية",
+      "decreaseQuantity": "تقليل الكمية",
+      "increaseQuantity": "زيادة الكمية",
+      "completeDemoOrder": "إتمام طلب تجريبي"
+    },
+    "supportDemo": {
+      "demoSupportRequest": "طلب دعم تجريبي",
+      "intakeReviewResolutionConfirmation": "استقبال ← مراجعة ← معالجة ← تأكيد الحل",
+      "localDemoOnlyActual": "هذه تجربة محلية؛ لم يُرسل طلب دعم فعلي.",
+      "describeIssue": "وصف المشكلة",
+      "priority": "الأولوية",
+      "normal": "عادية",
+      "high": "مرتفعة",
+      "trySubmittingRequest": "جرّب تقديم طلب"
+    },
+    "websiteDemo": {
+      "desktopView": "عرض الكمبيوتر",
+      "mobileView": "عرض الجوال",
+      "company": "شركة",
+      "services": "خدمات",
+      "studio": "استوديو",
+      "explore": "استكشف"
+    },
+    "meta": {
+      "interactiveDemo": "{name} — تجربة تفاعلية",
+      "sampleData": "{task} تجربة توضيحية ببيانات افتراضية."
+    }
+  },
+  "designSystem": {
+    "motionReference": {
+      "motionGsap": "الحركة (GSAP)",
+      "arabicMovesWholeLines": "العربية تتحرك بالأسطر أو الكلمات الكاملة فقط. لا شيء يُخفى قبل التحميل أو دون JavaScript. التحرير في animations/motion-tokens.ts.",
+      "replayDemos": "إعادة تشغيل العروض",
+      "engineerDigitalFuture": "نبني مستقبل أعمالك رقميًا.",
+      "designBuildRunDigital": "نصمم ونطور ونشغّل حلولًا رقمية للمصانع والمتاجر والشركات والمنشآت الخدمية.",
+      "build": "نبني لك",
+      "text": "، ",
+      "pauseAnimation": "إيقاف الحركة",
+      "playAnimation": "تشغيل الحركة",
+      "simulateRouteChange": "محاكاة تغيير الصفحة",
+      "page": "صفحة رقم ",
+      "contentSlidesOnlyAfter": "يظهر المحتوى بانزلاق قصير بعد التنقل داخل الموقع فقط.",
+      "revealScroll": "كشف عند التمرير",
+      "revealedOnceWhenReached": "يُكشف مرة واحدة عند الوصول إليه.",
+      "item": "عنصر ",
+      "exampleSystemDashboard": "مثال لوحة نظام",
+      "lineDriftsScrollingDesktop": "هذا السطر يتحرك ببطء مع التمرير على الكمبيوتر فقط."
+    },
+    "reference": {
+      "changesSaved": "حُفظت التغييرات.",
+      "successToast": "تنبيه نجاح",
+      "couldSendPleaseTry": "تعذّر الإرسال. حاول مرة أخرى.",
+      "errorToast": "تنبيه خطأ",
+      "close": "إغلاق",
+      "internalDevelopmentOnly": "داخلي — التطوير فقط",
+      "designSystem": "نظام التصميم",
+      "tokensComponentsTheirStates": "الرموز والمكونات وحالاتها. بدّل اللغة والوضع من الهيدر لمراجعة الاتجاه والألوان. الدليل الكامل: docs/DESIGN-SYSTEM.md.",
+      "colourContrastWcag2": "الألوان والتباين (WCAG 2.2 AA)",
+      "navyTextOrange": "نسبة النص الكحلي فوق البرتقالي",
+      "whiteOrange": "الأبيض فوق البرتقالي",
+      "allowedText": "غير مسموح للنص",
+      "colourBackground": "اللون / الخلفية",
+      "minimum": "الحد الأدنى",
+      "typography": "الطباعة",
+      "arabicIbmPlexSans": "العربية: IBM Plex Sans Arabic. الإنجليزية: Manrope. لا تباعد بين حروف العربية.",
+      "engineerDigitalFuture": "نبني مستقبل أعمالك رقميًا",
+      "secondLevelSectionHeading": "عنوان قسم من المستوى الثاني",
+      "thirdLevelSubheading": "عنوان فرعي من المستوى الثالث",
+      "bodyTextComfortableReading": "نص أساسي بحجم مريح للقراءة وارتفاع سطر يحافظ على وضوح الحروف العربية المتصلة على الجوال والكمبيوتر.",
+      "spacing": "المسافات",
+      "buttonsLinks": "الأزرار والروابط",
+      "exploreWork": "استكشف أعمالنا",
+      "quietAction": "إجراء خفيف",
+      "archive": "أرشفة",
+      "icon": "مع أيقونة",
+      "disabled": "معطل",
+      "sending": "جارٍ الإرسال",
+      "small": "صغير",
+      "linkButton": "رابط بشكل زر",
+      "internalTextLink": "رابط نصي داخلي:",
+      "external": "خارجي:",
+      "opensNewTab": "يفتح في تبويب جديد",
+      "formFields": "حقول النماذج",
+      "howWouldLikeAddressed": "كما تحب أن نناديك.",
+      "required": "مطلوب",
+      "enterValidEmailAddress": "أدخل بريدًا إلكترونيًا صحيحًا.",
+      "mobile": "الجوال",
+      "numberFormatValid": "الرقم بالصيغة الصحيحة.",
+      "disabledField": "حقل معطل",
+      "editable": "غير قابل للتعديل",
+      "service": "الخدمة",
+      "webDevelopment": "تطوير المواقع",
+      "projectDetails": "تفاصيل الاحتياج",
+      "pleaseAvoidSharingSensitive": "لا تشارك بيانات حساسة.",
+      "iAgreeContactedAbout": "أوافق على التواصل بخصوص طلبي.",
+      "requiredConsent": "موافقة مطلوبة",
+      "consentRequiredSendRequest": "يلزم الموافقة لإرسال الطلب.",
+      "badgesCards": "الشارات والبطاقات",
+      "conceptDemo": "نموذج استعراضي",
+      "featured": "مميز",
+      "published": "منشور",
+      "needsReview": "يحتاج مراجعة",
+      "clickableCard": "بطاقة قابلة للنقر",
+      "liveDemo": "تجربة مباشرة",
+      "titleLinkCoversCard": "الرابط في العنوان يغطي البطاقة، ويبقى رابطًا واحدًا لقارئ الشاشة.",
+      "staticCard": "بطاقة ثابتة",
+      "link": "بلا رابط.",
+      "interactiveComponents": "مكونات تفاعلية",
+      "openDialog": "افتح نافذة",
+      "confirmArchive": "تأكيد الأرشفة",
+      "cancel": "إلغاء",
+      "projectHiddenPublicPages": "سيختفي المشروع من الصفحات العامة ويبقى في لوحة الإدارة.",
+      "howDoStart": "كيف نبدأ؟",
+      "learnAboutNeedsDefine": "نتعرف على احتياجك ثم نحدد النطاق معًا.",
+      "whoOwnsCode": "من يملك الكود؟",
+      "ownershipSetOutAgreement": "تُوضح الملكية في الاتفاق قبل البدء.",
+      "tabsExample": "مثال تبويبات",
+      "build": "نبني",
+      "websitesAppsSystems": "مواقع وتطبيقات وأنظمة.",
+      "design": "نصمّم",
+      "identityInterfaces": "هوية وواجهات.",
+      "operate": "نشغّل",
+      "marketingStoreOperations": "تسويق وتشغيل متاجر.",
+      "loadingEmptyStates": "التحميل والحالة الفارغة",
+      "loading": "جارٍ التحميل",
+      "publishedWorkYet": "لا توجد أعمال منشورة بعد",
+      "workAppearsOncePublished": "ستظهر الأعمال هنا عند نشرها من لوحة الإدارة.",
+      "requestProject": "طلب مشروع"
+    },
+    "meta": {
+      "title": "نظام التصميم"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "pageFound": "هذه الصفحة غير موجودة.",
+      "linkMayHaveChanged": "ربما تغيّر الرابط أو كُتب بشكل غير صحيح. يمكنك العودة للرئيسية أو استكشاف خدماتنا.",
+      "backHome": "العودة للرئيسية",
+      "metaTitle": "الصفحة غير موجودة",
+      "metaDescription": "الرابط المطلوب غير موجود في موقع ديجيتال إيدج."
+    }
+  },
+  "faq": {
+    "page": {
+      "clearStartingPointProject": "كل ما يساعدك على بداية واضحة",
+      "answersAboutScopeDelivery": "إجابات عن النطاق والتنفيذ والتسليم والدعم. التفاصيل الملزمة تحدد في اتفاق المشروع.",
+      "searchQuestions": "ابحث في الأسئلة",
+      "questions": "{length} سؤالًا",
+      "questionCategories": "تصنيفات الأسئلة",
+      "questionsMatchSearch": "لا توجد أسئلة تطابق بحثك",
+      "tryAnotherWordAsk": "جرّب كلمة أخرى، أو اسألنا مباشرة وسنجيبك.",
+      "clearSearch": "مسح البحث",
+      "resultOne": "{count} نتيجة",
+      "resultMany": "{count} نتيجة"
+    }
+  },
+  "home": {
+    "companyIntro": {
+      "aboutUs": "من نحن",
+      "partnerNextDigitalStep": "شريكك في بناء الخطوة الرقمية القادمة",
+      "bringDesignDevelopmentAutomation": "نجمع التصميم والتطوير والأتمتة والتشغيل في تعاون واضح يبدأ من احتياجك. نناقش الأولويات، ونراجع العمل معك على مراحل، ونسلّم ما اتفقنا عليه بوثائق وصلاحيات واضحة.",
+      "getKnowUs": "تعرّف علينا",
+      "points": [
+        "فهم الاحتياج",
+        "تنفيذ منظم",
+        "تسليم واضح"
+      ]
+    },
+    "contactPrompt": {
+      "nextProjectStarts": "مشروعك القادم يبدأ هنا",
+      "tellUsAboutIdea": "شاركنا الفكرة أو التحدي. نرتّب معك الاحتياج والخطوة التالية."
+    },
+    "faqPreview": {
+      "beforeStartFewAnswers": "قبل أن نبدأ، هذه إجاباتك",
+      "haveIdea": "لديك فكرة؟",
+      "letSDefineWhat": "لنحدّد معًا ما تحتاجه للخطوة الأولى.",
+      "startProject": "لنبدأ مشروعك",
+      "questions": "جميع الأسئلة"
+    },
+    "featuredCarousel": {
+      "projectCarousel": "معرض أعمال",
+      "exploreProjects": "استكشف المشاريع",
+      "selectedProject": "المشروع المحدد",
+      "tryInterface": "جرّب الواجهة",
+      "previousProject": "المشروع السابق",
+      "nextProject": "المشروع التالي"
+    },
+    "featuredWork": {
+      "selectedWork": "أعمال مختارة",
+      "exploreWhatBuild": "تعرّف على ما يمكن بناؤه",
+      "clearContextEachProject": "تفاصيل واضحة لكل عمل، وتجربة تفاعلية حين تتوفر.",
+      "selectedWorkAppear": "الأعمال المختارة ستظهر هنا",
+      "exploreIllustrativeConceptsExperience": "يمكنك استكشاف النماذج التوضيحية في مركز التجارب.",
+      "experienceLab": "مركز التجارب",
+      "work": "جميع الأعمال"
+    },
+    "hero": {
+      "partnerDigitalTransformation": "شريكك في التحول الرقمي",
+      "playServices": "تشغيل تبديل الخدمات",
+      "pauseServices": "إيقاف تبديل الخدمات",
+      "showcase": "عرض {name}"
+    },
+    "industriesPreview": {
+      "solutionsFitHowWork": "حلول تناسب طبيعة عملك",
+      "industries": "كل القطاعات",
+      "servicesFit": "{length} خدمات تناسب القطاع"
+    },
+    "processSummary": {
+      "process": "طريقة العمل",
+      "clearStepsDiscoveryHandover": "خطوات واضحة من البداية إلى التسليم",
+      "projectStages": "مراحل العمل",
+      "deliverable": "المخرج: ",
+      "howWorkDetail": "تفاصيل طريقة عملنا"
+    },
+    "serviceFinder": {
+      "firstStep": "خطوتك الأولى",
+      "whatDoesProjectNeed": "ما الخدمة المناسبة لمشروعك؟",
+      "threeShortQuestionsClearer": "ثلاثة أسئلة قصيرة لنقطة بداية أوضح. نراجع النطاق النهائي معك.",
+      "chooseAnswer": "اختر الإجابة",
+      "showMySuggestion": "اعرض الاقتراح",
+      "startingPointDiscuss": "نقترح أن نبدأ بـ",
+      "reviewExistingProjectBefore": "نراجع المشروع الحالي قبل تحديد التحسينات.",
+      "defineInitialScopePriorities": "نحدد النسخة الأولى والأولويات معك.",
+      "startService": "ابدأ بهذه الخدمة"
+    },
+    "servicesShowcase": {
+      "solutionsStartNeeds": "حلول تبدأ من احتياجك",
+      "eightServicesCoverBuilding": "ثماني خدمات تغطي بناء الحل وتصميمه وتشغيله. اختر ما يناسب مرحلتك، ونتفق معك على النطاق.",
+      "services": "جميع خدماتنا"
+    },
+    "technologies": {
+      "behindExperience": "الأدوات وراء التجربة",
+      "technologyShapedAroundNeed": "تقنية تخدم الحاجة، لا العكس",
+      "theseToolsPowerSite": "هذه أدوات مستخدمة في موقعنا. نختار تقنيات مشروعك وفق المتطلبات والتكاملات."
+    },
+    "whyEdge": {
+      "whyDigitalEdge": "لماذا ديجيتال إيدج؟",
+      "clearerCollaborationConsideredSteps": "تعاون أوضح. خطوات مدروسة.",
+      "whatMattersDuringDelivery": "ما يهمّك أثناء التنفيذ وما تحتاجه بعد التسليم."
+    }
+  },
+  "industries": {
+    "industryDetail": {
+      "industries": "القطاعات",
+      "commonChallenges": "تحديات شائعة",
+      "whatOftenHearBefore": "ما نسمعه غالبًا قبل بدء العمل، وما تعالجه الحلول أدناه.",
+      "solutionsServices": "حلول مرتبطة بخدماتنا",
+      "whereApplies": "أين تُستخدم",
+      "industries2": "كل القطاعات"
+    },
+    "page": {
+      "digitalSolutionsShapedAround": "حلول رقمية تناسب طبيعة عملك.",
+      "workFactoriesStoresCompanies": "نعمل مع المصانع والمتاجر والشركات والمنشآت الخدمية. اختر قطاعك لترى الخدمات المرتبطة به.",
+      "industries": "القطاعات",
+      "examplesSector": "أمثلة من القطاع",
+      "sectorDetails": "تفاصيل القطاع",
+      "servicesFitSector": "خدمات تناسب هذا القطاع"
+    }
+  },
+  "insights": {
+    "article": {
+      "shapeProjectBrief": "رتّب تصور مشروعك"
+    },
+    "page": {
+      "insights": "المعرفة",
+      "betterQuestionsClearerDecisions": "قرارات أوضح قبل التنفيذ.",
+      "shortPracticalGuidesShape": "أدلة مختصرة تساعدك على ترتيب احتياجك وفهم خياراتك الرقمية.",
+      "readGuide": "اقرأ الدليل ↖"
+    }
+  },
+  "legal": {
+    "page": {
+      "legalPolicies": "روابط مهمة",
+      "informationAboutUsingWebsite": "معلومات حول استخدام الموقع والتواصل والتعاون.",
+      "draftUnderReview": "مسودة قيد المراجعة",
+      "textInitialDraftAwaiting": "هذا النص مسودة أولية تنتظر اعتماد الشركة ومراجعة قانونية، ولا يُعد صيغة نهائية ملزمة."
+    },
+    "documents": {
+      "privacy": {
+        "title": "سياسة الخصوصية",
+        "sections": [
+          {
+            "title": "البيانات التي نجمعها",
+            "body": "نجمع ما ترسله طوعًا عبر النماذج: الاسم والبريد ووسائل التواصل ووصف المشروع والمرفقات، إضافة إلى بيانات تقنية محدودة للحماية من الإساءة."
+          },
+          {
+            "title": "الغرض من المعالجة",
+            "body": "تستخدم البيانات لمراجعة طلبك والتواصل بشأنه وإدارة المشروع عند الاتفاق، وحماية الموقع وتشغيله."
+          },
+          {
+            "title": "التخزين والوصول",
+            "body": "تُحفظ الطلبات في قاعدة بيانات، والمرفقات في تخزين خاص. يقتصر الاطلاع الإداري على الحساب المخول. تُستخدم خدمات الاستضافة والتخزين لتشغيل الموقع."
+          },
+          {
+            "title": "خياراتك",
+            "body": "يمكنك طلب تصحيح بياناتك أو حذفها من خلال نموذج التواصل مع توضيح رقم طلبك. لا ترسل كلمات مرور أو معلومات دفع أو بيانات حساسة ضمن المرفقات."
+          },
+          {
+            "title": "التفضيلات المحلية",
+            "body": "قد تُستخدم ذاكرة المتصفح لتفضيلات واجهة غير حساسة. يتطلب الدخول للإدارة مصادقة المنصة. لا توجد أدوات إعلانية مضافة افتراضيًا."
+          }
+        ]
+      },
+      "terms": {
+        "title": "شروط استخدام الموقع",
+        "sections": [
+          {
+            "title": "استخدام المحتوى",
+            "body": "يعرض الموقع خدمات الشركة وأمثلة ونماذج تطبيقية. لا يمثل محتواه عرضًا ملزمًا أو ضمانًا لنتيجة تجارية."
+          },
+          {
+            "title": "النماذج التفاعلية",
+            "body": "التجارب ببيانات افتراضية ولا تنفذ دفعًا أو حجزًا فعليًا. لا تستخدمها لتخزين بيانات حقيقية أو لأعمال إنتاجية."
+          },
+          {
+            "title": "الملكية والروابط",
+            "body": "لا يجوز إعادة استخدام الأصول والعلامات والأعمال دون إذن أصحابها. تخضع الروابط الخارجية لسياسات الجهات المشغلة لها."
+          }
+        ]
+      },
+      "contracting": {
+        "title": "التعاقد والدفع والإلغاء",
+        "sections": [
+          {
+            "title": "قبل التنفيذ",
+            "body": "تُحدد المتطلبات والتسليمات والتكلفة والمدة والمسؤوليات والاشتراكات الخارجية ضمن عرض وعقد مستقل. إرسال النموذج لا ينشئ التزامًا بالتنفيذ."
+          },
+          {
+            "title": "الدفع والتعديلات",
+            "body": "تُحدد الدفعات ومراحل الاعتماد وآلية طلب التعديلات في الاتفاق. أي توسع خارج النطاق يحتاج مراجعة أثره على التكلفة والمدة."
+          },
+          {
+            "title": "الإلغاء وملكية المخرجات",
+            "body": "تُحدد أحكام الإلغاء والمستحقات وملكية الملفات والكود والحسابات في العقد بحسب المشروع والعمل المنجز."
+          }
+        ]
+      },
+      "support": {
+        "title": "الدعم والصيانة",
+        "sections": [
+          {
+            "title": "نطاق التغطية",
+            "body": "يشمل الدعم ما يحدده الاتفاق من معالجة عيوب أو تحديثات أو متابعة أو نسخ احتياطية. لا تعني زيارة الموقع وجود اشتراك دعم نشط."
+          },
+          {
+            "title": "الاستجابة والتطوير",
+            "body": "تحدد أزمنة الاستجابة وساعات العمل والقنوات والأولويات في الخطة. تُناقش المزايا الجديدة والتغييرات خارج النطاق بصورة منفصلة."
+          }
+        ]
+      }
+    }
+  },
+  "portfolio": {
+    "demoShell": {
+      "sampleDataHasBeen": "أُعيد ضبط البيانات التجريبية.",
+      "fullScreenSupported": "ملء الشاشة غير مدعوم في هذا المتصفح.",
+      "demoToolbar": "شريط التجربة",
+      "conceptDemoSampleData": "نموذج تطبيقي · بيانات تجريبية",
+      "switchLanguage": "تبديل اللغة",
+      "reset": "إعادة الضبط",
+      "exitFullScreen": "إنهاء ملء الشاشة",
+      "fullScreen": "ملء الشاشة",
+      "requestSimilar": "اطلب مشروعًا مشابهًا",
+      "showToolbar": "إظهار الشريط",
+      "hideToolbar": "إخفاء الشريط",
+      "demoAvailableRightNow": "هذه التجربة غير متاحة حاليًا."
+    },
+    "pages": {
+      "tryProject": "جرّب المشروع",
+      "requestSimilarProject": "اطلب مشروعًا مشابهًا",
+      "services": "خدماتنا",
+      "service": "الخدمة ",
+      "exploreWork": "استكشف الأعمال",
+      "requestService": "اطلب الخدمة",
+      "problemsSolve": "المشكلات التي نعالجها",
+      "who": "الفئات المستهدفة",
+      "capabilities": "المميزات",
+      "serviceScope": "نطاق الخدمة",
+      "whatReceive": "ما نسلّمه",
+      "agreedBeforeStart": "نتفق عليه قبل البدء",
+      "whereUsed": "أين تُستخدم",
+      "solutionsService": "حلول ضمن الخدمة",
+      "solutionsService2": "حلول ضمن الخدمة",
+      "solutionDetails": "تفاصيل الحل",
+      "platformsWork": "المنصات التي نعمل عليها",
+      "platforms": "المنصات",
+      "howDeliver": "مراحل التنفيذ",
+      "technologies": "التقنيات المستخدمة",
+      "workServiceBeingPrepared": "أعمال هذه الخدمة قيد التجهيز وستُضاف عند اكتمالها. يمكنك طلب الخدمة ومناقشة احتياجك مع الفريق.",
+      "appliedConcepts": "نماذج تطبيقية",
+      "tryBeforeAsk": "جرّب قبل أن تطلب.",
+      "conceptsBuiltTeamSample": "نماذج تطبيقية من تطوير الشركة ببيانات تجريبية، وليست أعمالًا منفذة لعملاء حقيقيين.",
+      "otherServices": "خدمات أخرى",
+      "contactUs": "تواصل معنا",
+      "letSShapeSimilar": "لنحوّل احتياجك إلى تجربة مشابهة.",
+      "describeIdeaTeamReview": "اكتب فكرتك وسيراجعها الفريق. لا تُشارك بيانات حساسة.",
+      "screens": "واجهة",
+      "problem": "المشكلة",
+      "solution": "الحل",
+      "features": "الوظائف",
+      "visualIdentity": "الهوية البصرية",
+      "programmedScreens": "الواجهات المبرمجة",
+      "technology": "التقنيات",
+      "gallery": "معرض المشروع",
+      "conceptBuiltTeamSample": "هذا نموذج تطبيقي من تطوير الشركة ببيانات تجريبية. لا تُرسل أي مدفوعات أو رسائل أو طلبات حقيقية من داخل التجربة، وتُحفظ بياناتك التجريبية في متصفحك فقط.",
+      "projectBuildRoadmapLive": "هذا المشروع مسجّل في خطة التنفيذ ولم تُطلق تجربته المباشرة بعد. يمكنك طلب مشروع مشابه ومناقشة تفاصيله مع الفريق.",
+      "moreService": "مشاريع أخرى في الخدمة نفسها",
+      "appliedProjects": "معرض المشاريع التطبيقية",
+      "builtAppliedConcepts": "{total} نماذج تطبيقية مبنية",
+      "all": "الكل",
+      "liveDemos": "التجارب المباشرة",
+      "loadingDemo": "جارٍ تحميل التجربة…",
+      "threeUnavailable": "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز"
+    },
+    "relatedManagedProjects": {
+      "relatedProjects": "أعمال مرتبطة بالخدمة"
+    },
+    "showcase": {
+      "services": "{length} خدمات",
+      "livingGalleryWhatBuild": "معرض حي لما نبنيه.",
+      "scrollThroughServicesTheir": "مرّر لاستعراض الخدمات وأعمالها المنشورة؛ النماذج التطبيقية من تطوير الشركة ببيانات تجريبية.",
+      "live": "مباشر",
+      "demo": "نموذج",
+      "workServiceBeingPrepared": "أعمال هذه الخدمة قيد التجهيز وستُضاف عند اكتمالها. يمكنك الاطلاع على تفاصيل الخدمة أو طلب مشروع."
+    },
+    "status": {
+      "live": "تجربة مباشرة متاحة",
+      "in-progress": "قيد التطوير",
+      "planned": "ضمن خطة التنفيذ"
+    },
+    "projectType": {
+      "website": "موقع إلكتروني",
+      "store": "متجر إلكتروني",
+      "mobile-app": "تطبيق جوال",
+      "admin-system": "نظام إداري",
+      "ai-system": "نظام ذكاء اصطناعي"
+    }
+  },
+  "process": {
+    "page": {
+      "wayWork": "من الفكرة إلى الإطلاق",
+      "clarityEveryStep": "وضوح في كل خطوة.",
+      "structuredCommunicationStagedReviews": "تواصل منظّم، ومراجعة على مراحل، وتسليمات تعرفها منذ البداية.",
+      "stageProject": "مرحلة من رحلة مشروعك",
+      "exampleDeliverable": "مثال للمخرجات",
+      "roleStage": "مشاركتك في هذه المرحلة",
+      "collaborationModelFits": "تعاون يناسب طبيعة مشروعك.",
+      "clientRoles": [
+        "توضيح الأهداف وطبيعة المستخدمين والقيود المتاحة.",
+        "مراجعة النطاق والمسؤوليات والتكاملات المطلوبة.",
+        "مراجعة الواجهات وتقديم الملاحظات المجمعة.",
+        "تجربة الوظائف ومراجعة النتائج ضمن معايير القبول.",
+        "مراجعة التسليم والصلاحيات والتدريب وخطة الدعم."
+      ],
+      "models": [
+        {
+          "title": "مشروع محدد النطاق",
+          "text": "وظائف وتسليمات وتكلفة واضحة قبل التنفيذ."
+        },
+        {
+          "title": "تطوير على مراحل",
+          "text": "نسخة أولى تتبعها تحسينات وتوسّع حسب الأولويات."
+        },
+        {
+          "title": "تشغيل ودعم مستمر",
+          "text": "متابعة وصيانة وتحسينات ضمن نطاق متفق عليه."
+        }
+      ]
+    }
+  },
+  "services": {
+    "page": {
+      "services": "خدماتنا",
+      "digitalServicesNextStep": "خدمات رقمية تناسب مرحلة مشروعك",
+      "designDevelopmentOperationsShaped": "نصمم ونطوّر ونشغّل بحسب احتياجك. كل خدمة تحدد بمخرجات ونطاق واضح؛ النماذج المعروضة للتوضيح وليست منتجات جاهزة.",
+      "serviceCategories": "فئات الخدمات",
+      "deliverablesCoverage": "المخرجات ونطاق الخدمة",
+      "details": "التفاصيل",
+      "tryConcept": "جرّب نموذجًا",
+      "solutionsSector": "حلول حسب النشاط",
+      "builtAroundHowWork": "نبني حول طريقة عملك",
+      "reviewWorkflowsUsersIntegrations": "نراجع الإجراءات والمستخدمين والتكاملات، ثم نحدد الوحدات المناسبة للنشاط.",
+      "exploreSolution": "استكشف الحل ←"
+    }
+  },
+  "site": {
+    "contactPopover": {
+      "contactChannels": "وسائل التواصل",
+      "closeContactOptions": "إغلاق وسائل التواصل"
+    },
+    "footer": {
+      "commercialRegistration": "السجل التجاري",
+      "vatNumber": "الرقم الضريبي",
+      "companyVerificationQrCode": "رمز التحقق من بيانات الشركة",
+      "explore": "استكشف",
+      "exploreSite": "استكشف الموقع",
+      "footerServices": "خدمات الفوتر",
+      "sendMessageTeam": "أرسل رسالة للفريق",
+      "rightsReserved": "جميع الحقوق محفوظة.",
+      "legalLinks": "روابط قانونية",
+      "backTop": "العودة للأعلى"
+    },
+    "header": {
+      "digitalEdgeHome": "ديجيتال إيدج — الرئيسية",
+      "mainNavigation": "التنقل الرئيسي",
+      "showMenu": "عرض قائمة {item}",
+      "switchLanguage": "Switch to English",
+      "contactChannels": "وسائل التواصل",
+      "closeMenu": "إغلاق القائمة",
+      "openMenu": "فتح القائمة",
+      "languageShort": "EN"
+    },
+    "mobileMenu": {
+      "mobileNavigation": "قائمة الجوال",
+      "showMenu": "عرض قائمة {item}"
+    },
+    "shell": {
+      "skipContent": "انتقل إلى المحتوى",
+      "letSDiscussNext": "لنناقش مشروعك القادم",
+      "tellUsAboutIdea": "شاركنا فكرتك أو التحدي الذي تواجهه لنحدد الخطوة التالية.",
+      "contribution": "دورنا: ",
+      "tryProject": "جرّب المشروع",
+      "backToTop": "العودة للأعلى"
+    },
+    "themeToggle": {
+      "useLightMode": "تفعيل الوضع الفاتح",
+      "useDarkMode": "تفعيل الوضع الداكن"
+    },
+    "meta": {
+      "defaultTitle": "DIGITAL EDGE — ديجيتال إيدج | الحلول الرقمية والإبداعية",
+      "defaultDescription": "تطوير المواقع والتطبيقات وأنظمة الأعمال، التصميم والتسويق والأتمتة."
+    }
+  },
+  "solutions": {
+    "page": {
+      "businessSolutions": "حلول الأعمال",
+      "businessWayWorking": "نفهم نشاطك. نبني حوله.",
+      "solutionsShapedAroundOperations": "حلول مصمّمة حول عملياتك ومستخدميك، تبدأ بما تحتاجه اليوم وتتوسع وفق خطة واضحة.",
+      "customDevelopment": "تطوير حسب الطلب",
+      "exploreSolution": "استكشف الحل"
+    },
+    "solutionDetail": {
+      "solutionsCustomDevelopment": "حلول الأعمال / تطوير حسب الطلب",
+      "connectedModules": "وحدات تتكامل",
+      "startWhatNeedGrow": "ابدأ بما تحتاجه، وتوسّع بوضوح.",
+      "finalScopeDefinedAfter": "النطاق النهائي يتحدد بعد تحليل الإجراءات والمستخدمين والتكاملات.",
+      "dedicatedInterfaceModuleS": "واجهة مخصصة للبيانات والمهام والصلاحيات المرتبطة بهذه الوحدة، مع إمكانية ربطها ببقية النظام وفق احتياج المنشأة.",
+      "discussSolution": "ناقش حلًا لنشاطك",
+      "exploreWorkflow": "شاهد طريقة العمل",
+      "scenarioTry": "سيناريو يمكنك تجربته.",
+      "illustrativeSampleCompleteReady": "نموذج توضيحي ببيانات تجريبية؛ لا يمثل منتجًا جاهزًا بكامل الوظائف."
+    }
+  },
+  "three": {
+    "digitalScene": {
+      "digitalInterfacesSimplifiedView": "واجهات رقمية — عرض مبسّط",
+      "n3dModelDragRotate": "مجسّم ثلاثي الأبعاد. اسحب لتدويره، أو استخدم أزرار الاتجاه.",
+      "simplifiedViewDevice": "عرض مبسّط متاح لهذا الجهاز",
+      "dragRotateModel": "اسحب لتدوير المجسّم",
+      "webMobile": "موقع وتطبيق",
+      "businessSystem": "نظام أعمال",
+      "automation": "ربط وأتمتة",
+      "rotateLeft": "تدوير لليسار",
+      "rotateRight": "تدوير لليمين",
+      "resetModel": "إعادة ضبط المجسم"
+    }
+  },
+  "work": {
+    "error": {
+      "projectsCouldLoaded": "تعذر عرض الأعمال الآن",
+      "pleaseTryAgainContact": "أعد المحاولة أو تواصل معنا إن استمرت المشكلة.",
+      "tryAgain": "إعادة المحاولة"
+    },
+    "page": {
+      "work": "معرض الأعمال",
+      "workExploreExperiencesTry": "أعمال تُشاهد. وتجارب تُستخدم.",
+      "clientProjectsTeamWork": "مشاريع العملاء وأعمال الفريق والنماذج التطبيقية، مع توضيح دورنا وروابط التجربة حين تتوفر.",
+      "projectCategory": "تصنيف الأعمال",
+      "all": "الكل",
+      "searchProjects": "بحث المشاريع",
+      "searchProjects2": "ابحث عن مشروع",
+      "sortProjects": "ترتيب الأعمال",
+      "featuredFirst": "المميز أولًا",
+      "latest": "الأحدث",
+      "serviceSWorkShown": "أعمال هذه الخدمة نماذج تطبيقية معروضة أعلاه.",
+      "projects": "أعمال معروضة",
+      "matchingProjects": "لا توجد أعمال تطابق البحث",
+      "newWorkAppear": "الأعمال الجديدة ستظهر هنا",
+      "exploreExperienceLabAdjust": "استكشف مركز التجارب أو حدّث خيارات البحث.",
+      "resetFilters": "إعادة التصفية",
+      "openExperienceLab": "افتح مركز التجارب"
+    },
+    "projectDetail": {
+      "ideaChallenge": "الفكرة والاحتياج",
+      "solution": "الحل",
+      "contribution": "نطاق عملنا",
+      "results": "النتائج",
+      "previewProjectPublished": "معاينة — هذا المشروع منشور.",
+      "previewVisitorsCannotSee": "معاينة — هذا المشروع غير ظاهر للزوار.",
+      "backEditing": "العودة للتعديل",
+      "behindExperience": "خلف التجربة",
+      "needExecution": "من الاحتياج إلى التنفيذ.",
+      "technologies": "التقنيات",
+      "illustrativeConceptSampleData": "هذا نموذج توضيحي ببيانات تجريبية، وليس مشروع عميل أو منتجًا جاهزًا للاستخدام الإنتاجي.",
+      "exploreExperience": "استكشف التجربة",
+      "tryDemo": "جرّب المشروع",
+      "openDemo": "فتح التجربة",
+      "watchWalkthrough": "شاهد فيديو الاستخدام",
+      "openWebsite": "افتح الموقع",
+      "requestSimilarProject": "اطلب مشروعًا مشابهًا"
+    },
+    "projectGallery": {
+      "enlargeImage": "تكبير صورة ",
+      "enlargeImage2": "تكبير الصورة",
+      "viewProjectImage": "عرض صورة المشروع ",
+      "projectImageGallery": "معرض صور المشروع",
+      "closeGallery": "إغلاق المعرض",
+      "previousImage": "الصورة السابقة",
+      "nextImage": "الصورة التالية"
+    },
+    "kind": {
+      "demo": "نموذج تطبيقي",
+      "team": "من أعمال الفريق",
+      "client": "مشروع عميل"
+    }
+  },
+  "inquiry": {
+    "options": {
+      "helpChoose": "أحتاج المساعدة في الاختيار",
+      "audience": {
+        "customers": "العملاء",
+        "employees": "الموظفون",
+        "businesses": "الشركات",
+        "multiple": "عدة فئات"
+      },
+      "stage": {
+        "new": "مشروع جديد",
+        "existing": "تطوير مشروع قائم"
+      },
+      "features": {
+        "admin-dashboard": "لوحة إدارة",
+        "user-accounts": "حسابات مستخدمين",
+        "online-payments": "دفع إلكتروني",
+        "notifications": "إشعارات",
+        "reports": "تقارير",
+        "multi-language": "لغات متعددة",
+        "tool-integration": "ربط أدوات",
+        "document-processing": "معالجة مستندات",
+        "internal-assistant": "مساعد داخلي",
+        "approvals": "موافقات"
+      }
+    },
+    "fieldErrors": {
+      "service": "اختر الخدمة المطلوبة أو «أحتاج المساعدة في الاختيار».",
+      "detailsShort": "اكتب وصفًا من ١٠ أحرف على الأقل.",
+      "detailsLong": "الوصف أطول من الحد المسموح (٨٠٠٠ حرف).",
+      "detailsLinks": "يحتوي الوصف على روابط كثيرة. أبقِ ٥ روابط أو أقل.",
+      "name": "أدخل اسمًا من حرفين على الأقل.",
+      "email": "أدخل بريدًا إلكترونيًا صحيحًا، مثل name@example.com.",
+      "phone": "أدخل رقم تواصل صحيحًا من ٧ إلى ١٥ رقمًا، مثل ‎+966 5x xxx xxxx‎.",
+      "consent": "الموافقة على سياسة الخصوصية مطلوبة لإرسال الطلب.",
+      "summary": "راجع الحقول المعلَّمة باللون الأحمر."
+    },
+    "errors": {
+      "invalid": "تعذر قبول البيانات. راجع الحقول ثم حاول مرة أخرى.",
+      "too_fast": "أُرسل النموذج بسرعة غير معتادة. انتظر ثوانٍ قليلة ثم أعد الإرسال.",
+      "file_size": "الحد الأقصى للمرفق ٢ ميجابايت.",
+      "file_type": "المسموح PDF أو PNG أو JPG فقط.",
+      "rate_limit": "وصلت إلى الحد المؤقت للإرسال. حاول بعد قليل أو تواصل عبر واتساب.",
+      "save_failed": "تعذر حفظ الطلب الآن. بياناتك ما زالت في النموذج؛ حاول مرة أخرى.",
+      "origin": "تعذر التحقق من مصدر الطلب. أعد تحميل الصفحة ثم حاول مرة أخرى.",
+      "email_unavailable": "خدمة الإرسال غير متاحة حاليًا، ولم يُرسل طلبك. بياناتك ما زالت في النموذج؛ حاول لاحقًا أو تواصل معنا عبر واتساب أو البريد.",
+      "delivery_failed": "تعذر إرسال طلبك بسبب مشكلة مؤقتة في الخادم. بياناتك ما زالت في النموذج؛ اضغط «إعادة المحاولة».",
+      "connection": "تعذر الاتصال بالخادم. تحقق من الإنترنت؛ بياناتك ما زالت في النموذج ويمكنك إعادة المحاولة."
+    },
+    "form": {
+      "required": "مطلوب",
+      "requiredNote": "الحقول المعلَّمة بعلامة * مطلوبة.",
+      "optional": "اختياري",
+      "sending": "جارٍ الإرسال…",
+      "retry": "إعادة المحاولة",
+      "send": "أرسل طلبك",
+      "sendMessage": "أرسل رسالتك",
+      "nextStep": "الخطوة التالية",
+      "back": "رجوع",
+      "attachment": "أرفق ملخصًا أو مرجعًا — اختياري",
+      "attachmentRemove": "إزالة المرفق",
+      "successEyebrow": "تم الإرسال",
+      "successProjectTitle": "وصل طلب مشروعك إلى فريقنا.",
+      "successContactTitle": "وصلت رسالتك إلى فريقنا.",
+      "successText": "أرسلنا تفاصيل طلبك إلى بريد الفريق، وسنراجعها ونتواصل معك عبر البيانات التي أدخلتها.",
+      "successLogged": "وضع التطوير المحلي: سُجّلت الرسالة في سجل الخادم ولم تُرسل إلى بريد حقيقي.",
+      "reference": "الرقم المرجعي",
+      "newRequest": "إرسال طلب آخر"
+    },
+    "labels": {
+      "headings": [
+        "ما الذي تريد تطويره؟",
+        "لنرتّب المتطلبات",
+        "كيف نتواصل معك؟",
+        "راجع تصور مشروعك"
+      ],
+      "step": "خطوة {current} / {total}",
+      "service": "الخدمة المطلوبة",
+      "chooseService": "اختر الخدمة",
+      "whoUse": "من سيستخدم المشروع؟ — اختياري",
+      "chooseAudience": "اختر الجمهور",
+      "projectStage": "حالة المشروع",
+      "initialFeatures": "وظائف مبدئية — اختياري",
+      "details": "تفاصيل المشروع",
+      "message": "تفاصيل طلبك",
+      "detailsPlaceholder": "ما الذي تريد تحقيقه؟ وما أهم ما تحتاجه؟",
+      "budget": "الميزانية — اختياري",
+      "budgetPlaceholder": "يمكنك كتابة: أحتاج تقديرًا",
+      "timeline": "المدة أو الموعد المطلوب — اختياري",
+      "timelinePlaceholder": "مثال: خلال ٣ أشهر",
+      "name": "الاسم",
+      "organization": "المنشأة — اختياري",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الجوال أو واتساب — اختياري",
+      "additional": "بيانات إضافية — اختياري",
+      "summaryService": "الخدمة",
+      "summaryStage": "حالة المشروع",
+      "summaryAudience": "الجمهور",
+      "summaryDescription": "الوصف",
+      "summaryFeatures": "الوظائف",
+      "summaryBudget": "الميزانية والمدة",
+      "summaryContact": "التواصل",
+      "briefNote": "هذا ملخص احتياج أولي، ولا يمثل عرض سعر أو التزامًا بالتنفيذ.",
+      "consent": "أوافق على معالجة بياناتي للرد على طلبي وفق",
+      "privacyPolicy": "سياسة الخصوصية",
+      "footnote": "تصل بياناتك إلى بريد فريقنا فقط، ولا نرسلها إلى جهة خارجية للإعلان.",
+      "exploreWork": "استكشف الأعمال",
+      "fallbackContact": "يمكنك أيضًا التواصل مباشرة:"
+    }
+  }
+}
