@@ -1,33 +1,19 @@
-.branding-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 2.5vw, 36px);
-}
-
 .branding-card {
   min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--panel);
-  box-shadow: 0 12px 35px -26px rgba(10, 30, 49, .32);
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.branding-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 42px -26px rgba(10, 30, 49, .38);
 }
 
 .branding-card-image {
+  position: relative;
   display: grid;
-  place-items: center;
+  grid-template-rows: minmax(0, 1fr);
   width: 100%;
-  aspect-ratio: 16 / 9;
-  padding: clamp(10px, 1.4vw, 17px);
+  aspect-ratio: 16 / 10;
+  padding: clamp(20px, 3vw, 42px);
   border: 0;
   border-top: 4px solid var(--brand-accent);
+  border-radius: 22px;
   background: var(--brand-background);
+  box-shadow: 0 24px 50px -30px rgba(10, 24, 36, .3);
   cursor: zoom-in;
 }
 
@@ -36,19 +22,48 @@
   outline-offset: -4px;
 }
 
+.branding-card-number {
+  position: absolute;
+  top: clamp(6px, 1vw, 12px);
+  left: clamp(9px, 1.2vw, 16px);
+  color: var(--brand-accent);
+  font: 700 clamp(10px, .9vw, 13px)/1 var(--font-en);
+}
+
+.branding-card-frame {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(10, 24, 36, .22);
+}
+
+.branding-card-frame-header {
+  display: flex;
+  direction: ltr;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 6px;
+  color: #213548;
+  font-size: clamp(9px, .8vw, 12px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 .branding-card-image img {
   display: block;
   width: 100%;
   height: 100%;
+  min-width: 0;
   min-height: 0;
   object-fit: contain;
-  border-radius: 7px;
 }
 
-.branding-card-copy { padding: 20px 24px 24px; }
-.branding-card-sector { margin: 0 0 7px; color: var(--muted); font-size: .85rem; font-weight: 700; }
-.branding-card-copy h3 { margin: 0 0 8px; color: var(--text); font-size: clamp(20px, 1.6vw, 25px); }
-.branding-card-copy h3 small { margin-inline-start: 6px; color: var(--muted); font-size: .56em; font-weight: 600; }
 .branding-card-description { margin: 0; color: var(--muted); line-height: 1.8; }
 
 #branding-lightbox.ds-dialog {
@@ -61,12 +76,7 @@
 #branding-lightbox .ds-dialog__body { display: grid; place-items: center; padding: 12px; }
 .branding-lightbox-image { display: block; max-width: 100%; max-height: calc(100dvh - 112px); width: auto; height: auto; object-fit: contain; }
 
-@media (max-width: 700px) {
-  .branding-gallery { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .branding-card-copy { padding: 17px 18px 20px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .branding-card { transition: none; }
-  .branding-card:hover { transform: none; }
+  .branding-card-image { transition: none; }
+  .branding-card-image:hover { transform: none; }
 }

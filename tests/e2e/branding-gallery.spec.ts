@@ -20,13 +20,21 @@ test('branding concepts load in order and the image viewer works in both languag
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/services/design?lang=${lang}`, { waitUntil: 'domcontentloaded' });
     const gallery = page.locator('.branding-gallery');
-    const cards = gallery.locator('.branding-card');
+    const cards = gallery.locator('.branding-card.pf-project-row');
     await expect(cards).toHaveCount(projects.length);
+    const hero = page.locator('.pf-svc-stack img');
+    await expect(hero).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      await expect(hero.nth(i)).toHaveAttribute('src', `/assets/portfolio/branding/${projects[i].image}`);
+      await expect(hero.nth(i)).toHaveCSS('object-fit', 'contain');
+    }
 
     for (let i = 0; i < projects.length; i++) {
       const card = cards.nth(i);
       const image = card.locator('.branding-card-image img');
       await expect(card).toContainText(projects[i][lang]);
+      await expect(card).toHaveClass(i % 2 ? /\bflip\b/ : /\bpf-project-row\b/);
+      if (i % 2 === 0) await expect(card).not.toHaveClass(/\bflip\b/);
       await expect(image).toHaveAttribute('src', `/assets/portfolio/branding/${projects[i].image}`);
       await expect(image).toHaveCSS('object-fit', 'contain');
       await image.scrollIntoViewIfNeeded();
@@ -46,6 +54,38 @@ test('branding concepts load in order and the image viewer works in both languag
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  }
+});
+
+test('home design preview uses the identity images and can select all five projects', async ({ page }) => {
+  for (const lang of ['ar', 'en'] as const) for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/?lang=' + lang, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.home-hero')).toHaveAttribute('data-entered', '', { timeout: 20000 });
+    const design = page.locator('.pf-showcase-list li').nth(5).locator('button');
+    if (width === 1440) await design.hover();
+    else await design.click();
+    const stage = page.locator('.pf-showcase-cards');
+    await expect(stage).toHaveAttribute('data-service', 'design');
+    const cards = stage.locator(':scope > .pf-showcase-card');
+    await expect(cards).toHaveCount(3);
+    const switcher = stage.locator('.pf-mobile-example-switcher');
+    await expect(switcher.locator('button')).toHaveCount(projects.length);
+
+    for (let i = 0; i < projects.length; i++) {
+      const button = switcher.getByRole('button', { name: projects[i][lang], exact: true });
+      await button.click();
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      for (let offset = 0; offset < 3; offset++) {
+        const project = projects[(i + offset) % projects.length];
+        const image = cards.nth(offset).locator('img');
+        await expect(image).toHaveAttribute('src', `/assets/portfolio/branding/${project.image}`);
+        await expect(image).toHaveCSS('object-fit', 'contain');
+        await expect(cards.nth(offset).locator('.pf-website-example-bar')).toContainText(project[lang]);
+      }
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   }
 });

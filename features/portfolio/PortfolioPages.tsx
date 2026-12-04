@@ -14,6 +14,7 @@ import { websiteExamples } from '../../content/portfolio/website-examples';
 import { storeExamples } from '../../content/portfolio/store-examples';
 import { systemExamples } from '../../content/portfolio/system-examples';
 import { automationExamples } from '../../content/portfolio/automation-examples';
+import { brandingExamples } from '../../content/portfolio/branding-examples';
 import { mobileAppExamples } from '../../content/portfolio/mobile-app-examples';
 import type {Project} from '../../lib/types';
 import {RelatedManagedProjects} from './RelatedManagedProjects';
@@ -62,7 +63,7 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
           </div>
         </div>
         <div className="pf-svc-stack" aria-hidden="true">
-          {examples ? examples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + (s.id === 'websites' ? 2 - i : i)}><div className={'pf-website-hero-image' + (s.id === 'websites' && example.id === 'jamalak-factory' ? ' pf-hero-jamalak' : '')} style={{background: example.background}}><img src={example.image} alt="" loading="lazy" /></div></div>) : stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
+          {s.id === 'design' ? brandingExamples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + i}><div className="pf-website-hero-image" style={{background: example.background}}><img src={example.image} alt="" loading="lazy" decoding="async" /></div></div>) : examples ? examples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + (s.id === 'websites' ? 2 - i : i)}><div className={'pf-website-hero-image' + (s.id === 'websites' && example.id === 'jamalak-factory' ? ' pf-hero-jamalak' : '')} style={{background: example.background}}><img src={example.image} alt="" loading="lazy" /></div></div>) : stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
         </div>
       </div>
     </section>
