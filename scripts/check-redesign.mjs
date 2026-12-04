@@ -25,9 +25,9 @@ for(const lang of ['ar','en']){
   }
   if(route==='/'){
    const classes=[...html.matchAll(/<section[^>]*class="([^"]+)"/g)].map(match=>match[1]);
-   const sections=['home-hero','home-intro','home-services','home-industries','home-featured','home-why','home-process','home-technologies','home-faq','home-contact'];
+   const sections=['home-hero','home-intro','pf-showcase','home-industries','home-featured','home-why','home-process','home-technologies','home-faq','home-contact'];
    assert.deepEqual(classes.map(value=>sections.find(section=>value.split(' ').includes(section))).filter(Boolean),sections);
-   assert.equal((html.match(/class="service-row"/g)||[]).length,8);
+   assert.equal((html.match(/class="pf-service-arrow"/g)||[]).length,8);
    assert.equal((html.match(/class="featured-card(?: is-featured)?"/g)||[]).length,3);
    assert.equal((html.match(/class="middle-faq-item/g)||[]).length,5);
    assert.ok(!html.includes('three-stage'),'no complex 3D on homepage');

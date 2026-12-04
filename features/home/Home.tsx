@@ -3,7 +3,6 @@
 import type { Project } from '../../lib/types';
 import Hero from './Hero';
 import CompanyIntro from './sections/CompanyIntro';
-import ServicesShowcase from './sections/ServicesShowcase';
 import IndustriesPreview from './sections/IndustriesPreview';
 import FeaturedWork from './sections/FeaturedWork';
 import ProcessSummary from './sections/ProcessSummary';
@@ -22,7 +21,6 @@ export default function Home({ projects, managedProjects }: {
     <HomeMiddle>
     <CompanyIntro />
     <PortfolioShowcase managedProjects={managedProjects} />
-    <ServicesShowcase />
     <IndustriesPreview />
     <FeaturedWork projects={projects} />
     <WhyEdge />

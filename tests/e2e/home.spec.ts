@@ -2,38 +2,52 @@ import {test,expect} from '@playwright/test';
 
 // المرحلة 07: أقسام الرئيسية — الروابط تعمل، المحتوى من السجلات، الحركة لا تعيق، والترتيب صحيح على الجوال.
 
-test('services section lists the eight services in three tracks, and every row opens its service page',async({page,request})=>{
+test('unified gallery lists eight services in three tracks, and every arrow opens its service page',async({page,request})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
-  const section=page.locator('.home-services');
-  await expect(section.locator('.services-track-title')).toHaveText(['Build the solution','Design the experience','Operate & grow']);
-  const rows=section.locator('.service-row');
+  const section=page.locator('.pf-showcase');
+  await expect(section.locator('.pf-showcase-group h3')).toHaveText(['Build the solution','Design the experience','Operate & grow']);
+  const rows=section.locator('.pf-service-arrow');
   await expect(rows).toHaveCount(8);
   const hrefs=await rows.evaluateAll(links=>links.map(link=>link.getAttribute('href')!));
   expect(new Set(hrefs).size).toBe(8);
+  expect(hrefs).toEqual(['websites','mobile-apps','ecommerce','business-systems','automation-ai','design','social-media','store-operations'].map(slug=>`/services/${slug}?lang=en`));
   for(const href of hrefs){expect(href).toMatch(/^\/services\/[a-z-]+\?lang=en$/);expect((await request.get(href)).status(),href).toBe(200)}
-  await expect(section.locator('a[href="/services?lang=en"]')).toBeVisible();
+  await expect(page.locator('.home-services')).toHaveCount(0);
 });
 
-test('desktop: hovering a service row shows its illustration beside the pointer; mobile shows no preview',async({page})=>{
+test('gallery changes on hover, keeps three visuals, and supports selection on mobile',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
   await expect(page.locator('.home-hero')).toHaveAttribute('data-entered','',{timeout:20000});
-  const row=page.locator('.service-row').nth(2);
-  await row.scrollIntoViewIfNeeded();
-  await expect(async()=>{
-    const box=(await row.boundingBox())!;
-    await page.mouse.move(box.x+box.width*0.3,box.y+box.height/2);
-    await page.mouse.move(box.x+box.width*0.35,box.y+box.height/2,{steps:4});
-    await expect(page.locator('.services-index')).toHaveAttribute('data-active','',{timeout:1500});
-  }).toPass({timeout:20000});
-  const active=page.locator('.services-preview img.is-active');
-  await expect(active).toHaveCount(1);
-  await expect(active).toHaveAttribute('src','/assets/store.webp');
-  await page.mouse.move(5,5);
-  await expect(page.locator('.services-index')).not.toHaveAttribute('data-active','');
+  const rows=page.locator('.pf-service-select'),stage=page.locator('.pf-showcase-cards');
+  await expect(stage).toHaveAttribute('data-service','websites');
+  const height=await stage.evaluate(el=>el.getBoundingClientRect().height);
+  for(let index=1;index<8;index++){
+    await rows.nth(index).hover();
+    await expect(rows.nth(index)).toHaveAttribute('aria-pressed','true');
+    await expect(stage.locator(':scope > .pf-showcase-card')).toHaveCount(3);
+    await expect(stage.locator('.service-mockup')).toHaveCount(3);
+    expect(Math.abs(await stage.evaluate(el=>el.getBoundingClientRect().height)-height)).toBeLessThanOrEqual(1);
+  }
   await page.setViewportSize({width:390,height:844});
-  await expect(page.locator('.services-preview')).toBeHidden();
+  await rows.nth(1).click();
+  await expect(stage).toHaveAttribute('data-service','mobile-apps');
+  await expect(stage.locator('.mock-phone')).toHaveCount(3);
+});
+
+test('service selection and its details link work separately in both languages',async({page})=>{
+  for(const lang of ['ar','en']){
+    await page.setViewportSize({width:768,height:900});
+    await page.goto('/?lang='+lang,{waitUntil:'domcontentloaded'});
+    await expect(page.locator('.home-hero')).toHaveAttribute('data-entered','',{timeout:20000});
+    const row=page.locator('.pf-showcase-list li').nth(4);
+    await row.locator('button').click();
+    await expect(page.locator('.pf-showcase-cards')).toHaveAttribute('data-service','automation-ai');
+    await expect(page.locator('.pf-showcase-sticky > :not(.pf-showcase-cards)')).toHaveCount(0);
+    await row.locator('a').click();
+    await expect(page).toHaveURL(/\/services\/automation-ai/);
+  }
 });
 
 test('industries section shows the four sectors and links each to its detail page',async({page,request})=>{
@@ -65,7 +79,7 @@ test('mobile: sections keep the journey order with no horizontal overflow',async
     await page.setViewportSize({width:390,height:844});
     await page.goto('/?lang='+lang,{waitUntil:'domcontentloaded'});
     const order=await page.locator('main section').evaluateAll(sections=>sections.map(section=>section.className.split(' ').find((name:string)=>name.startsWith('home-')||name==='pf-showcase')).filter(Boolean));
-    const expected=['home-hero','home-intro','home-services','home-industries','home-featured','home-why','home-process','home-technologies','home-faq','home-contact'];
+    const expected=['home-hero','home-intro','pf-showcase','home-industries','home-featured','home-why','home-process','home-technologies','home-faq','home-contact'];
     expect(order.filter(name=>expected.includes(name!))).toEqual(expected);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
     expect(overflow,lang).toBeLessThanOrEqual(1);
@@ -93,7 +107,7 @@ test('section reveals leave every card visible after scrolling, also with reduce
     await page.emulateMedia({reducedMotion:reduce?'reduce':'no-preference'});
     await page.setViewportSize({width:1440,height:900});
     await page.goto('/?lang=en',{waitUntil:'domcontentloaded'});
-    for(const selector of ['.home-services','.home-industries']){
+    for(const selector of ['.home-industries']){
       // يمر على كل عنصر كما يفعل الزائر: الكشف يحدث عند وصول العنصر إلى نقطة الكشف، لا قبله.
       // (WebKit يضع القسم الطويل بمحاذاة أعلاه فيبقى آخره تحت الشاشة، فلا يُعد ظاهرًا دون الوصول إليه.)
       const items=page.locator(selector+' li');

@@ -90,18 +90,13 @@
 .pf-sibling:hover .project-poster{transform:translateY(-3px)}.pf-sibling .project-poster{transition:transform .4s}
 .pf-index-group{margin-top:40px}.pf-index-head{display:flex;gap:12px;align-items:baseline;font-size:22px;font-weight:700;text-decoration:none;color:var(--text);border-bottom:1px solid var(--border);padding-bottom:10px}.pf-index-head span{font-family:var(--font-en);color:var(--accent-text);font-size:14px}
 /* home showcase */
-.pf-showcase{padding:var(--space-section) 0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 5%,transparent) 30%,transparent)}
-.pf-showcase-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,60px)}
-.pf-showcase-list{list-style:none;margin:0;padding:12vh 0}
-.pf-showcase-list li{opacity:.38;transition:opacity .4s,transform .4s;padding:18px 0;border-bottom:1px solid var(--border)}
-.pf-showcase-list li.active{opacity:1;transform:translateX(calc(var(--dir,1) * 0px))}
-.pf-showcase-list a{display:flex;gap:16px;text-decoration:none;color:var(--text);align-items:baseline}.pf-showcase-list span{font-family:var(--font-en);font-weight:800;color:var(--accent-text)}
-.pf-showcase-list b{display:block;font-size:clamp(19px,1.8vw,24px)}.pf-showcase-list small{color:var(--muted)}
+.pf-showcase{--pf-service-heading:#111;--pf-service-secondary:#4b5563;padding:var(--space-section) 0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 5%,transparent) 30%,transparent)}
+[data-theme=dark] .pf-showcase{--pf-service-heading:var(--middle-text,var(--text));--pf-service-secondary:var(--middle-muted,var(--muted))}
 .pf-showcase-sticky{position:sticky;top:110px;display:grid;gap:18px;justify-items:start}
 .pf-showcase-cards{position:relative;width:100%;aspect-ratio:1.25;}
 /* الدخول والخروج يحركهما GSAP عبر animations/stacked-gallery.ts (المرحلة 04)؛ كانت هنا حركة CSS باسم pfIn. */
 :is(.pf-showcase-card,.pf-showcase-ghost-card){position:absolute;width:62%;text-decoration:none;color:var(--text)}
-.pf-showcase-ghost-card span,.pf-showcase-card span{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}.pf-showcase-card em{display:inline-flex;gap:4px;align-items:center;font-style:normal;font-size:11px;font-weight:700;color:#167852;background:color-mix(in srgb,#167852 12%,transparent);padding:2px 8px;border-radius:100px}
+.pf-showcase-project span,.pf-showcase-ghost-card>span,.pf-showcase-card>span{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:15px}.pf-showcase-project em,.pf-showcase-card>span em{display:inline-flex;gap:4px;align-items:center;font-style:normal;font-size:11px;font-weight:700;color:#167852;background:color-mix(in srgb,#167852 12%,transparent);padding:2px 8px;border-radius:100px}
 :is(.pf-showcase-card,.pf-showcase-ghost-card).c0{inset-inline-start:0;top:0;z-index:1}:is(.pf-showcase-card,.pf-showcase-ghost-card).c1{inset-inline-start:38%;top:14%;z-index:2}:is(.pf-showcase-card,.pf-showcase-ghost-card).c2{inset-inline-start:12%;top:50%;z-index:3}
 .pf-showcase-ghost-card>img,.pf-showcase-card>img,.pf-managed-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
 .pf-showcase-empty{position:absolute;inset:12% 6%;display:grid;place-items:center;margin:0;padding:24px;text-align:center;line-height:1.8;color:var(--muted,var(--text));border:1px dashed color-mix(in srgb,var(--text) 22%,transparent);border-radius:16px}
@@ -128,7 +123,6 @@
   .pf-svc-hero-grid,.pf-project-hero-grid,.pf-editorial,.pf-project-row,.pf-contact,.pf-identity,.pf-showcase-grid{grid-template-columns:1fr}
   .pf-project-row.flip .pf-row-visual{order:0}
   .pf-phases{grid-template-columns:1fr;gap:22px}.pf-phases li{border-top:0;border-inline-start:1px solid rgba(255,255,255,.18);padding:4px 0 0 22px;padding-inline-start:30px}.pf-phases b{top:0;inset-inline-start:-15px}
-  .pf-showcase-list{padding:0;display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory}.pf-showcase-list li{flex:0 0 72%;opacity:1;border:1px solid var(--border);border-radius:14px;padding:14px;scroll-snap-align:start}
   .pf-showcase-sticky{position:static}
   .demo-bar-name small,.demo-bar-actions span{display:none}
 }
@@ -138,6 +132,21 @@
 .pf-solution{border:1px solid var(--border);border-radius:16px;padding:22px;background:var(--panel);scroll-margin-top:120px}
 .pf-solution h3{margin:0 0 8px;font-size:1.15rem}.pf-solution p{margin:0;color:var(--muted);line-height:1.8}.pf-solution .pf-chips{margin:14px 0 4px}
 .pf-solution:target{border-color:var(--svc);box-shadow:0 0 0 2px color-mix(in srgb,var(--svc) 35%,transparent)}
+
+/* الفهرس والمعرض قسم واحد؛ تبقى مساحة البطاقات ثابتة عند تبديل الخدمة. */
+.pf-showcase .pf-showcase-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:clamp(28px,5vw,76px)}
+.pf-showcase-content{min-width:0}.pf-showcase-content .section-heading{margin-bottom:30px}.pf-showcase-content .section-heading p{max-width:42ch}
+.pf-showcase .pf-showcase-list{display:block;overflow:visible;padding:0;margin:0}
+.pf-showcase-group{margin-top:24px}.home-middle .pf-showcase-group h3{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;color:var(--pf-service-heading);margin:0;padding:0 0 10px}.pf-showcase-group h3 span{flex:none;padding:6px 12px;border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,transparent)}.pf-showcase-group ul{list-style:none;margin:0;padding:0}
+.pf-showcase .pf-showcase-list li{display:flex;align-items:center;gap:10px;opacity:1;transform:none;margin:0;padding:0 10px;border:0;border-bottom:1px solid var(--middle-border,var(--border));border-radius:8px;background:transparent;transition:background-color .2s,box-shadow .2s}
+.pf-showcase .pf-showcase-list li.active{box-shadow:inset 0 0 0 1px var(--pf-service-secondary)}
+.pf-service-select{flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;padding:17px 0;text-align:start;border:0;background:none;color:var(--middle-text,var(--text));font:inherit;cursor:pointer}
+.pf-service-select .pf-service-number{flex:none;padding-top:4px;font:800 11px var(--font-en);color:var(--pf-service-secondary)}.pf-service-icon{display:grid;place-items:center;flex:none;margin-top:2px;color:var(--pf-service-secondary)}.pf-showcase-list .pf-service-copy{display:block;min-width:0;font:inherit;color:inherit}.pf-service-copy b{display:block;font-size:clamp(16px,1.35vw,21px);line-height:1.5;color:var(--pf-service-heading);transition:color .2s}.pf-service-copy small{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:var(--middle-muted,var(--muted))}
+.pf-showcase-list .pf-service-arrow{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1.5px solid var(--pf-service-secondary);border-radius:50%;color:var(--pf-service-secondary);text-decoration:none;transition:color .2s,border-color .2s,background .2s}.pf-service-arrow svg{width:17px;height:17px}.pf-showcase-list li.active .pf-service-arrow{border-color:var(--accent);color:var(--accent);background:transparent}
+.pf-service-select:focus-visible,.pf-service-arrow:focus-visible{outline:3px solid var(--middle-focus,var(--focus));outline-offset:3px}
+.pf-showcase-stage{min-width:0}.pf-showcase .pf-showcase-sticky{top:110px;display:grid;gap:12px;justify-items:stretch}.pf-showcase .pf-showcase-cards{width:100%;aspect-ratio:1.15;min-height:0}
+@media(max-width:900px){.pf-showcase .pf-showcase-grid{grid-template-columns:1fr;gap:22px}.pf-showcase .pf-showcase-stage{grid-row:2}.pf-showcase .pf-showcase-sticky{position:static}.pf-showcase .pf-showcase-content .section-heading{margin-bottom:20px}.pf-showcase .pf-showcase-cards{max-width:640px;margin-inline:auto}.pf-showcase .pf-showcase-list li{display:flex}.pf-showcase-group{margin-top:20px}}
+@media(max-width:480px){.pf-service-select{padding-block:14px}.pf-service-copy b{font-size:16px}.pf-service-copy small{font-size:11px}.pf-showcase-list .pf-service-arrow{width:38px;height:38px}.pf-showcase .pf-showcase-cards{aspect-ratio:1.12}}
 .pf-note{color:var(--muted);font-size:.92rem;margin:0}
 
 /* نطاق الخدمة (المرحلة 10): عمودان على سطح المكتب، عمود واحد على الجوال. */

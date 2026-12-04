@@ -797,7 +797,8 @@
     "showcase": {
       "services": "{length} SERVICES",
       "livingGalleryWhatBuild": "A living gallery of what we build.",
-      "scrollThroughServicesTheir": "Scroll through the services and their published work; applied concepts are built by our team with sample data.",
+      "scrollThroughServicesTheir": "Choose a service to explore illustrative concepts and published work.",
+      "serviceDetails": "Service details",
       "live": "Live",
       "demo": "Demo",
       "workServiceBeingPrepared": "Work for this service is being prepared and will be added when ready. You can explore the service or request a project."

@@ -797,7 +797,8 @@
     "showcase": {
       "services": "{length} خدمات",
       "livingGalleryWhatBuild": "معرض حي لما نبنيه.",
-      "scrollThroughServicesTheir": "مرّر لاستعراض الخدمات وأعمالها المنشورة؛ النماذج التطبيقية من تطوير الشركة ببيانات تجريبية.",
+      "scrollThroughServicesTheir": "اختر خدمة لاستكشاف نماذج توضيحية وأعمالها المنشورة.",
+      "serviceDetails": "تفاصيل الخدمة",
       "live": "مباشر",
       "demo": "نموذج",
       "workServiceBeingPrepared": "أعمال هذه الخدمة قيد التجهيز وستُضاف عند اكتمالها. يمكنك الاطلاع على تفاصيل الخدمة أو طلب مشروع."

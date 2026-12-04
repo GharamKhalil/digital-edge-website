@@ -5,16 +5,9 @@
 .home-middle .section{padding-block:clamp(42px,5vw,70px)}
 .home-middle h2,.home-middle h3{color:var(--middle-text)}.home-middle p{color:var(--middle-muted)}
 .home-middle .eyebrow{color:var(--middle-focus)}
-.home-middle .home-services,.home-middle .home-why,.home-middle .home-process,.home-middle .home-contact{background:var(--middle-bg);border:0}
+.home-middle .home-why,.home-middle .home-process,.home-middle .home-contact{background:var(--middle-bg);border:0}
 .home-middle .home-intro{padding-block:55px}.home-middle .intro-points li{background:var(--middle-card);border:1px solid var(--middle-border);padding:10px 14px;border-radius:10px}.home-middle .intro-points{gap:10px}
-.home-middle .home-service,.home-middle .why-grid article,.home-middle .featured-card,.home-middle .faq-start-card{background:var(--middle-card);border-color:var(--middle-border);border-radius:var(--middle-radius)}
-.home-middle .home-service:nth-child(3n){background:var(--middle-soft)}
-.home-middle .home-service{transition:transform var(--middle-motion),border-color var(--middle-motion),box-shadow var(--middle-motion)}
-.home-middle .home-service:is(:hover,:focus-visible){transform:translateY(-4px);border-color:var(--middle-accent);box-shadow:0 10px 24px #03111e12}
-.home-middle .service-card-top>span,.home-middle .service-card-link{transition:transform var(--middle-motion),color var(--middle-motion)}
-.home-middle .home-service:is(:hover,:focus-visible) .service-card-top>span{transform:translate(-3px,-3px);color:var(--middle-focus)}
-.home-middle .home-service:is(:hover,:focus-visible) .service-card-link{transform:translateX(-4px);color:var(--middle-focus)}
-.home-middle .service-card-top>svg{background:var(--middle-soft);color:var(--middle-focus)}
+.home-middle .why-grid article,.home-middle .featured-card,.home-middle .faq-start-card{background:var(--middle-card);border-color:var(--middle-border);border-radius:var(--middle-radius)}
 .home-middle :is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--middle-focus);outline-offset:4px}
 .home-middle :is(.btn,.small-btn,.work-controls button){transition:background-color var(--middle-fast),border-color var(--middle-fast),box-shadow var(--middle-fast),transform var(--middle-fast)}
 .home-middle :is(.btn,.small-btn,.work-controls button):is(:hover,:focus-visible){box-shadow:0 5px 14px #03111e20;border-color:var(--middle-focus)}
@@ -74,7 +67,7 @@
 /* Full-width alternating bands and separators make each section a distinct stop.
    Container sections keep the same content gutters as their nested counterparts. */
 .home-middle>section:not(.home-technologies){background:var(--middle-section-bg,var(--middle-bg))}
-.home-middle>section:nth-child(even):nth-child(-n+4),.home-middle>section:nth-child(odd):nth-child(n+5){--middle-section-bg:var(--middle-soft)}
+.home-middle>section:nth-child(even),.home-middle>section:nth-child(3){--middle-section-bg:var(--middle-soft)}
 .home-middle>section+section{border-top:1px solid var(--middle-border)}
 .home-middle>section.container{width:100%;max-width:none;margin-inline:0;padding-inline:max(48px,calc((100% - var(--max))/2))}
 .home-middle>section.home-technologies{margin-block:0}
@@ -83,6 +76,6 @@
 @media(max-width:400px){.home-middle>section.container{padding-inline:16px}}
 @media(max-width:1000px){.home-middle .middle-service-gallery{gap:8px;height:330px}.home-middle .middle-gallery-card>button{padding:15px 10px}.home-middle .middle-gallery-card strong{font-size:12px}.home-middle .middle-gallery-card.is-selected strong{font-size:16px}.home-middle .middle-gallery-heading{flex-direction:column;gap:15px}}
 @media(max-width:760px){.home-middle .process-band{padding:22px 16px}.home-middle .process-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-middle .process-summary:before{display:none}.home-middle .process-summary>button{min-height:112px;padding:8px}.home-middle .process-summary strong{font-size:14px}.home-middle .process-panels p{font-size:14px}.home-middle .middle-service-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;gap:12px}.home-middle .middle-gallery-card{height:180px;transition:height var(--middle-long),border-color var(--middle-fast)}.home-middle .middle-gallery-card.is-selected{grid-column:1/-1;height:250px}.home-middle .middle-gallery-card strong{font-size:14px}.home-middle .middle-gallery-card.is-selected strong{font-size:19px}.home-middle .middle-gallery-panels{min-height:220px}.home-middle .middle-gallery-panels>[role=tabpanel]{align-items:flex-start;flex-direction:column;gap:16px}.home-middle .middle-faq-item h3>button{padding:15px;font-size:14px}.home-middle .middle-faq-answer p{padding:0 15px 18px}.home-middle .home-contact-inner{padding:22px}}
-@media(prefers-reduced-motion:reduce){.home-middle *,.home-middle *:before,.home-middle *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.home-middle [data-middle-reveal]{opacity:1;transform:none}.home-middle .home-service:is(:hover,:focus-visible),.home-middle .home-service:is(:hover,:focus-visible) .service-card-top>span,.home-middle .home-service:is(:hover,:focus-visible) .service-card-link,.home-middle .middle-gallery-card.is-selected>img,.home-middle .featured-image:is(:hover,:focus-visible) img{transform:none}}
+@media(prefers-reduced-motion:reduce){.home-middle *,.home-middle *:before,.home-middle *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.home-middle [data-middle-reveal]{opacity:1;transform:none}.home-middle .middle-gallery-card.is-selected>img,.home-middle .featured-image:is(:hover,:focus-visible) img{transform:none}}
 /* المرحلة 07: خط زمني عمودي على الجوال (الخطة): المراحل في عمود تتصل أرقامها بخط واحد. */
 @media(max-width:760px){.home-middle .process-summary{grid-template-columns:1fr;gap:4px}.home-middle .process-summary:before{display:block;top:22px;bottom:22px;inset-inline-start:21px;inset-inline-end:auto;width:1px;height:auto}.home-middle .process-summary>button{flex-direction:row;align-items:center;gap:14px;min-height:56px;text-align:start;padding:6px 0}}
