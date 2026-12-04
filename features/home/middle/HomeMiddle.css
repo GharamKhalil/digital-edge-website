@@ -5,9 +5,9 @@
 .home-middle .section{padding-block:clamp(42px,5vw,70px)}
 .home-middle h2,.home-middle h3{color:var(--middle-text)}.home-middle p{color:var(--middle-muted)}
 .home-middle .eyebrow{color:var(--middle-focus)}
-.home-middle .home-services,.home-middle .home-finder,.home-middle .home-why,.home-middle .home-process,.home-middle .home-contact{background:var(--middle-bg);border:0}
+.home-middle .home-services,.home-middle .home-why,.home-middle .home-process,.home-middle .home-contact{background:var(--middle-bg);border:0}
 .home-middle .home-intro{padding-block:55px}.home-middle .intro-points li{background:var(--middle-card);border:1px solid var(--middle-border);padding:10px 14px;border-radius:10px}.home-middle .intro-points{gap:10px}
-.home-middle .home-service,.home-middle .why-grid article,.home-middle .finder-form,.home-middle .featured-card,.home-middle .faq-start-card{background:var(--middle-card);border-color:var(--middle-border);border-radius:var(--middle-radius)}
+.home-middle .home-service,.home-middle .why-grid article,.home-middle .featured-card,.home-middle .faq-start-card{background:var(--middle-card);border-color:var(--middle-border);border-radius:var(--middle-radius)}
 .home-middle .home-service:nth-child(3n){background:var(--middle-soft)}
 .home-middle .home-service{transition:transform var(--middle-motion),border-color var(--middle-motion),box-shadow var(--middle-motion)}
 .home-middle .home-service:is(:hover,:focus-visible){transform:translateY(-4px);border-color:var(--middle-accent);box-shadow:0 10px 24px #03111e12}
@@ -16,15 +16,11 @@
 .home-middle .home-service:is(:hover,:focus-visible) .service-card-link{transform:translateX(-4px);color:var(--middle-focus)}
 .home-middle .service-card-top>svg{background:var(--middle-soft);color:var(--middle-focus)}
 .home-middle :is(a,button,input,select,textarea):focus-visible{outline:3px solid var(--middle-focus);outline-offset:4px}
-.home-middle :is(.btn,.small-btn,.work-controls button,.finder-form>button){transition:background-color var(--middle-fast),border-color var(--middle-fast),box-shadow var(--middle-fast),transform var(--middle-fast)}
+.home-middle :is(.btn,.small-btn,.work-controls button){transition:background-color var(--middle-fast),border-color var(--middle-fast),box-shadow var(--middle-fast),transform var(--middle-fast)}
 .home-middle :is(.btn,.small-btn,.work-controls button):is(:hover,:focus-visible){box-shadow:0 5px 14px #03111e20;border-color:var(--middle-focus)}
 .home-middle :is(.btn,.small-btn,.work-controls button):active{transform:translateY(1px) scale(.98)}
 .home-middle .btn.secondary{color:var(--middle-text);background:var(--middle-card);border-color:var(--middle-border)}
 .home-middle .btn.secondary:is(:hover,:focus-visible){background:var(--middle-soft);border-color:var(--middle-focus)}
-.home-middle .finder-questions select{background:var(--middle-soft);border-color:var(--middle-border);color:var(--middle-text);transition:border-color var(--middle-fast),box-shadow var(--middle-fast)}
-.home-middle .finder-questions select:user-invalid{border-color:var(--error);box-shadow:0 0 0 1px var(--error)}
-.home-middle .finder-questions select:valid{border-inline-start:3px solid var(--success)}
-.home-middle .finder-result{border-top:2px solid var(--success);animation:middle-result-in var(--middle-motion) ease-out both}
 /* One navy service/technology block breaks up the calm gray canvas. */
 .home-middle .home-technologies{background:linear-gradient(125deg,#03111E,#153248);color:#FFF;margin-block:20px}
 .home-middle .home-technologies :is(h2,h3){color:#FFF}.home-middle .home-technologies p{color:#C7D6E2}.home-middle .home-technologies .eyebrow{color:#FFAA60}
@@ -75,11 +71,10 @@
 .home-middle [data-middle-reveal]{opacity:0;transform:translateY(12px)}
 .home-middle [data-middle-seen]{animation:middle-reveal-in var(--middle-long) ease-out var(--middle-stagger,0ms) backwards}
 @keyframes middle-reveal-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes middle-result-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 /* Full-width alternating bands and separators make each section a distinct stop.
    Container sections keep the same content gutters as their nested counterparts. */
 .home-middle>section:not(.home-technologies){background:var(--middle-section-bg,var(--middle-bg))}
-.home-middle>section:nth-child(even){--middle-section-bg:var(--middle-soft)}
+.home-middle>section:nth-child(even):nth-child(-n+4),.home-middle>section:nth-child(odd):nth-child(n+5){--middle-section-bg:var(--middle-soft)}
 .home-middle>section+section{border-top:1px solid var(--middle-border)}
 .home-middle>section.container{width:100%;max-width:none;margin-inline:0;padding-inline:max(48px,calc((100% - var(--max))/2))}
 .home-middle>section.home-technologies{margin-block:0}

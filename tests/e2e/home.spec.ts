@@ -65,10 +65,26 @@ test('mobile: sections keep the journey order with no horizontal overflow',async
     await page.setViewportSize({width:390,height:844});
     await page.goto('/?lang='+lang,{waitUntil:'domcontentloaded'});
     const order=await page.locator('main section').evaluateAll(sections=>sections.map(section=>section.className.split(' ').find((name:string)=>name.startsWith('home-')||name==='pf-showcase')).filter(Boolean));
-    const expected=['home-hero','home-intro','home-services','home-industries','home-finder','home-featured','home-why','home-process','home-technologies','home-faq','home-contact'];
+    const expected=['home-hero','home-intro','home-services','home-industries','home-featured','home-why','home-process','home-technologies','home-faq','home-contact'];
     expect(order.filter(name=>expected.includes(name!))).toEqual(expected);
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
     expect(overflow,lang).toBeLessThanOrEqual(1);
+  }
+});
+
+test('adjacent sections remain connected across languages and screen sizes',async({page})=>{
+  for(const lang of ['ar','en'])for(const width of [390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/?lang='+lang,{waitUntil:'domcontentloaded'});
+    await expect(page.locator('#service-finder,.home-finder')).toHaveCount(0);
+    const gap=await page.locator('.home-industries').evaluate(section=>{
+      const next=section.nextElementSibling;
+      if(!next?.matches('.home-featured'))return null;
+      return next.getBoundingClientRect().top-section.getBoundingClientRect().bottom;
+    });
+    expect(gap,`${lang} ${width}px`).not.toBeNull();
+    expect(Math.abs(gap!),`${lang} ${width}px`).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   }
 });
 

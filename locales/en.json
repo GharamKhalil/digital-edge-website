@@ -602,17 +602,6 @@
       "deliverable": "Deliverable: ",
       "howWorkDetail": "How we work in detail"
     },
-    "serviceFinder": {
-      "firstStep": "YOUR FIRST STEP",
-      "whatDoesProjectNeed": "What does your project need?",
-      "threeShortQuestionsClearer": "Three short questions for a clearer starting point. We review the final scope together.",
-      "chooseAnswer": "Choose an answer",
-      "showMySuggestion": "Show my suggestion",
-      "startingPointDiscuss": "A starting point to discuss",
-      "reviewExistingProjectBefore": "We review the existing project before defining improvements.",
-      "defineInitialScopePriorities": "We define the initial scope and priorities together.",
-      "startService": "Start with this service"
-    },
     "servicesShowcase": {
       "solutionsStartNeeds": "Solutions that start with your needs",
       "eightServicesCoverBuilding": "Eight services that cover building, designing and running your solution. Choose a starting point and we’ll agree the scope together.",

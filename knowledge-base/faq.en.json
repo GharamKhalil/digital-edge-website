@@ -149,7 +149,7 @@
       "question": "I don't know which service I need",
       "variants": ["help me choose", "not sure what i need", "which service fits me", "recommend a service", "confused"],
       "keywords": ["choose", "which", "recommend"],
-      "answer": "No problem. In the request form choose “Help me choose” and describe your idea, and the team will suggest the right service. You can also use the service finder on the home page, or tell me here what you want to achieve.",
+      "answer": "No problem. In the request form choose “Help me choose” and describe your idea, and the team will suggest the right service. You can also tell me here what you want to achieve.",
       "links": [{"label": "Help me choose", "href": "/project-builder?service=help"}]
     },
     {

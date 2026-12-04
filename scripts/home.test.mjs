@@ -8,7 +8,7 @@ const home = fs.readFileSync('features/home/Home.tsx', 'utf8');
 const read = file => fs.readFileSync(file, 'utf8');
 
 test('home order follows the plan journey: intro, proof, services, industries, decision, trust, request', () => {
-  const order = ['<Hero', '<CompanyIntro', '<PortfolioShowcase', '<ServicesShowcase', '<IndustriesPreview', '<ServiceFinder', '<FeaturedWork', '<WhyEdge', '<ProcessSummary', '<Technologies', '<FaqPreview', '<ContactPrompt'];
+  const order = ['<Hero', '<CompanyIntro', '<PortfolioShowcase', '<ServicesShowcase', '<IndustriesPreview', '<FeaturedWork', '<WhyEdge', '<ProcessSummary', '<Technologies', '<FaqPreview', '<ContactPrompt'];
   let position = -1;
   for (const tag of order) {
     const next = home.indexOf(tag);

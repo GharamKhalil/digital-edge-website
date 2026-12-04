@@ -5,12 +5,9 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import * as contactConfig from '../config/contact.ts';
-import {loadTs} from './load-ts.mjs';
-const {services}=loadTs(new URL('../content/services.ts',import.meta.url));
 import {brand} from '../config/brand.ts';
 import {mainNavigation} from '../content/navigation.ts';
 import sharp from 'sharp';
-import {finderQuestions,recommendService} from '../features/home/finder/content.ts';
 import {sampleProjects} from '../content/projects.ts';
 import {workflow} from '../content/workflow.ts';
 import {siteStub} from './test-i18n.mjs';
@@ -49,13 +46,6 @@ test('contact configuration hides absent data and creates correct, safe protocol
  for(const channel of ['whatsapp','instagram','tiktok','snapchat','x','linkedin','facebook'])assert.match(fs.readFileSync('public/assets/social/'+channel+'.svg','utf8'),/<svg/);
 });
 // اختبار شرائح واجهة البداية القديمة حُذف في المرحلة 06 مع المكوّن؛ الواجهة الجديدة يغطيها scripts/hero.test.mjs وtests/e2e/hero.spec.ts.
-test('finder validates all three questions and passes a real service to the inquiry form',()=>{
- for(const [goal] of finderQuestions[0].options)for(const [audience] of finderQuestions[1].options)for(const [stage] of finderQuestions[2].options){const slug=recommendService({goal,audience,stage});assert.ok(services.some(service=>service.slug===slug))}
- assert.equal(recommendService({goal:'help',audience:'team',stage:'existing'}),'business-systems');assert.equal(recommendService({goal:'ecommerce',audience:'customers',stage:'new'}),'ecommerce');assert.equal(recommendService({goal:'bad',audience:'team',stage:'new'}),null);assert.equal(recommendService({goal:'websites',audience:'',stage:'new'}),null);
- const h=hooks();const Finder=load('features/home/finder/ServiceFinder.tsx',{'react':h.api,'react/jsx-runtime':runtime,'../../../content/services':{services},'../../../shared/site/Site':site,'./content':{finderQuestions,recommendService}},{requestAnimationFrame:fn=>fn()}).default;
- h.mount(Finder);for(const [key,value] of Object.entries({goal:'ecommerce',audience:'customers',stage:'existing'})){elements(h.tree).find(node=>node.props.id==='finder-'+key).props.onChange({target:{value}});h.flush()}
- elements(h.tree).find(node=>node.type==='form').props.onSubmit({preventDefault(){}});h.flush();assert.ok(elements(h.tree).some(node=>node.type==='Button'&&node.props.to==='/project-builder?service=ecommerce&reference=service-finder'));h.unmount();
-});
 test('project carousel uses keyboard and touch without activating links during a swipe',()=>{
  const h=hooks();const imported=load('features/home/sections/FeaturedCarousel.tsx',{'react':h.api,'react/jsx-runtime':runtime,'next/link':{default:'Link'},'lucide-react':{},'../../demos/demoMeta':{demoMeta:{store:{},inventory:{},booking:{}}},'../../../lib/project-display':{projectKindKey:()=>'work.kind.demo'},'../../../shared/site/Site':site});
  assert.deepEqual(Array.from(imported.projectWindow(0,3)),[2,0,1]);const projects=sampleProjects.slice(0,3);h.mount(()=>imported.default({projects}));

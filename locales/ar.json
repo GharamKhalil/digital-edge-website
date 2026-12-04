@@ -602,17 +602,6 @@
       "deliverable": "المخرج: ",
       "howWorkDetail": "تفاصيل طريقة عملنا"
     },
-    "serviceFinder": {
-      "firstStep": "خطوتك الأولى",
-      "whatDoesProjectNeed": "ما الخدمة المناسبة لمشروعك؟",
-      "threeShortQuestionsClearer": "ثلاثة أسئلة قصيرة لنقطة بداية أوضح. نراجع النطاق النهائي معك.",
-      "chooseAnswer": "اختر الإجابة",
-      "showMySuggestion": "اعرض الاقتراح",
-      "startingPointDiscuss": "نقترح أن نبدأ بـ",
-      "reviewExistingProjectBefore": "نراجع المشروع الحالي قبل تحديد التحسينات.",
-      "defineInitialScopePriorities": "نحدد النسخة الأولى والأولويات معك.",
-      "startService": "ابدأ بهذه الخدمة"
-    },
     "servicesShowcase": {
       "solutionsStartNeeds": "حلول تبدأ من احتياجك",
       "eightServicesCoverBuilding": "ثماني خدمات تغطي بناء الحل وتصميمه وتشغيله. اختر ما يناسب مرحلتك، ونتفق معك على النطاق.",
