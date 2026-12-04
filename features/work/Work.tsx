@@ -4,10 +4,13 @@
 import { Search } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { projectDemosEnabled } from '../../config/demo-access';
+import { normalizeServiceId } from '../../content/catalog/services';
+import { sampleProjects } from '../../content/projects';
 import { projectsForService } from '../../content/portfolio/projects';
 import { services } from '../../content/services';
+import { filterProjects, sortProjects, visibleWorkProjects } from '../../lib/project-display';
 import type { Project } from '../../lib/types';
-import { CTA, PageHero, useSite } from '../../shared/site/Site';
+import { CTA, PageHero, ProjectCard, useSite } from '../../shared/site/Site';
 import {
   PortfolioIndex,
   portfolioExamplesForService
@@ -26,10 +29,17 @@ export function Work({ projects }: {
     ? 'latest'
     : 'featured';
 
+  // تبقى النماذج القديمة متاحة في بياناتها دون عرض بطاقاتها هنا.
+  const publishedProjects = visibleWorkProjects(projects, sampleProjects.map(project => project.cover))
+    .map(project => ({ ...project, category: normalizeServiceId(project.category) ?? project.category }));
+  const matchingProjects = sortProjects(filterProjects(publishedProjects, category, search), sort);
   const categories = services.filter(service =>
     projectsForService(service.slug).length > 0 ||
-    portfolioExamplesForService(service.slug).length > 0
+    portfolioExamplesForService(service.slug).length > 0 ||
+    publishedProjects.some(project => project.category === service.slug)
   );
+  const otherCategories = [...new Set(publishedProjects.map(project => project.category))]
+    .filter(value => !services.some(service => service.slug === value));
 
   function change(key: string, value: string) {
     const next = new URLSearchParams(params.toString());
@@ -57,8 +67,7 @@ export function Work({ projects }: {
       desc={t('work.page.clientProjectsTeamWork')}
     />
 
-    {/* أدوات البحث والتصنيفات والترتيب */}
-    <section className="section container">
+    <PortfolioIndex service={category} search={search} sort={sort} managedResultCount={matchingProjects.length} tools={
       <div className="work-tools">
 
         {/* التصنيفات */}
@@ -85,6 +94,11 @@ export function Work({ projects }: {
               onClick={() => change('category', service.slug)}
             >
               {pick(service.ar, service.en)}
+            </button>
+          ))}
+          {otherCategories.map(value => (
+            <button key={value} aria-pressed={category === value} className={category === value ? 'active' : ''} onClick={() => change('category', value)}>
+              {value.replaceAll('-', ' ')}
             </button>
           ))}
         </div>
@@ -135,10 +149,13 @@ export function Work({ projects }: {
         </label>
 
       </div>
-    </section>
+    } />
 
-    {/* عرض المشاريع الجديدة فقط */}
-    <PortfolioIndex service={category} />
+    {matchingProjects.length > 0 && <section className="section container work-managed-projects">
+      <div className="projects-grid work-grid">
+        {matchingProjects.map(project => <ProjectCard key={project.id} project={project} />)}
+      </div>
+    </section>}
 
     <CTA />
   </>;

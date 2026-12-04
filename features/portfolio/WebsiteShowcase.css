@@ -36,7 +36,7 @@
   object-fit:cover;
   object-position:top;
 }
-.pf-showcase .pf-mobile-example .pf-website-example-image img{object-fit:contain;background:#f8f9fa}
+.pf-showcase :is(.pf-mobile-example,.pf-system-example) .pf-website-example-image img{object-fit:contain;background:#f8f9fa}
 .pf-showcase .pf-website-example.c0{top:10%}
 .pf-showcase .pf-website-example.c1{top:24%}
 .pf-showcase .pf-website-example.c2{top:52%}

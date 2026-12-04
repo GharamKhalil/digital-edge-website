@@ -1,4 +1,9 @@
 import type { Project } from './types';
+// إخفاء أغلفة النماذج القديمة من صفحة الأعمال مع إبقاء المشاريع المنشورة الأخرى.
+export function visibleWorkProjects(projects: Project[], hiddenCovers: string[]): Project[] {
+  const hidden = new Set(hiddenCovers.map(cover => cover.split(/[?#]/, 1)[0]));
+  return projects.filter(project => project.published && !project.archived && !hidden.has((project.cover || '').split(/[?#]/, 1)[0]));
+}
 // منطق البحث المشترك؛ قواعد النشر تبقى على الخادم.
 export function filterProjects(projects: Project[], category: string, query: string) {
   const search = query.trim().toLocaleLowerCase();

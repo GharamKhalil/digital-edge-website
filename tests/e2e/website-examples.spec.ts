@@ -1,6 +1,29 @@
 import {test,expect} from '@playwright/test';
 import {websiteExamples} from '../../content/portfolio/website-examples';
 
+test('Jamalak fills the foreground of the website service hero',async({page})=>{
+  for(const lang of ['ar','en'] as const)for(const width of [320,390,768,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto('/services/websites?lang='+lang,{waitUntil:'domcontentloaded'});
+    const stack=page.locator('.pf-svc-stack'),cards=stack.locator('.pf-stack-item');
+    await expect(cards).toHaveCount(3);
+    await expect(cards.nth(0)).toHaveClass(/\bs2\b/);
+    await expect(cards.nth(2)).toHaveClass(/\bs0\b/);
+    await expect(cards.nth(0)).toHaveCSS('z-index','3');
+    const image=cards.nth(0).locator('img');
+    await expect(image).toHaveAttribute('src',websiteExamples[0].image);
+    await expect(image).toHaveCSS('object-fit','cover');
+    await expect(image).toHaveCSS('object-position','50% 0%');
+    const bounds=await image.boundingBox();
+    expect(bounds!.width).toBeGreaterThan(bounds!.height);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    if(lang==='ar'&&(width===390||width===1440))await page.locator('.pf-svc-hero').screenshot({path:`reports/website-hero-foreground-${width}.png`,animations:'disabled'});
+  }
+  await page.goto('/services/ecommerce?lang=en',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('.pf-svc-stack .pf-stack-item').first()).toHaveClass(/\bs0\b/);
+});
+
 test('the same three illustrative website examples appear in the service page and live gallery',async({page,request})=>{
   for(const item of websiteExamples)expect((await request.get(item.image)).status(),item.image).toBe(200);
   for(const lang of ['ar','en'] as const)for(const width of [320,390,768,1440]){
@@ -67,7 +90,7 @@ test('the same three illustrative website examples appear in the service page an
 test('website example cards on the work page use the same images and omit retired project and request links',async({page})=>{
   for(const lang of ['ar','en']){
     await page.goto('/work?category=websites&lang='+lang,{waitUntil:'domcontentloaded'});
-    const cards=page.locator('.pf-index-group .pf-index-website-image');
+    const cards=page.locator('.pf-index-group .pf-website-project-row');
     await expect(cards).toHaveCount(3);
     for(let i=0;i<3;i++)await expect(cards.nth(i).locator('img')).toHaveAttribute('src',websiteExamples[i].image);
     await expect(page.locator('.pf-index')).not.toContainText(lang==='ar'?'ابتسامة':'Smile Clinic');
