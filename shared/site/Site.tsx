@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { brand } from '../../config/brand';
+import { projectDemosEnabled } from '../../config/demo-access';
 import { services } from '../../content/services';
 import { projectKindKey } from '../../lib/project-display';
 import type { Project } from '../../lib/types';
@@ -171,25 +172,20 @@ export function ProjectCard({ project: p }: {
   project: Project;
 }) {
   const { lang, t, pick, href } = useSite();
+  const canOpen = projectDemosEnabled || p.kind !== 'demo';
+  const visual = <><span className="project-badge">{t(projectKindKey(p.kind))}</span>
+    <img width={900} height={600} src={p.cover} alt={lang === 'ar' ? p.title : p.titleEn || p.title} loading="lazy" />
+    {canOpen && <span className="project-open"><Arrow /></span>}</>;
+  const visualClass = 'project-visual ' + (p.category === 'mobile-apps' ? 'mobile-visual' : '');
   return <article className="project-card">
-    <Link href={href('/work/' + p.slug)} className={'project-visual ' + (p.category === 'mobile-apps' ? 'mobile-visual' : '')}>
-      <span className="project-badge">
-        {t(projectKindKey(p.kind))}
-      </span>
-      <img width={900} height={600} src={p.cover} alt={lang === 'ar' ? p.title : p.titleEn || p.title} loading="lazy" />
-      <span className="project-open">
-        <Arrow />
-      </span>
-    </Link>
+    {canOpen ? <Link href={href('/work/' + p.slug)} className={visualClass}>{visual}</Link> : <div className={visualClass}>{visual}</div>}
     <div className="project-caption">
       <div>
         <small>
           {services.find(service => service.slug === p.category) ? pick(services.find(service => service.slug === p.category)!.ar, services.find(service => service.slug === p.category)!.en) : p.category.replaceAll('-', ' ')}
         </small>
         <h3>
-          <Link href={href('/work/' + p.slug)}>
-            {lang === 'ar' ? p.title : p.titleEn || p.title}
-          </Link>
+          {canOpen ? <Link href={href('/work/' + p.slug)}>{lang === 'ar' ? p.title : p.titleEn || p.title}</Link> : (lang === 'ar' ? p.title : p.titleEn || p.title)}
         </h3>
         <p>
           {lang === 'ar' ? p.description : p.descriptionEn || p.description}
@@ -201,11 +197,11 @@ export function ProjectCard({ project: p }: {
           {lang === 'ar' ? p.scope : p.scopeEn || p.scope}
         </p>}
       </div>
-      {p.demo && Object.hasOwn(demoMeta, p.demo) && <Link className="try-link" href={href('/demos/' + p.demo)}>
+      {projectDemosEnabled && p.demo && Object.hasOwn(demoMeta, p.demo) && <Link className="try-link" href={href('/demos/' + p.demo)}>
         <Play size={13} />
         {t('site.shell.tryProject')}
       </Link>}
-      {(!p.demo || !Object.hasOwn(demoMeta, p.demo)) && p.demoUrl && <a className="try-link" href={p.demoUrl} target="_blank" rel="noreferrer">
+      {projectDemosEnabled && (!p.demo || !Object.hasOwn(demoMeta, p.demo)) && p.demoUrl && <a className="try-link" href={p.demoUrl} target="_blank" rel="noreferrer">
         {t('site.shell.tryProject')}
         <ExternalLink size={14} />
       </a>}

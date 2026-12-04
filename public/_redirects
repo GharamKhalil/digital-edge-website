@@ -1,0 +1,5 @@
+# إزالة هذه التحويلات عند إعادة تفعيل projectDemosEnabled في config/demo-access.ts.
+/static-demos/jamalak-factory /work 302
+/static-demos/jamalak-factory/ /work 302
+/static-demos/jamalak-factory/index /work 302
+/static-demos/jamalak-factory/index.html /work 302

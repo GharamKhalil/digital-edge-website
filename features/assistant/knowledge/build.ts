@@ -1,5 +1,6 @@
 // يبني قاعدة المعرفة النهائية من ملفات knowledge-base ومن محتوى الموقع الفعلي (الخدمات، الأسئلة الشائعة، الأعمال، التواصل).
 // محتوى الموقع لا يُنسخ إلى ملفات المعرفة: يُقرأ هنا مباشرة، فيبقى الموقع والمساعد متطابقين دائمًا.
+import {projectDemosEnabled} from '../../../config/demo-access';
 import type {Lang} from '../../../lib/types';
 import type {BilingualEntry, KnowledgeSettings, ParsedKnowledgeFiles} from './schema';
 import type {SynonymGroup} from './text';
@@ -71,7 +72,7 @@ function placeholders(site: SiteContent, lang: Lang, templates: KnowledgeSetting
     servicesList: site.services.map(service => `• ${pick(service.name)}: ${pick(service.summary)}`).join('\n'),
     sectorsList: join(lang, site.sectors.map(sector => pick(sector.name))),
     processSteps: site.steps.map((step, index) => `${index + 1}. ${lang === 'ar' ? step[0] : step[1]} — ${lang === 'ar' ? step[2] : step[3]}`).join('\n'),
-    projectsList: site.projects.map(project => format((project.hasDemo ? templates.projectListItemLive : templates.projectListItem)[lang], {name: pick(project.name), sector: pick(project.sector)})).join('\n'),
+    projectsList: site.projects.map(project => format((projectDemosEnabled && project.hasDemo ? templates.projectListItemLive : templates.projectListItem)[lang], {name: pick(project.name), sector: pick(project.sector)})).join('\n'),
     platformsList: join(lang, site.services.flatMap(service => service.platforms ?? []).map(platform => pick(platform.name))),
     platformDisclaimer: pick(site.platformDisclaimer),
     supportFeatures: join(lang, site.support.features[lang]),
@@ -135,14 +136,14 @@ export function buildKnowledgeBase(files: ParsedKnowledgeFiles, site: SiteConten
     });
     for (const project of site.projects) {
       const name = project.name[lang];
-      const links: KnowledgeLink[] = [{label: label.projectDetails, href: '/work/concepts/' + project.slug}];
-      if (project.hasDemo) links.push({label: format(label.tryProject, {name}), href: '/demos/' + project.slug});
+      const links: KnowledgeLink[] = projectDemosEnabled ? [{label: label.projectDetails, href: '/work/concepts/' + project.slug}] : [];
+      if (projectDemosEnabled && project.hasDemo) links.push({label: format(label.tryProject, {name}), href: '/demos/' + project.slug});
       links.push({label: label.requestSimilar, href: `/project-builder?reference=${project.slug}&service=${project.service}`});
       list.push({
         id: 'project:' + project.slug, lang, source: 'project', category: 'projects', topic: project.service,
         questions: [name, ...templates.projectQuestions[lang].map(question => format(question, {name, sector: project.sector[lang]}))],
         keywords: [project.name.ar, project.name.en, project.sector[lang], ...(files.projects.projects[project.slug]?.keywords[lang] ?? [])],
-        answer: format((project.hasDemo ? templates.projectAnswerLive : templates.projectAnswerPlanned)[lang], {summary: project.summary[lang]}),
+        answer: !projectDemosEnabled && project.hasDemo ? project.summary[lang] : format((project.hasDemo ? templates.projectAnswerLive : templates.projectAnswerPlanned)[lang], {summary: project.summary[lang]}),
         links,
       });
     }

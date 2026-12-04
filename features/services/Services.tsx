@@ -5,6 +5,7 @@ import { Check } from 'lucide-react';
 import { serviceGroups } from '../../content/service-groups';
 import { services, solutions } from '../../content/services';
 import { serviceSupport } from '../../content/catalog/services';
+import { projectDemosEnabled } from '../../config/demo-access';
 import { useSite, PageHero, SectionHeading, Icon, Button, CTA } from '../../shared/site/Site';
 export function Services() {
   const { t, pick, lang, href } = useSite();
@@ -53,9 +54,9 @@ export function Services() {
                 <Button to={'/services/' + service.slug} secondary>
                   {t('services.page.details')}
                 </Button>
-                <Button to={'/demos/' + service.demo} secondary>
+                {projectDemosEnabled && <Button to={'/demos/' + service.demo} secondary>
                   {t('services.page.tryConcept')}
-                </Button>
+                </Button>}
               </div>
             </div>
           </article>)}

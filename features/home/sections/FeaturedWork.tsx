@@ -1,6 +1,7 @@
 'use client';
 // المشاريع المنشورة المميزة فقط؛ إدارة البيانات تبقى في لوحة الإدارة.
 import FeaturedCarousel from './FeaturedCarousel';
+import { projectDemosEnabled } from '../../../config/demo-access';
 import type { Project } from '../../../lib/types';
 import { useSite, SectionHeading, Button } from '../../../shared/site/Site';
 export default function FeaturedWork({ projects }: {
@@ -14,12 +15,12 @@ export default function FeaturedWork({ projects }: {
       <h3>
         {t('home.featuredWork.selectedWorkAppear')}
       </h3>
-      <p>
+      {projectDemosEnabled && <p>
         {t('home.featuredWork.exploreIllustrativeConceptsExperience')}
-      </p>
-      <Button to="/demos" secondary>
+      </p>}
+      {projectDemosEnabled && <Button to="/demos" secondary>
         {t('home.featuredWork.experienceLab')}
-      </Button>
+      </Button>}
     </div>}
     <div className="section-action">
       <Button to="/work" secondary>

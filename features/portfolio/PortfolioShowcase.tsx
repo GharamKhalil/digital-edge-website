@@ -4,6 +4,7 @@ import {Megaphone, Play} from 'lucide-react';
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {Eyebrow, Arrow, Icon, useSite} from '../../shared/site/Site';
 import {galleryItemsForService, portfolioServices} from '../../content/access';
+import {projectDemosEnabled} from '../../config/demo-access';
 import {serviceGroups} from '../../content/service-groups';
 import type {Project} from '../../lib/types';
 import {ProjectPoster} from './ProjectPoster';
@@ -87,13 +88,15 @@ export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project
       <div id="home-service-preview" className="pf-showcase-stage" ref={stageArea} style={{'--mobile-stage-order': activeIndex * 3 + 3} as CSSProperties}>
         <div className="pf-showcase-sticky" ref={stage}>
           <div key={service.slug} className="pf-showcase-cards" data-motion="gsap" data-service={service.id}>
-            {service.id === 'websites' ? items.map((item, i) => item.source === 'concept'
-              ? <Link key={item.key} href={href(item.href)} className={'pf-showcase-card pf-showcase-project c' + i}>
-                  <ProjectPoster project={item.project} lang={lang}/><span><b>{item.project.name[lang]}</b>{item.project.status === 'live' && <em><Play size={11}/>{t('portfolio.showcase.live')}</em>}</span>
-                </Link>
-              : <Link key={item.key} href={href(item.href)} className={'pf-showcase-card pf-showcase-project c' + i}>
-                  <img src={item.project.cover} alt="" width={1600} height={1000} loading="lazy"/><span><b>{lang === 'en' ? (item.project.titleEn || item.project.title) : item.project.title}</b>{item.source === 'sample' && <em>{t('portfolio.showcase.demo')}</em>}</span>
-                </Link>)
+            {service.id === 'websites' ? items.map((item, i) => {
+              const content = item.source === 'concept'
+                ? <><ProjectPoster project={item.project} lang={lang}/><span><b>{item.project.name[lang]}</b>{projectDemosEnabled && item.project.status === 'live' && <em><Play size={11}/>{t('portfolio.showcase.live')}</em>}</span></>
+                : <><img src={item.project.cover} alt="" width={1600} height={1000} loading="lazy"/><span><b>{lang === 'en' ? (item.project.titleEn || item.project.title) : item.project.title}</b>{item.source === 'sample' && <em>{t('portfolio.showcase.demo')}</em>}</span></>;
+              const className = 'pf-showcase-card pf-showcase-project c' + i;
+              return projectDemosEnabled
+                ? <Link key={item.key} href={href(item.href)} className={className}>{content}</Link>
+                : <div key={item.key} className={className}>{content}</div>;
+            })
               : [0, 1, 2].map(index => <div key={index} className={'pf-showcase-card c' + index}><ServiceMockup service={service.id} index={index} lang={lang}/></div>)}
           </div>
         </div>

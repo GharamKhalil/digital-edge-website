@@ -1,6 +1,7 @@
 'use client';
 // المعرض: البحث والتصنيفات في الرابط، والبطاقة المشتركة داخل shared.
 import { Search } from 'lucide-react';
+import { projectDemosEnabled } from '../../config/demo-access';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { projectsForService } from '../../content/portfolio/projects';
 import { services } from '../../content/services';
@@ -40,7 +41,7 @@ export function Work({ projects }: {
     router.replace('/work' + (next.size ? '?' + next.toString() : ''), { scroll: false });
   }
   return <>
-    <PageHero label={t('work.page.work')} title={t('work.page.workExploreExperiencesTry')} desc={t('work.page.clientProjectsTeamWork')} />
+    <PageHero label={t('work.page.work')} title={t(projectDemosEnabled ? 'work.page.workExploreExperiencesTry' : 'portfolio.pages.appliedProjects')} desc={t('work.page.clientProjectsTeamWork')} />
     <PortfolioIndex service={category} />
     <section className="section container">
       <div className="work-tools">
@@ -82,15 +83,15 @@ export function Work({ projects }: {
         <h2>
           {projects.length ? t('work.page.matchingProjects') : t('work.page.newWorkAppear')}
         </h2>
-        <p>
+        {projectDemosEnabled && <p>
           {t('work.page.exploreExperienceLabAdjust')}
-        </p>
+        </p>}
         {(search || category !== 'all' || sort !== 'featured') && <button className="small-btn" onClick={reset}>
           {t('work.page.resetFilters')}
         </button>}
-        <Button to="/demos" secondary>
+        {projectDemosEnabled && <Button to="/demos" secondary>
           {t('work.page.openExperienceLab')}
-        </Button>
+        </Button>}
       </div>}
     </section>
     <CTA />

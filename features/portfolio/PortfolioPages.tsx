@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { CTA, Eyebrow, Icon, useSite } from '../../shared/site/Site';
 import { InquiryForm } from '../contact/InquiryForm';
 import { galleryItemsForService, portfolioServiceBySlug, portfolioServices, portfolioProjects, projectsForService } from '../../content/access';
+import { projectDemosEnabled } from '../../config/demo-access';
 import { platformDisclaimer, serviceScope } from '../../content/catalog/services';
 import { sectorById, sectorHref } from '../../content/catalog/sectors';
 import type {Project} from '../../lib/types';
@@ -21,14 +22,15 @@ export function ProjectActions({ project: p, compact = false }: { project: Portf
   const { t, href } = useSite();
   const live = p.status === 'live' && p.demo;
   return <div className={'pf-actions ' + (compact ? 'pf-compact' : '')}>
-    {live && <Link className="btn" href={href('/demos/' + p.slug)}><Play size={16} />{t('portfolio.pages.tryProject')}</Link>}
-    <Link className="btn secondary" href={href('/work/concepts/' + p.slug)}>{t('common.projectDetails')}</Link>
+    {projectDemosEnabled && live && <Link className="btn" href={href('/demos/' + p.slug)}><Play size={16} />{t('portfolio.pages.tryProject')}</Link>}
+    {projectDemosEnabled && <Link className="btn secondary" href={href('/work/concepts/' + p.slug)}>{t('common.projectDetails')}</Link>}
     <Link className="pf-link" href={href(`/project-builder?reference=${p.slug}&service=${p.service}`)}><Send size={15} />{t('portfolio.pages.requestSimilarProject')}</Link>
   </div>;
 }
 
 function StatusBadge({ status }: { status: ProjectStatus }) {
   const { messages } = useSite();
+  if (!projectDemosEnabled && status === 'live') return null;
   return <span className={'pf-status ' + status}><i />{messages.portfolio.status[status]}</span>;
 }
 
@@ -117,11 +119,13 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
 
     {projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
     {projects.length > 0 && <section id="projects" className="container section">
-      <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t('portfolio.pages.tryBeforeAsk')}</h2>
+      <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t(projectDemosEnabled ? 'portfolio.pages.tryBeforeAsk' : 'portfolio.pages.appliedProjects')}</h2>
         <p>{t('portfolio.pages.conceptsBuiltTeamSample')}</p></div></div>
       <div className="pf-project-rows">
         {projects.map((p, i) => <article key={p.id} className={'pf-project-row ' + (i % 2 ? 'flip' : '')}>
-          <Link href={href('/work/concepts/' + p.slug)} className="pf-row-visual" aria-label={p.name[lang]}><ProjectPoster project={p} lang={lang} large /></Link>
+          {projectDemosEnabled
+            ? <Link href={href('/work/concepts/' + p.slug)} className="pf-row-visual" aria-label={p.name[lang]}><ProjectPoster project={p} lang={lang} large /></Link>
+            : <div className="pf-row-visual"><ProjectPoster project={p} lang={lang} large /></div>}
           <div className="pf-row-body">
             <div className="pf-row-meta"><span>{String(p.number).padStart(2, '0')}</span><span>{messages.portfolio.projectType[p.type]}</span><span>{p.sector[lang]}</span></div>
             <h3>{p.name[lang]} <small dir="ltr">{lang === 'ar' ? p.name.en : p.name.ar}</small></h3>
@@ -182,10 +186,13 @@ export function PortfolioProjectPage({ slug }: { slug: string }) {
       <div className="pf-gallery">{p.video && <video src={p.video} muted loop playsInline controls preload="none" poster={p.images?.[0]} />}{p.images?.map(src => <img key={src} src={src} alt={p.name[lang]} loading="lazy" />)}</div></section>}
     <section className="container section">
       <p className="notice pf-notice"><Info size={18} />{p.status === 'live'
-        ? t('portfolio.pages.conceptBuiltTeamSample')
+        ? t(projectDemosEnabled ? 'portfolio.pages.conceptBuiltTeamSample' : 'portfolio.pages.conceptsBuiltTeamSample')
         : t('portfolio.pages.projectBuildRoadmapLive')}</p>
       <Eyebrow>{t('portfolio.pages.moreService')}</Eyebrow>
-      <div className="pf-siblings">{siblings.map(x => <Link key={x.id} href={href('/work/concepts/' + x.slug)} className="pf-sibling"><ProjectPoster project={x} lang={lang} /><b>{x.name[lang]}</b><StatusBadge status={x.status} /></Link>)}</div>
+      <div className="pf-siblings">{siblings.map(x => {
+        const content = <><ProjectPoster project={x} lang={lang} /><b>{x.name[lang]}</b><StatusBadge status={x.status} /></>;
+        return projectDemosEnabled ? <Link key={x.id} href={href('/work/concepts/' + x.slug)} className="pf-sibling">{content}</Link> : <div key={x.id} className="pf-sibling">{content}</div>;
+      })}</div>
     </section>
     <CTA />
   </div>;
@@ -200,13 +207,16 @@ export function PortfolioIndex({ service = 'all' }: { service?: string }) {
   if (!total) return null;
   return <section className="container section pf-index">
     <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedProjects')}</Eyebrow><h2>{t('portfolio.pages.builtAppliedConcepts', {total})}</h2></div>
-      <div className="pills" role="group">{(['all', 'live'] as const).map(f => <button key={f} className={filter === f ? 'active' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? t('portfolio.pages.all') : t('portfolio.pages.liveDemos')}</button>)}</div></div>
+      {projectDemosEnabled && <div className="pills" role="group">{(['all', 'live'] as const).map(f => <button key={f} className={filter === f ? 'active' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? t('portfolio.pages.all') : t('portfolio.pages.liveDemos')}</button>)}</div>}</div>
     {groups.map(s => {
       const list = projectsForService(s.id).filter(p => filter === 'all' || p.status === 'live');
       if (!list.length) return null;
       return <div key={s.slug} className="pf-index-group">
         <Link href={href('/services/' + s.slug)} className="pf-index-head"><span>{String(s.order).padStart(2, '0')}</span>{s.name[lang]}</Link>
-        <div className="pf-siblings">{list.map(p => <Link key={p.id} href={href('/work/concepts/' + p.slug)} className="pf-sibling"><ProjectPoster project={p} lang={lang} /><b>{p.name[lang]}</b><small>{p.sector[lang]}</small><StatusBadge status={p.status} /></Link>)}</div>
+        <div className="pf-siblings">{list.map(p => {
+          const content = <><ProjectPoster project={p} lang={lang} /><b>{p.name[lang]}</b><small>{p.sector[lang]}</small><StatusBadge status={p.status} /></>;
+          return projectDemosEnabled ? <Link key={p.id} href={href('/work/concepts/' + p.slug)} className="pf-sibling">{content}</Link> : <div key={p.id} className="pf-sibling">{content}</div>;
+        })}</div>
       </div>;
     })}
   </section>;

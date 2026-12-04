@@ -1,10 +1,11 @@
 import vinext from "vinext";
-import { defineConfig } from "vite";
+import { defineConfig, type ViteDevServer } from "vite";
 import { readFileSync, existsSync } from "node:fs";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { configureToolEnvironment } from "./scripts/tool-environment.mjs";
 import { sites } from "./scripts/vite/sites-vite-plugin";
 import { connectorPreview } from "./scripts/vite/connector-preview-plugin.mjs";
+import { projectDemosEnabled } from "./config/demo-access";
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
@@ -59,6 +60,22 @@ export default defineConfig(async ({ command }) => {
         : {}),
     },
     plugins: [
+      {
+        name: "pause-static-project-demo",
+        configureServer(server: ViteDevServer) {
+          server.middlewares.use((request, response, next) => {
+            let path: string;
+            try { path = decodeURIComponent(new URL(request.url || "/", "http://localhost").pathname); }
+            catch { next(); return; }
+            if (!projectDemosEnabled && /^\/static-demos\/jamalak-factory(?:\/(?:index(?:\.html)?)?)?$/i.test(path)) {
+              response.writeHead(302, {Location: "/work"});
+              response.end();
+              return;
+            }
+            next();
+          });
+        },
+      },
       vinext(),
       sites({ mockAuth: !managedLinux }),
       connectorPreview(),

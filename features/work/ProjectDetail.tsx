@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { Button, CTA, Eyebrow, PageHero, useSite } from '../../components/site';
+import { projectDemosEnabled } from '../../config/demo-access';
 import { services } from '../../content/services';
 import { sectorById } from '../../content/catalog/sectors';
 import { projectKindKey } from '../../lib/project-display';
@@ -70,10 +71,10 @@ export function ProjectDetail({ project: p, preview = false }: {
             {service ? pick(service.ar, service.en) : p.category.replaceAll('-', ' ')}
             {sector && <> · {sector.name[lang]}</>}
           </p>
-          {p.demo && Object.hasOwn(demoMeta, p.demo) && <Button to={'/demos/' + p.demo}>
+          {projectDemosEnabled && p.demo && Object.hasOwn(demoMeta, p.demo) && <Button to={'/demos/' + p.demo}>
             {t('work.projectDetail.tryDemo')}
           </Button>}
-          {p.demoUrl && <a className="btn" href={p.demoUrl} target="_blank" rel="noopener noreferrer">
+          {projectDemosEnabled && p.demoUrl && <a className="btn" href={p.demoUrl} target="_blank" rel="noopener noreferrer">
             {t('work.projectDetail.openDemo')}
             <ExternalLink size={16} />
           </a>}
@@ -81,7 +82,7 @@ export function ProjectDetail({ project: p, preview = false }: {
             {t('work.projectDetail.watchWalkthrough')}
             <ExternalLink size={16} />
           </a>}
-          {p.url && <a className="btn secondary" href={p.url} target="_blank" rel="noopener noreferrer">
+          {(projectDemosEnabled || (p.kind !== 'demo' && p.url !== p.demoUrl)) && p.url && <a className="btn secondary" href={p.url} target="_blank" rel="noopener noreferrer">
             {t('work.projectDetail.openWebsite')}
             <ExternalLink size={16} />
           </a>}

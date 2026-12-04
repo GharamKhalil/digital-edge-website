@@ -7,6 +7,7 @@ import {DemoShell} from '../../../features/portfolio/DemoShell';
 import {portfolioProjectBySlug} from '../../../content/portfolio/projects';
 import {demoMeta} from '../../../features/demos/demoMeta';
 import {pageMetadata,type SearchParams} from '../../../lib/page-metadata';
+import {projectDemosEnabled} from '../../../config/demo-access';
 const slugs=['website','store','booking','inventory','automation','finance','content','orders','support'];
 
 export async function generateMetadata({params,searchParams}:{params:Promise<{slug:string}>;searchParams:SearchParams}){
@@ -17,6 +18,7 @@ export async function generateMetadata({params,searchParams}:{params:Promise<{sl
   return demo?pageMetadata({path:'/demos/'+slug,title:{ar:demo.ar,en:demo.en},description:{ar:translate('ar','demos.meta.sampleData',{task:demo.task}),en:translate('en','demos.meta.sampleData',{task:demo.taskEn})}},searchParams):{};
 }
 export default async function Page({params}:{params:Promise<{slug:string}>}){
+  if(!projectDemosEnabled)notFound();
   const {slug}=await params;
   const project=portfolioProjectBySlug(slug);
   // Portfolio demos run full screen in their own shell; only released (live) demos are reachable.
