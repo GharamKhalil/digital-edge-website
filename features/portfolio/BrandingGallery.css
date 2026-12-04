@@ -1,0 +1,72 @@
+.branding-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 36px);
+}
+
+.branding-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 12px 35px -26px rgba(10, 30, 49, .32);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.branding-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px -26px rgba(10, 30, 49, .38);
+}
+
+.branding-card-image {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: clamp(10px, 1.4vw, 17px);
+  border: 0;
+  border-top: 4px solid var(--brand-accent);
+  background: var(--brand-background);
+  cursor: zoom-in;
+}
+
+.branding-card-image:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.branding-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.branding-card-copy { padding: 20px 24px 24px; }
+.branding-card-sector { margin: 0 0 7px; color: var(--muted); font-size: .85rem; font-weight: 700; }
+.branding-card-copy h3 { margin: 0 0 8px; color: var(--text); font-size: clamp(20px, 1.6vw, 25px); }
+.branding-card-copy h3 small { margin-inline-start: 6px; color: var(--muted); font-size: .56em; font-weight: 600; }
+.branding-card-description { margin: 0; color: var(--muted); line-height: 1.8; }
+
+#branding-lightbox.ds-dialog {
+  inline-size: min(1200px, calc(100vw - 24px));
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 24px);
+}
+
+#branding-lightbox .ds-dialog__header { padding: 12px 16px; }
+#branding-lightbox .ds-dialog__body { display: grid; place-items: center; padding: 12px; }
+.branding-lightbox-image { display: block; max-width: 100%; max-height: calc(100dvh - 112px); width: auto; height: auto; object-fit: contain; }
+
+@media (max-width: 700px) {
+  .branding-gallery { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .branding-card-copy { padding: 17px 18px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branding-card { transition: none; }
+  .branding-card:hover { transform: none; }
+}

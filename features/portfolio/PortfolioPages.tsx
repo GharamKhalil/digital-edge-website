@@ -20,6 +20,7 @@ import {RelatedManagedProjects} from './RelatedManagedProjects';
 import type { PortfolioProject, ProjectStatus } from '../../content/portfolio/types';
 import { ProjectPoster } from './ProjectPoster';
 import { Breadcrumbs } from '../../shared/components/Breadcrumbs';
+import { BrandingGallery } from './BrandingGallery';
 
 // تسميات الحالة ونوع المشروع في locales تحت portfolio.status وportfolio.projectType.
 
@@ -56,7 +57,7 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
           <p className="pf-tagline">{s.tagline[lang]}</p>
           <p className="lead">{s.intro[lang]}</p>
           <div className="pf-actions">
-            {(examples ? examples.length > 0 : stack.length > 0) && <a className="btn" href="#projects">{t('portfolio.pages.exploreWork')}</a>}
+            {(s.id === 'design' || (examples ? examples.length > 0 : stack.length > 0)) && <a className="btn" href="#projects">{t('portfolio.pages.exploreWork')}</a>}
             <Link className="btn secondary" href={href('/project-builder?service=' + slug)}>{t('portfolio.pages.requestService')}</Link>
           </div>
         </div>
@@ -123,8 +124,12 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
       </div>
     </section>
 
-    {!examples && projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
-    {examples ? <section id="projects" className="container section">
+    {s.id !== 'design' && !examples && projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
+    {s.id === 'design' ? <section id="projects" className="container section">
+      <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t('portfolio.pages.appliedProjects')}</h2>
+        <p>{t('portfolio.pages.visualExamplesNote')}</p></div></div>
+      <BrandingGallery />
+    </section> : examples ? <section id="projects" className="container section">
       <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t('portfolio.pages.appliedProjects')}</h2>
         <p>{t('portfolio.pages.visualExamplesNote')}</p></div></div>
       <div className="pf-project-rows pf-website-project-rows">

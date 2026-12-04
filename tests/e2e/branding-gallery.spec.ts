@@ -1,0 +1,68 @@
+﻿import { expect, test } from '@playwright/test';
+
+const projects = [
+  { ar: 'ركائز', en: 'RAKAEZ', image: 'rakaez.png', width: 1536, height: 1024 },
+  { ar: 'ريفان', en: 'RIVAN EVENTS', image: 'rivan-events.png', width: 1672, height: 941 },
+  { ar: 'بريز', en: 'Breeze', image: 'breeze.png', width: 1672, height: 941 },
+  { ar: 'مصنع الريادة', en: 'Al-Riyada Factory', image: 'al-riyada-factory.png', width: 1672, height: 941 },
+  { ar: 'رحيق', en: 'RAHEEQ', image: 'raheeq.png', width: 1672, height: 941 },
+] as const;
+
+test('branding concepts load in order and the image viewer works in both languages at each layout', async ({ page, request }) => {
+  for (const project of projects) {
+    const response = await request.get(`/assets/portfolio/branding/${project.image}`);
+    expect(response.status(), project.image).toBe(200);
+    expect(response.headers()['content-type']).toContain('image/png');
+  }
+
+  for (const lang of ['ar', 'en'] as const) for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/services/design?lang=${lang}`, { waitUntil: 'domcontentloaded' });
+    const gallery = page.locator('.branding-gallery');
+    const cards = gallery.locator('.branding-card');
+    await expect(cards).toHaveCount(projects.length);
+
+    for (let i = 0; i < projects.length; i++) {
+      const card = cards.nth(i);
+      const image = card.locator('.branding-card-image img');
+      await expect(card).toContainText(projects[i][lang]);
+      await expect(image).toHaveAttribute('src', `/assets/portfolio/branding/${projects[i].image}`);
+      await expect(image).toHaveCSS('object-fit', 'contain');
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(projects[i].width);
+      expect(await image.evaluate((img: HTMLImageElement) => img.naturalHeight)).toBe(projects[i].height);
+    }
+    if (lang === 'ar' && width !== 768) await gallery.screenshot({ path: `reports/branding-gallery-${width}.png`, animations: 'disabled' });
+
+    const trigger = cards.first().locator('.branding-card-image');
+    const dialog = page.getByRole('dialog');
+    await expect(async () => {
+      await trigger.focus();
+      await page.keyboard.press('Enter');
+      await expect(dialog).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 30000 });
+    await expect(dialog.locator('.branding-lightbox-image')).toHaveAttribute('src', `/assets/portfolio/branding/${projects[0].image}`);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+  }
+});
+
+test('branding gallery and viewer remain usable in dark mode on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.addInitScript(() => localStorage.setItem('manufacturing-edge-theme', 'dark'));
+  await page.goto('/services/design', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const trigger = page.locator('.branding-card-image').last();
+  const dialog = page.getByRole('dialog', { name: 'معرض صور المشروع' });
+  await expect(async () => {
+    await trigger.click();
+    await expect(dialog).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 30000 });
+  await expect(dialog.locator('img')).toHaveAttribute('src', '/assets/portfolio/branding/raheeq.png');
+  await dialog.getByRole('button', { name: 'إغلاق المعرض' }).click();
+  await expect(trigger).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
