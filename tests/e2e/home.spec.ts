@@ -50,6 +50,57 @@ test('service selection and its details link work separately in both languages',
   }
 });
 
+test('desktop preview follows the selected service within the section without scrolling the page',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/?lang=ar',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('.home-hero')).toHaveAttribute('data-entered','',{timeout:20000});
+  const rows=page.locator('.pf-showcase-list li'), preview=page.locator('.pf-showcase-sticky');
+  await rows.first().scrollIntoViewIfNeeded();
+  const initialScroll=await page.evaluate(()=>window.scrollY);
+  for(let index=0;index<8;index++){
+    await rows.nth(index).locator('button').evaluate((button:HTMLButtonElement)=>button.click());
+    await expect(rows.nth(index)).toHaveClass(/active/);
+    await expect.poll(()=>preview.evaluate(element=>{
+      const area=element.parentElement!.getBoundingClientRect(), row=document.querySelector('.pf-showcase-list li.active')!.getBoundingClientRect(), box=element.getBoundingClientRect();
+      const expected=Math.max(area.top,Math.min(area.bottom-box.height,row.top+row.height/2-box.height/2));
+      return Math.abs(expected-box.top);
+    })).toBeLessThan(2);
+    expect(await page.evaluate(()=>window.scrollY)).toBe(initialScroll);
+    await expect(page.locator('.pf-showcase-cards > .pf-showcase-card')).toHaveCount(3);
+  }
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await expect(preview).toHaveCSS('transition-duration','0.5s');
+  await expect(preview).toHaveCSS('transition-timing-function','ease-in-out');
+});
+
+test('mobile preview appears immediately below each selected service in both languages',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for(const lang of ['ar','en']){
+    await page.goto('/?lang='+lang,{waitUntil:'domcontentloaded'});
+    await expect(page.locator('.home-hero')).toHaveAttribute('data-entered','',{timeout:20000});
+    const rows=page.locator('.pf-showcase-list li'),preview=page.locator('.pf-showcase-stage');
+    await rows.first().scrollIntoViewIfNeeded();
+    const initialScroll=await page.evaluate(()=>window.scrollY);
+    for(let index=0;index<8;index++){
+      await rows.nth(index).locator('button').evaluate((button:HTMLButtonElement)=>button.click());
+      await expect(rows.nth(index)).toHaveClass(/active/);
+      const relation=await preview.evaluate((element,index)=>{
+        const rows=[...document.querySelectorAll('.pf-showcase-list li')];
+        const box=element.getBoundingClientRect(),current=rows[index].getBoundingClientRect(),next=rows[index+1]?.getBoundingClientRect();
+        return {after:box.top-current.bottom,before:next?next.top-box.bottom:0,scroll:window.scrollY,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth};
+      },index);
+      expect(relation.after).toBeGreaterThanOrEqual(0);
+      expect(relation.before).toBeGreaterThanOrEqual(0);
+      expect(relation.scroll).toBe(initialScroll);
+      expect(relation.overflow).toBeLessThanOrEqual(1);
+      await expect(page.locator('.pf-showcase-cards > .pf-showcase-card')).toHaveCount(3);
+      if(index===1)await expect(page.locator('.pf-showcase-cards .mock-phone')).toHaveCount(3);
+    }
+  }
+});
+
 test('industries section shows the four sectors and links each to its detail page',async({page,request})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/?lang=ar',{waitUntil:'domcontentloaded'});
