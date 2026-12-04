@@ -7,6 +7,7 @@ import {portfolioServices} from '../../content/access';
 import {websiteExamples} from '../../content/portfolio/website-examples';
 import {storeExamples} from '../../content/portfolio/store-examples';
 import {systemExamples} from '../../content/portfolio/system-examples';
+import {automationExamples} from '../../content/portfolio/automation-examples';
 import {mobileAppExamples} from '../../content/portfolio/mobile-app-examples';
 import {serviceGroups} from '../../content/service-groups';
 import type {Project} from '../../lib/types';
@@ -22,7 +23,7 @@ export const PortfolioShowcase: FC<{managedProjects?:Project[]}> = () => {
   const [active, setActive] = useState(orderedServices[0].id);
   const [mobilePreviewStart, setMobilePreviewStart] = useState(0);
   const service = orderedServices.find(item => item.id === active)!;
-  const examples = service.id === 'websites' ? websiteExamples : service.id === 'ecommerce' ? storeExamples : service.id === 'mobile-apps' ? mobileAppExamples : service.id === 'business-systems' ? systemExamples : null;
+  const examples = service.id === 'websites' ? websiteExamples : service.id === 'ecommerce' ? storeExamples : service.id === 'mobile-apps' ? mobileAppExamples : service.id === 'business-systems' ? systemExamples : service.id === 'automation-ai' ? automationExamples : null;
   const visibleExamples = service.id === 'mobile-apps' ? [0, 1, 2].map(offset => mobileAppExamples[(mobilePreviewStart + offset) % mobileAppExamples.length]) : examples;
   const stage = useRef<HTMLDivElement>(null);
   const stageArea = useRef<HTMLDivElement>(null);
@@ -94,7 +95,7 @@ export const PortfolioShowcase: FC<{managedProjects?:Project[]}> = () => {
           <div key={service.slug} className="pf-showcase-cards" data-motion="gsap" data-service={service.id}>
             {examples && <div className="pf-website-caption-list"><small>{t('portfolio.pages.visualExamplesLabel')}</small>{service.id === 'mobile-apps' && <div className="pf-mobile-example-switcher" role="group" aria-label={t('portfolio.pages.visualExamplesLabel')}>{mobileAppExamples.map((item, index) => <button key={item.id} type="button" aria-label={item.name[lang]} aria-pressed={mobilePreviewStart === index} onClick={() => setMobilePreviewStart(index)}>{String(index + 1).padStart(2, '0')}</button>)}</div>}</div>}
             {visibleExamples ? visibleExamples.map((item, i) =>
-              <div key={item.id} className={'pf-showcase-card pf-website-example ' + (service.id === 'mobile-apps' ? 'pf-mobile-example ' : service.id === 'business-systems' ? 'pf-system-example ' : '') + 'c' + i}>
+              <div key={item.id} className={'pf-showcase-card pf-website-example ' + (service.id === 'mobile-apps' ? 'pf-mobile-example ' : service.id === 'business-systems' ? 'pf-system-example ' : service.id === 'automation-ai' ? 'pf-automation-example ' : '') + 'c' + i}>
                 <div className="pf-website-example-image" style={{'--website-example-bg': item.background, '--website-example-accent': item.colors[0]} as CSSProperties}>
                   <span className="pf-website-example-number" aria-hidden="true">{String(service.id === 'mobile-apps' ? (mobilePreviewStart + i) % mobileAppExamples.length + 1 : i + 1).padStart(2, '0')}</span>
                   <div className="pf-website-example-frame">

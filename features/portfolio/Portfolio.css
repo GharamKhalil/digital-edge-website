@@ -82,7 +82,7 @@
 .pf-website-project-frame-header{display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:4px 6px 6px;color:#213548;background:#fff;font-size:clamp(9px,.8vw,12px);font-weight:700;line-height:1.2}
 .pf-website-project-frame-dots{display:flex;gap:3px;flex:none}.pf-website-project-frame-dots i{width:4px;height:4px;border-radius:50%;background:#cbd3d8}
 .pf-website-project-row .pf-website-example-image img{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:top}
-:is(.pf-mobile-project-row,.pf-system-project-row) .pf-website-example-image img{object-fit:contain;background:#f8f9fa}
+:is(.pf-mobile-project-row,.pf-system-project-row,.pf-automation-project-row) .pf-website-example-image img{object-fit:contain;background:#f8f9fa}
 .pf-website-hero-image{display:grid;place-items:center;aspect-ratio:16/11;padding:8px;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(10,24,36,.3)}
 .pf-website-hero-image img{width:100%;height:100%;min-height:0;object-fit:contain}
 .pf-hero-jamalak img{object-fit:cover;object-position:top}
