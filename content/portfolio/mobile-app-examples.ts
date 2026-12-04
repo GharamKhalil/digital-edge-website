@@ -1,0 +1,55 @@
+import type {WebsiteExample} from './website-examples';
+
+// نماذج واجهات تطبيقات توضيحية بالترتيب الظاهر في المعرض.
+export const mobileAppExamples: readonly WebsiteExample[] = [
+  {
+    id: 'sihati',
+    name: {ar: 'صحتي', en: 'Sihati'},
+    sector: {ar: 'الرعاية الصحية', en: 'Healthcare'},
+    description: {ar: 'نموذج واجهات لتطبيق رعاية صحية يعرض التخصصات والأطباء وتفاصيل حجز المواعيد.', en: 'An illustrative healthcare app interface showing specialties, doctors and appointment booking details.'},
+    features: {ar: ['التخصصات الطبية', 'استعراض الأطباء', 'ملف الطبيب', 'حجز المواعيد', 'أنواع الزيارة'], en: ['Medical specialties', 'Doctor listings', 'Doctor profile', 'Appointment booking', 'Visit options']},
+    colors: ['#007A83', '#0F6269', '#CDE8E9', '#F1F6F7', '#FFFFFF'],
+    background: '#DCEFF0',
+    image: '/assets/portfolio/mobile-apps/sihati.png',
+  },
+  {
+    id: 'sufrah',
+    name: {ar: 'سُفرة', en: 'Sufrah'},
+    sector: {ar: 'المطاعم والطعام', en: 'Restaurants and food'},
+    description: {ar: 'نموذج واجهات لتطبيق طلب الطعام يعرض قائمة الأطباق وتفاصيل الوجبات وسلة الطلبات.', en: 'An illustrative food-ordering app interface showing the menu, meal details and order cart.'},
+    features: {ar: ['قائمة الطعام', 'تصنيفات الأطباق', 'تفاصيل الوجبة', 'اختيار الإضافات', 'سلة الطلبات'], en: ['Food menu', 'Dish categories', 'Meal details', 'Add-on selection', 'Order cart']},
+    colors: ['#E64F0A', '#A82B0E', '#F4E5E0', '#FCF7F5', '#FFFFFF'],
+    background: '#F4E2DA',
+    image: '/assets/portfolio/mobile-apps/sufrah.png',
+  },
+  {
+    id: 'wasel',
+    name: {ar: 'وصل', en: 'Wasel'},
+    sector: {ar: 'الشحن والتوصيل', en: 'Shipping and delivery'},
+    description: {ar: 'نموذج واجهات لتطبيق الشحن يعرض الخدمات وتتبع الشحنات وتفاصيلها وخطوات إرسال شحنة جديدة.', en: 'An illustrative shipping app interface showing delivery services, shipment tracking, details and a new shipment form.'},
+    features: {ar: ['خدمات الشحن', 'تتبع الشحنة', 'تفاصيل الشحنة', 'حالة التوصيل', 'إرسال شحنة جديدة'], en: ['Shipping services', 'Shipment tracking', 'Shipment details', 'Delivery status', 'New shipment form']},
+    colors: ['#193F6E', '#F5830B', '#DCE6F2', '#F4F5F9', '#FFFFFF'],
+    background: '#DCE8F3',
+    image: '/assets/portfolio/mobile-apps/wasel.png',
+  },
+  {
+    id: 'azyaa',
+    name: {ar: 'أزياء', en: 'Azyaa'},
+    sector: {ar: 'الأزياء والتسوق', en: 'Fashion and shopping'},
+    description: {ar: 'نموذج واجهات لتطبيق تسوق الأزياء يعرض التصنيفات والمنتجات وخياراتها وسلة التسوق.', en: 'An illustrative fashion shopping app interface showing categories, products, item options and a shopping cart.'},
+    features: {ar: ['تصنيفات الأزياء', 'استعراض المنتجات', 'تفاصيل المنتج', 'الألوان والمقاسات', 'سلة التسوق'], en: ['Fashion categories', 'Product listings', 'Product details', 'Colors and sizes', 'Shopping cart']},
+    colors: ['#79324D', '#A66B80', '#EAD8DD', '#F8F1F3', '#FFFFFF'],
+    background: '#F1DFE4',
+    image: '/assets/portfolio/mobile-apps/azyaa.png',
+  },
+  {
+    id: 'rahal',
+    name: {ar: 'رحّال', en: 'Rahal'},
+    sector: {ar: 'السفر والسياحة', en: 'Travel and tourism'},
+    description: {ar: 'نموذج واجهات لتطبيق سفر يعرض الوجهات وتفاصيل الرحلات وخيارات حجزها.', en: 'An illustrative travel app interface showing destinations, trip details and booking options.'},
+    features: {ar: ['استكشاف الوجهات', 'تصنيفات السفر', 'تفاصيل الوجهة', 'خيارات الإقامة', 'حجز الرحلة'], en: ['Destination discovery', 'Travel categories', 'Destination details', 'Accommodation options', 'Trip booking']},
+    colors: ['#075D72', '#1884A2', '#DCEBF1', '#F2F5FA', '#FFFFFF'],
+    background: '#DFECF2',
+    image: '/assets/portfolio/mobile-apps/rahal.png',
+  },
+];

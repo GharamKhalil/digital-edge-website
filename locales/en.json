@@ -328,9 +328,7 @@
     "demoPage": {
       "webDemoSampleData": "WEB DEMO / SAMPLE DATA",
       "realDataPaymentsBookings": "No real data, payments or bookings are used.",
-      "resetDemo": "Reset demo",
-      "couldTheseCapabilitiesWork": "Could these capabilities work for your project?",
-      "discussSimilarExperience": "Discuss a similar experience"
+      "resetDemo": "Reset demo"
     },
     "demoWidgets": {
       "preparingDemo": "Preparing the demo…"
@@ -739,14 +737,12 @@
       "reset": "Reset",
       "exitFullScreen": "Exit full screen",
       "fullScreen": "Full screen",
-      "requestSimilar": "Request similar",
       "showToolbar": "Show toolbar",
       "hideToolbar": "Hide toolbar",
       "demoAvailableRightNow": "This demo is not available right now."
     },
     "pages": {
       "tryProject": "Try the project",
-      "requestSimilarProject": "Request a similar project",
       "services": "Services",
       "service": "SERVICE ",
       "exploreWork": "Explore the work",
@@ -769,9 +765,10 @@
       "appliedConcepts": "APPLIED CONCEPTS",
       "tryBeforeAsk": "Try before you ask.",
       "conceptsBuiltTeamSample": "Concepts built by our team with sample data — not commissioned client work.",
+      "visualExamplesNote": "Illustrative visual examples, not projects delivered to real clients.",
+      "visualExamplesLabel": "Illustrative examples",
       "otherServices": "OTHER SERVICES",
       "contactUs": "CONTACT US",
-      "letSShapeSimilar": "Let’s shape a similar experience for you.",
       "describeIdeaTeamReview": "Describe your idea and the team will review it. Please avoid sharing sensitive data.",
       "screens": "screens",
       "problem": "THE PROBLEM",
@@ -782,7 +779,7 @@
       "technology": "TECHNOLOGY",
       "gallery": "GALLERY",
       "conceptBuiltTeamSample": "A concept built by our team with sample data. No real payments, messages or orders are sent; demo data stays in your browser only.",
-      "projectBuildRoadmapLive": "This project is on the build roadmap and its live demo is not released yet. You can still request a similar project.",
+      "projectBuildRoadmapLive": "This project is on the build roadmap and its live demo is not released yet.",
       "moreService": "MORE IN THIS SERVICE",
       "appliedProjects": "APPLIED PROJECTS",
       "builtAppliedConcepts": "{total} built applied concepts",
@@ -986,8 +983,7 @@
       "tryDemo": "Try the demo",
       "openDemo": "Open demo",
       "watchWalkthrough": "Watch walkthrough",
-      "openWebsite": "Open website",
-      "requestSimilarProject": "Request a similar project"
+      "openWebsite": "Open website"
     },
     "projectGallery": {
       "enlargeImage": "Enlarge image: ",

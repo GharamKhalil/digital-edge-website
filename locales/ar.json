@@ -328,9 +328,7 @@
     "demoPage": {
       "webDemoSampleData": "تجربة ويب / بيانات افتراضية",
       "realDataPaymentsBookings": "لا تُستخدم بيانات حقيقية، ولا تُنفّذ مدفوعات أو حجوزات فعلية.",
-      "resetDemo": "إعادة البداية",
-      "couldTheseCapabilitiesWork": "هل تناسب هذه الإمكانيات مشروعك؟",
-      "discussSimilarExperience": "ناقش تجربة مشابهة"
+      "resetDemo": "إعادة البداية"
     },
     "demoWidgets": {
       "preparingDemo": "جارٍ تجهيز التجربة…"
@@ -739,14 +737,12 @@
       "reset": "إعادة الضبط",
       "exitFullScreen": "إنهاء ملء الشاشة",
       "fullScreen": "ملء الشاشة",
-      "requestSimilar": "اطلب مشروعًا مشابهًا",
       "showToolbar": "إظهار الشريط",
       "hideToolbar": "إخفاء الشريط",
       "demoAvailableRightNow": "هذه التجربة غير متاحة حاليًا."
     },
     "pages": {
       "tryProject": "جرّب المشروع",
-      "requestSimilarProject": "اطلب مشروعًا مشابهًا",
       "services": "خدماتنا",
       "service": "الخدمة ",
       "exploreWork": "استكشف الأعمال",
@@ -769,9 +765,10 @@
       "appliedConcepts": "نماذج تطبيقية",
       "tryBeforeAsk": "جرّب قبل أن تطلب.",
       "conceptsBuiltTeamSample": "نماذج تطبيقية من تطوير الشركة ببيانات تجريبية، وليست أعمالًا منفذة لعملاء حقيقيين.",
+      "visualExamplesNote": "نماذج بصرية توضيحية، وليست أعمالًا منفذة لعملاء حقيقيين.",
+      "visualExamplesLabel": "نماذج توضيحية",
       "otherServices": "خدمات أخرى",
       "contactUs": "تواصل معنا",
-      "letSShapeSimilar": "لنحوّل احتياجك إلى تجربة مشابهة.",
       "describeIdeaTeamReview": "اكتب فكرتك وسيراجعها الفريق. لا تُشارك بيانات حساسة.",
       "screens": "واجهة",
       "problem": "المشكلة",
@@ -782,7 +779,7 @@
       "technology": "التقنيات",
       "gallery": "معرض المشروع",
       "conceptBuiltTeamSample": "هذا نموذج تطبيقي من تطوير الشركة ببيانات تجريبية. لا تُرسل أي مدفوعات أو رسائل أو طلبات حقيقية من داخل التجربة، وتُحفظ بياناتك التجريبية في متصفحك فقط.",
-      "projectBuildRoadmapLive": "هذا المشروع مسجّل في خطة التنفيذ ولم تُطلق تجربته المباشرة بعد. يمكنك طلب مشروع مشابه ومناقشة تفاصيله مع الفريق.",
+      "projectBuildRoadmapLive": "هذا المشروع مسجّل في خطة التنفيذ ولم تُطلق تجربته المباشرة بعد.",
       "moreService": "مشاريع أخرى في الخدمة نفسها",
       "appliedProjects": "معرض المشاريع التطبيقية",
       "builtAppliedConcepts": "{total} نماذج تطبيقية مبنية",
@@ -986,8 +983,7 @@
       "tryDemo": "جرّب المشروع",
       "openDemo": "فتح التجربة",
       "watchWalkthrough": "شاهد فيديو الاستخدام",
-      "openWebsite": "افتح الموقع",
-      "requestSimilarProject": "اطلب مشروعًا مشابهًا"
+      "openWebsite": "افتح الموقع"
     },
     "projectGallery": {
       "enlargeImage": "تكبير صورة ",

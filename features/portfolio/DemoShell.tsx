@@ -1,8 +1,8 @@
 'use client';
 // Full-screen host for a portfolio demo with a small, unobtrusive company toolbar:
-// back to the company site, language, reset sample data, full screen and "request similar".
+// back to the company site, language, reset sample data and full screen.
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Languages, Maximize2, Minimize2, RotateCcw, Send } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Languages, Maximize2, Minimize2, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { portfolioProjectBySlug } from '../../content/portfolio/projects';
 import { clearDemo } from './demoKit';
@@ -51,7 +51,6 @@ export function DemoShell({ slug }: { slug: string }) {
           <a href={`/demos/${slug}?lang=${lang === 'ar' ? 'en' : 'ar'}`} hrefLang={lang === 'ar' ? 'en' : 'ar'} onClick={() => { document.cookie = languageCookie(lang === 'ar' ? 'en' : 'ar'); }} aria-label={t('portfolio.demoShell.switchLanguage')}><Languages size={15} /><span>{t('site.header.languageShort')}</span></a>
           <button onClick={reset}><RotateCcw size={15} /><span>{t('portfolio.demoShell.reset')}</span></button>
           <button onClick={fullscreen}>{full ? <Minimize2 size={15} /> : <Maximize2 size={15} />}<span>{full ? t('portfolio.demoShell.exitFullScreen') : t('portfolio.demoShell.fullScreen')}</span></button>
-          <Link className="primary" href={`/project-builder?reference=${slug}&service=${project.service}${lang === 'en' ? '&lang=en' : ''}`}><Send size={15} /><span>{t('portfolio.demoShell.requestSimilar')}</span></Link>
         </div>
       </>}
       <button className="demo-bar-toggle" onClick={() => setCollapsed(c => !c)} aria-label={collapsed ? t('portfolio.demoShell.showToolbar') : t('portfolio.demoShell.hideToolbar')} aria-expanded={!collapsed}>{collapsed ? <ChevronDown size={15} /> : <ChevronUp size={15} />}</button>

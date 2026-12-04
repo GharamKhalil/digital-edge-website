@@ -86,9 +86,6 @@ export function ProjectDetail({ project: p, preview = false }: {
             {t('work.projectDetail.openWebsite')}
             <ExternalLink size={16} />
           </a>}
-          <Button to={'/project-builder?reference=' + p.slug} secondary>
-            {t('work.projectDetail.requestSimilarProject')}
-          </Button>
         </aside>
       </div>
     </section>

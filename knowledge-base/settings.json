@@ -131,8 +131,7 @@
         "support": "الدعم والصيانة",
         "faq": "الأسئلة الشائعة",
         "projectDetails": "تفاصيل المشروع",
-        "tryProject": "جرّب {name}",
-        "requestSimilar": "اطلب مشروعًا مشابهًا"
+        "tryProject": "جرّب {name}"
       },
       "en": {
         "startProject": "Start a project",
@@ -140,8 +139,7 @@
         "support": "Support & maintenance",
         "faq": "FAQ",
         "projectDetails": "Project details",
-        "tryProject": "Try {name}",
-        "requestSimilar": "Request a similar project"
+        "tryProject": "Try {name}"
       }
     }
   }

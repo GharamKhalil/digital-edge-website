@@ -138,7 +138,6 @@ export function buildKnowledgeBase(files: ParsedKnowledgeFiles, site: SiteConten
       const name = project.name[lang];
       const links: KnowledgeLink[] = projectDemosEnabled ? [{label: label.projectDetails, href: '/work/concepts/' + project.slug}] : [];
       if (projectDemosEnabled && project.hasDemo) links.push({label: format(label.tryProject, {name}), href: '/demos/' + project.slug});
-      links.push({label: label.requestSimilar, href: `/project-builder?reference=${project.slug}&service=${project.service}`});
       list.push({
         id: 'project:' + project.slug, lang, source: 'project', category: 'projects', topic: project.service,
         questions: [name, ...templates.projectQuestions[lang].map(question => format(question, {name, sector: project.sector[lang]}))],

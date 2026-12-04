@@ -70,7 +70,7 @@ export const synonymsFileSchema = z.object({
   groups: z.array(z.object({id, terms: z.array(text(80)).min(2).max(120)}).strict()).max(500),
 }).strict();
 
-const linkLabels = z.object({startProject: text(80), contact: text(80), support: text(80), faq: text(80), projectDetails: text(80), tryProject: text(80), requestSimilar: text(80)}).strict();
+const linkLabels = z.object({startProject: text(80), contact: text(80), support: text(80), faq: text(80), projectDetails: text(80), tryProject: text(80)}).strict();
 
 export const settingsFileSchema = z.object({
   version: z.literal(1),

@@ -2,7 +2,7 @@
 // Service pages (/services/<slug>), project pages (/work/<slug>) and the portfolio index,
 // all generated from content/portfolio — no per-project page code.
 import Link from 'next/link';
-import { Check, Info, Play, Send } from 'lucide-react';
+import { Check, Info, Play } from 'lucide-react';
 import { useState } from 'react';
 import { CTA, Eyebrow, Icon, useSite } from '../../shared/site/Site';
 import { InquiryForm } from '../contact/InquiryForm';
@@ -10,6 +10,9 @@ import { galleryItemsForService, portfolioServiceBySlug, portfolioServices, port
 import { projectDemosEnabled } from '../../config/demo-access';
 import { platformDisclaimer, serviceScope } from '../../content/catalog/services';
 import { sectorById, sectorHref } from '../../content/catalog/sectors';
+import { websiteExamples } from '../../content/portfolio/website-examples';
+import { storeExamples } from '../../content/portfolio/store-examples';
+import { mobileAppExamples } from '../../content/portfolio/mobile-app-examples';
 import type {Project} from '../../lib/types';
 import {RelatedManagedProjects} from './RelatedManagedProjects';
 import type { PortfolioProject, ProjectStatus } from '../../content/portfolio/types';
@@ -21,10 +24,10 @@ import { Breadcrumbs } from '../../shared/components/Breadcrumbs';
 export function ProjectActions({ project: p, compact = false }: { project: PortfolioProject; compact?: boolean }) {
   const { t, href } = useSite();
   const live = p.status === 'live' && p.demo;
+  if (!projectDemosEnabled) return null;
   return <div className={'pf-actions ' + (compact ? 'pf-compact' : '')}>
-    {projectDemosEnabled && live && <Link className="btn" href={href('/demos/' + p.slug)}><Play size={16} />{t('portfolio.pages.tryProject')}</Link>}
-    {projectDemosEnabled && <Link className="btn secondary" href={href('/work/concepts/' + p.slug)}>{t('common.projectDetails')}</Link>}
-    <Link className="pf-link" href={href(`/project-builder?reference=${p.slug}&service=${p.service}`)}><Send size={15} />{t('portfolio.pages.requestSimilarProject')}</Link>
+    {live && <Link className="btn" href={href('/demos/' + p.slug)}><Play size={16} />{t('portfolio.pages.tryProject')}</Link>}
+    <Link className="btn secondary" href={href('/work/concepts/' + p.slug)}>{t('common.projectDetails')}</Link>
   </div>;
 }
 
@@ -39,6 +42,7 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
   const { t, lang, href, messages } = useSite();
   const projects = projectsForService(s.id);
   const stack = galleryItemsForService(s.id, managedProjects);
+  const examples = s.id === 'websites' ? websiteExamples : s.id === 'ecommerce' ? storeExamples : s.id === 'mobile-apps' ? mobileAppExamples : null;
   const scope = serviceScope[s.id];
   return <div className="pf" style={{ '--svc': s.accent } as React.CSSProperties}>
     <Breadcrumbs label={t('common.breadcrumb')} items={[{ label: t('common.home'), href: href('/') }, { label: t('portfolio.pages.services'), href: href('/services') }, { label: s.name[lang] }]} />
@@ -50,12 +54,12 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
           <p className="pf-tagline">{s.tagline[lang]}</p>
           <p className="lead">{s.intro[lang]}</p>
           <div className="pf-actions">
-            {stack.length > 0 && <a className="btn" href="#projects">{t('portfolio.pages.exploreWork')}</a>}
+            {(examples ? examples.length > 0 : stack.length > 0) && <a className="btn" href="#projects">{t('portfolio.pages.exploreWork')}</a>}
             <Link className="btn secondary" href={href('/project-builder?service=' + slug)}>{t('portfolio.pages.requestService')}</Link>
           </div>
         </div>
         <div className="pf-svc-stack" aria-hidden="true">
-          {stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
+          {examples ? examples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + i}><div className="pf-website-hero-image" style={{background: example.background}}><img src={example.image} alt="" loading="lazy" /></div></div>) : stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
         </div>
       </div>
     </section>
@@ -117,8 +121,29 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
       </div>
     </section>
 
-    {projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
-    {projects.length > 0 && <section id="projects" className="container section">
+    {!examples && projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
+    {examples ? <section id="projects" className="container section">
+      <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t('portfolio.pages.appliedProjects')}</h2>
+        <p>{t('portfolio.pages.visualExamplesNote')}</p></div></div>
+      <div className="pf-project-rows pf-website-project-rows">
+        {examples.map((project, i) => <article key={project.id} className={'pf-project-row pf-website-project-row ' + (s.id === 'mobile-apps' ? 'pf-mobile-project-row ' : '') + (i % 2 ? 'flip' : '')}>
+          <div className="pf-row-visual pf-website-example-image" style={{background: project.background}}>
+            <span className="pf-website-project-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div className="pf-website-project-frame">
+              <div className="pf-website-project-frame-header"><span className="pf-website-project-frame-dots" aria-hidden="true"><i /><i /><i /></span><span>{project.name[lang]}</span></div>
+              <img src={project.image} alt={project.name[lang]} loading="lazy" />
+            </div>
+          </div>
+          <div className="pf-row-body">
+            <div className="pf-row-meta"><span>{String(i + 1).padStart(2, '0')}</span><span>{messages.portfolio.projectType[s.id === 'ecommerce' ? 'store' : s.id === 'mobile-apps' ? 'mobile-app' : 'website']}</span><span>{project.sector[lang]}</span></div>
+            <h3>{project.name[lang]} <small dir={lang === 'ar' ? 'ltr' : 'rtl'}>{lang === 'ar' ? project.name.en : project.name.ar}</small></h3>
+            <p>{project.description[lang]}</p>
+            <div className="pf-swatches" aria-label={t('portfolio.pages.visualIdentity')}>{project.colors.map(color => <i key={color} role="img" aria-label={color} style={{background: color}} />)}</div>
+            <ul className="pf-mini-features">{project.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul>
+          </div>
+        </article>)}
+      </div>
+    </section> : projects.length > 0 && <section id="projects" className="container section">
       <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t(projectDemosEnabled ? 'portfolio.pages.tryBeforeAsk' : 'portfolio.pages.appliedProjects')}</h2>
         <p>{t('portfolio.pages.conceptsBuiltTeamSample')}</p></div></div>
       <div className="pf-project-rows">
@@ -146,7 +171,7 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
     </section>
 
     <section className="section surface-section" id="contact"><div className="container pf-contact">
-      <div><Eyebrow>{t('portfolio.pages.contactUs')}</Eyebrow><h2>{t('portfolio.pages.letSShapeSimilar')}</h2>
+      <div><Eyebrow>{t('portfolio.pages.contactUs')}</Eyebrow><h2>{t('common.startProject')}</h2>
         <p>{t('portfolio.pages.describeIdeaTeamReview')}</p></div>
       <InquiryForm builder={false} />
     </div></section>
@@ -198,26 +223,277 @@ export function PortfolioProjectPage({ slug }: { slug: string }) {
   </div>;
 }
 
+export const portfolioExamplesForService = (id: string) => id === 'websites' ? websiteExamples : id === 'ecommerce' ? storeExamples : id === 'mobile-apps' ? mobileAppExamples : [];
+
 /** Portfolio grouped by service, used at the top of /work. `service` (من ?category) يعرض مجموعة خدمة واحدة. */
-export function PortfolioIndex({ service = 'all' }: { service?: string }) {
-  const { t, lang, href } = useSite();
-  const [filter, setFilter] = useState<'all' | 'live'>('all');
-  const groups = portfolioServices.filter(s => service === 'all' || s.id === service);
-  const total = groups.reduce((sum, s) => sum + projectsForService(s.id).length, 0);
-  if (!total) return null;
-  return <section className="container section pf-index">
-    <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedProjects')}</Eyebrow><h2>{t('portfolio.pages.builtAppliedConcepts', {total})}</h2></div>
-      {projectDemosEnabled && <div className="pills" role="group">{(['all', 'live'] as const).map(f => <button key={f} className={filter === f ? 'active' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f === 'all' ? t('portfolio.pages.all') : t('portfolio.pages.liveDemos')}</button>)}</div>}</div>
-    {groups.map(s => {
-      const list = projectsForService(s.id).filter(p => filter === 'all' || p.status === 'live');
-      if (!list.length) return null;
-      return <div key={s.slug} className="pf-index-group">
-        <Link href={href('/services/' + s.slug)} className="pf-index-head"><span>{String(s.order).padStart(2, '0')}</span>{s.name[lang]}</Link>
-        <div className="pf-siblings">{list.map(p => {
-          const content = <><ProjectPoster project={p} lang={lang} /><b>{p.name[lang]}</b><small>{p.sector[lang]}</small><StatusBadge status={p.status} /></>;
-          return projectDemosEnabled ? <Link key={p.id} href={href('/work/concepts/' + p.slug)} className="pf-sibling">{content}</Link> : <div key={p.id} className="pf-sibling">{content}</div>;
-        })}</div>
-      </div>;
-    })}
-  </section>;
+
+export function PortfolioIndex({
+  service = 'all',
+  search = '',
+  sort = 'featured',
+  tools
+}: {
+  service?: string;
+  search?: string;
+  sort?: 'featured' | 'latest';
+  tools?: React.ReactNode;
+}) {
+  const { t, lang, href, messages } = useSite();
+
+  const groups = portfolioServices.filter(
+    s => service === 'all' || s.id === service
+  );
+
+  const query = search.trim().toLowerCase();
+
+  const matches = (...values: string[]) =>
+    !query || values.some(
+      value => value.toLowerCase().includes(query)
+    );
+
+  const results = groups.map(s => {
+    const source = portfolioExamplesForService(s.id);
+
+    const examples = source.filter(project =>
+      matches(
+        project.name.ar,
+        project.name.en,
+        project.description.ar,
+        project.description.en,
+        project.sector.ar,
+        project.sector.en,
+        ...project.features[lang]
+      )
+    );
+
+    const list = source.length > 0
+      ? []
+      : projectsForService(s.id).filter(p =>
+          matches(
+            p.name.ar,
+            p.name.en,
+            p.summary.ar,
+            p.summary.en,
+            p.sector.ar,
+            p.sector.en,
+            ...p.features[lang]
+          )
+        );
+
+    return {
+      service: s,
+      examples: sort === 'latest'
+        ? [...examples].reverse()
+        : examples,
+      list: sort === 'latest'
+        ? [...list].reverse()
+        : list
+    };
+  });
+
+  const total = results.reduce(
+    (sum, group) =>
+      sum + group.examples.length + group.list.length,
+    0
+  );
+
+  return (
+    <section className="container section pf-index">
+
+      {/* عنوان معرض المشاريع */}
+      <div className="section-heading">
+        <div>
+          <Eyebrow>
+            {t('portfolio.pages.appliedConcepts')}
+          </Eyebrow>
+
+          <h2>
+            {t('portfolio.pages.appliedProjects')}
+          </h2>
+
+          <p>
+            {t('portfolio.pages.visualExamplesNote')}
+          </p>
+        </div>
+      </div>
+
+      {/* البحث والتصنيفات والترتيب أسفل العنوان */}
+      {tools}
+
+      {/* عدد المشاريع */}
+      <p className="results-count" role="status">
+        {total} {t('work.page.projects')}
+      </p>
+
+      {/* المشاريع الجديدة */}
+      {results.map(({ service: s, examples, list }) => {
+        if (!examples.length && !list.length) {
+          return null;
+        }
+
+        return (
+          <div key={s.slug} className="pf-index-group">
+
+            <div className="pf-project-rows pf-website-project-rows">
+
+              {examples.map((project, i) => (
+                <article
+                  id={'example-' + project.id}
+                  key={project.id}
+                  className={
+                    'pf-project-row pf-website-project-row ' +
+                    (s.id === 'mobile-apps'
+                      ? 'pf-mobile-project-row '
+                      : '') +
+                    (i % 2 ? 'flip' : '')
+                  }
+                >
+
+                  {/* صورة المشروع الأصلية */}
+                  <div
+                    className="pf-row-visual pf-website-example-image"
+                    style={{
+                      background: project.background
+                    }}
+                  >
+                    <span
+                      className="pf-website-project-number"
+                      aria-hidden="true"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+
+                    <div className="pf-website-project-frame">
+                      <img
+                        src={project.image}
+                        alt={project.name[lang]}
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+
+                  {/* تفاصيل المشروع */}
+                  <div className="pf-row-body">
+
+                    <div className="pf-row-meta">
+                      <span>
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+
+                      <span>
+                        {messages.portfolio.projectType[
+                          s.id === 'ecommerce'
+                            ? 'store'
+                            : s.id === 'mobile-apps'
+                              ? 'mobile-app'
+                              : 'website'
+                        ]}
+                      </span>
+
+                      <span>{project.sector[lang]}</span>
+                    </div>
+
+                    <h3>
+                      {project.name[lang]}{' '}
+                      <small
+                        dir={lang === 'ar' ? 'ltr' : 'rtl'}
+                      >
+                        {lang === 'ar'
+                          ? project.name.en
+                          : project.name.ar}
+                      </small>
+                    </h3>
+
+                    <p>{project.description[lang]}</p>
+
+                    {/* الألوان الأصلية */}
+                    <div
+                      className="pf-swatches"
+                      aria-label={
+                        t('portfolio.pages.visualIdentity')
+                      }
+                    >
+                      {project.colors.map(color => (
+                        <i
+                          key={color}
+                          role="img"
+                          aria-label={color}
+                          style={{ background: color }}
+                        />
+                      ))}
+                    </div>
+
+                    {/* مميزات المشروع */}
+                    <ul className="pf-mini-features">
+                      {project.features[lang].map(feature => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+
+                  </div>
+                </article>
+              ))}
+
+              {/* مشاريع الخدمات التي لا تحتوي على صور جديدة */}
+              {list.map((p, i) => (
+                <article
+                  key={p.id}
+                  className={
+                    'pf-project-row ' +
+                    (i % 2 ? 'flip' : '')
+                  }
+                >
+                  <div className="pf-row-visual">
+                    <ProjectPoster
+                      project={p}
+                      lang={lang}
+                      large
+                    />
+                  </div>
+
+                  <div className="pf-row-body">
+                    <div className="pf-row-meta">
+                      <span>
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span>{s.name[lang]}</span>
+                      <span>{p.sector[lang]}</span>
+                    </div>
+
+                    <h3>{p.name[lang]}</h3>
+                    <p>{p.summary[lang]}</p>
+
+                    <div className="pf-swatches">
+                      {p.identity.colors.map(color => (
+                        <i
+                          key={color}
+                          style={{ background: color }}
+                        />
+                      ))}
+                    </div>
+
+                    <ul className="pf-mini-features">
+                      {p.features[lang].slice(0, 5).map(f => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+
+            </div>
+          </div>
+        );
+      })}
+
+      {/* عدم وجود نتائج */}
+      {total === 0 && (
+        <div className="empty-state">
+          <h2>{t('work.page.matchingProjects')}</h2>
+        </div>
+      )}
+
+    </section>
+  );
 }
+

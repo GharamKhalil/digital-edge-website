@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
-import {Megaphone, Play} from 'lucide-react';
-import {useEffect, useRef, useState, type CSSProperties} from 'react';
+import {Megaphone} from 'lucide-react';
+import {useEffect, useRef, useState, type CSSProperties, type FC} from 'react';
 import {Eyebrow, Arrow, Icon, useSite} from '../../shared/site/Site';
-import {galleryItemsForService, portfolioServices} from '../../content/access';
-import {projectDemosEnabled} from '../../config/demo-access';
+import {portfolioServices} from '../../content/access';
+import {websiteExamples} from '../../content/portfolio/website-examples';
+import {storeExamples} from '../../content/portfolio/store-examples';
+import {mobileAppExamples} from '../../content/portfolio/mobile-app-examples';
 import {serviceGroups} from '../../content/service-groups';
 import type {Project} from '../../lib/types';
-import {ProjectPoster} from './ProjectPoster';
 import {ServiceMockup} from './ServiceMockup';
 import {useStackedGallery} from '../../animations/stacked-gallery';
 
@@ -15,16 +16,18 @@ import {useStackedGallery} from '../../animations/stacked-gallery';
 const groups = serviceGroups.map(group => ({...group, items: group.services.map(id => portfolioServices.find(service => service.id === id)!)}));
 const orderedServices = groups.flatMap(group => group.items);
 
-export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project[]}) {
+export const PortfolioShowcase: FC<{managedProjects?:Project[]}> = () => {
   const {t, lang, href, pick} = useSite();
   const [active, setActive] = useState(orderedServices[0].id);
+  const [mobilePreviewStart, setMobilePreviewStart] = useState(0);
   const service = orderedServices.find(item => item.id === active)!;
-  const items = galleryItemsForService(service.id, managedProjects);
+  const examples = service.id === 'websites' ? websiteExamples : service.id === 'ecommerce' ? storeExamples : service.id === 'mobile-apps' ? mobileAppExamples : null;
+  const visibleExamples = service.id === 'mobile-apps' ? [0, 1, 2].map(offset => mobileAppExamples[(mobilePreviewStart + offset) % mobileAppExamples.length]) : examples;
   const stage = useRef<HTMLDivElement>(null);
   const stageArea = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const activeIndex = orderedServices.findIndex(item => item.id === active);
-  useStackedGallery(stage, service.id, lang);
+  useStackedGallery(stage, service.id, lang + ':' + mobilePreviewStart);
 
   useEffect(() => {
     const area = stageArea.current;
@@ -88,19 +91,21 @@ export function PortfolioShowcase({managedProjects=[]}:{managedProjects?:Project
       <div id="home-service-preview" className="pf-showcase-stage" ref={stageArea} style={{'--mobile-stage-order': activeIndex * 3 + 3} as CSSProperties}>
         <div className="pf-showcase-sticky" ref={stage}>
           <div key={service.slug} className="pf-showcase-cards" data-motion="gsap" data-service={service.id}>
-            {service.id === 'websites' ? items.map((item, i) => {
-              const content = item.source === 'concept'
-                ? <><ProjectPoster project={item.project} lang={lang}/><span><b>{item.project.name[lang]}</b>{projectDemosEnabled && item.project.status === 'live' && <em><Play size={11}/>{t('portfolio.showcase.live')}</em>}</span></>
-                : <><img src={item.project.cover} alt="" width={1600} height={1000} loading="lazy"/><span><b>{lang === 'en' ? (item.project.titleEn || item.project.title) : item.project.title}</b>{item.source === 'sample' && <em>{t('portfolio.showcase.demo')}</em>}</span></>;
-              const className = 'pf-showcase-card pf-showcase-project c' + i;
-              return projectDemosEnabled
-                ? <Link key={item.key} href={href(item.href)} className={className}>{content}</Link>
-                : <div key={item.key} className={className}>{content}</div>;
-            })
+            {examples && <div className="pf-website-caption-list"><small>{t('portfolio.pages.visualExamplesLabel')}</small>{service.id === 'mobile-apps' && <div className="pf-mobile-example-switcher" role="group" aria-label={t('portfolio.pages.visualExamplesLabel')}>{mobileAppExamples.map((item, index) => <button key={item.id} type="button" aria-label={item.name[lang]} aria-pressed={mobilePreviewStart === index} onClick={() => setMobilePreviewStart(index)}>{String(index + 1).padStart(2, '0')}</button>)}</div>}</div>}
+            {visibleExamples ? visibleExamples.map((item, i) =>
+              <div key={item.id} className={'pf-showcase-card pf-website-example ' + (service.id === 'mobile-apps' ? 'pf-mobile-example ' : '') + 'c' + i}>
+                <div className="pf-website-example-image" style={{'--website-example-bg': item.background, '--website-example-accent': item.colors[0]} as CSSProperties}>
+                  <span className="pf-website-example-number" aria-hidden="true">{String(service.id === 'mobile-apps' ? (mobilePreviewStart + i) % mobileAppExamples.length + 1 : i + 1).padStart(2, '0')}</span>
+                  <div className="pf-website-example-frame">
+                    <div className="pf-website-example-bar"><span className="pf-website-example-dots" aria-hidden="true"><i/><i/><i/></span><b>{item.name[lang]}</b></div>
+                    <img src={item.image} alt={item.name[lang]} loading="lazy" decoding="async"/>
+                  </div>
+                </div>
+              </div>)
               : [0, 1, 2].map(index => <div key={index} className={'pf-showcase-card c' + index}><ServiceMockup service={service.id} index={index} lang={lang}/></div>)}
           </div>
         </div>
       </div>
     </div>
   </section>;
-}
+};
