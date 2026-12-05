@@ -14,7 +14,7 @@ for(const lang of ['ar','en']){
  assert.ok(footer.includes(lang==='ar'?'نطوّر أفكارك إلى حلول رقمية':'We turn your ideas into digital solutions'));
  assert.ok(html.includes('aria-controls="contact-options" aria-expanded="false"'),'Contact trigger initially closed');
  assert.ok(html.includes(lang==='ar'?'aria-label="وسائل التواصل"':'aria-label="Contact channels"'),'Icon-only accessible label');
- assert.ok(html.includes('اسألني')||html.includes('Ask me'),'Robot caption');
+ assert.ok(html.includes(lang==='ar'?'كيف أساعدك؟':'How can I help?'),'Robot caption');
  assert.ok(!html.includes('class="assistant-hide"'),'No external dismiss button');
  for(const match of footer.matchAll(/href="(\/[^"#]*)"/g))links.add(match[1].replaceAll('&amp;','&'));
 }
