@@ -37,7 +37,7 @@ function hooks(){
 }
 test('contact configuration hides absent data and creates correct, safe protocol links',()=>{
  assert.equal(contactConfig.contactLinks().length,3);
- const actual=contactConfig.contactLinks();assert.equal(actual.find(link=>link.id==='phone').href,'tel:+966571882335');assert.equal(actual.find(link=>link.id==='phone').value,'0571882335');assert.equal(actual.find(link=>link.id==='email').href,'mailto:gharamf787@gmail.com');assert.equal(actual.find(link=>link.id==='whatsapp').href,'https://wa.me/966571882335');
+ const actual=contactConfig.contactLinks();assert.equal(actual.find(link=>link.id==='phone').href,'tel:+966578450649');assert.equal(actual.find(link=>link.id==='phone').value,'+966 57 845 0649');assert.equal(actual.find(link=>link.id==='email').href,'mailto:digitaledge.sa2026@gmail.com');assert.equal(actual.find(link=>link.id==='whatsapp').href,'https://wa.me/966578450649');
  assert.equal(contactConfig.contactLinks({email:'',phone:'',whatsapp:'',social:{instagram:'',tiktok:'',snapchat:'',x:'',linkedin:'',facebook:''}}).length,0);
  const data={email:'qa@example.test',phone:'+1 (202) 555-0123',whatsapp:'+1 (202) 555-0123',address:{ar:'',en:'',mapUrl:''},social:{instagram:'https://www.instagram.com/example',tiktok:'https://www.tiktok.com/@example',snapchat:'https://www.snapchat.com/add/example',x:'https://x.com/example',linkedin:'https://www.linkedin.com/company/example',facebook:'https://www.facebook.com/example'}};
  const links=contactConfig.contactLinks(data);assert.equal(links.length,9);
@@ -86,7 +86,7 @@ test('robot viewport retains every visible source pixel and preserves proportion
  const {data,info}=await sharp('public'+brand.robot).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  assert.equal(svg.props.children.props.width,info.width);assert.equal(svg.props.children.props.height,info.height);
  for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*4+3]>0)assert.ok(x>=left&&x<left+width&&y>=top&&y<top+height,'Nontransparent pixels stay inside viewport');
- const css=fs.readFileSync('shared/site/ContactFooter.css','utf8');assert.ok(css.includes('width:140px'));assert.ok(css.includes('105px'));assert.ok(css.includes('aspect-ratio:'+width+'/'+height));
+ const css=fs.readFileSync('shared/site/ContactFooter.css','utf8');assert.ok(css.includes('width:96px'));assert.ok(css.includes('width:min(72px,28vw)'));assert.ok(css.includes('aspect-ratio:'+width+'/'+height));
 });
 test('unverified or missing company registration QR remains hidden',()=>{
  assert.equal(contactConfig.contact.registration,'');assert.equal(contactConfig.contact.vat,'');assert.equal(contactConfig.registrationQr(),'');

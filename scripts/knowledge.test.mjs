@@ -42,7 +42,7 @@ test('unknown questions are never answered with invented content', () => {
     const reply = ask(base.assistant, question, lang);
     assert.equal(reply.kind, 'unknown', question + ' → ' + reply.entryId);
     assert.equal(reply.answer, base.kb.settings.messages.unknown[lang === 'ar' && /[a-z]/i.test(question) ? 'en' : reply.lang]);
-    assert.ok(reply.whatsapp.startsWith('https://wa.me/966571882335?text='));
+    assert.ok(reply.whatsapp.startsWith('https://wa.me/966578450649?text='));
   }
 });
 
@@ -56,13 +56,13 @@ test('answers never mention prices, durations or guarantees that are not in the 
 test('the WhatsApp link uses the configured number and safely encodes the question', () => {
   const {whatsappLink, whatsappDisplay} = base.modules.build;
   const question = 'سؤال فيه & و # و ? و "اقتباس"\nسطر جديد';
-  const link = new URL(whatsappLink('https://wa.me/966571882335', question));
+  const link = new URL(whatsappLink('https://wa.me/966578450649', question));
   assert.equal(link.hostname, 'wa.me');
-  assert.equal(link.pathname, '/966571882335');
+  assert.equal(link.pathname, '/966578450649');
   assert.equal(link.searchParams.get('text'), question);
-  assert.equal(whatsappLink('https://evil.example/966571882335', 'x'), '');
+  assert.equal(whatsappLink('https://evil.example/966578450649', 'x'), '');
   assert.equal(whatsappLink('https://wa.me/12', 'x'), '');
-  assert.equal(whatsappDisplay('https://wa.me/966571882335'), '+966571882335');
+  assert.equal(whatsappDisplay('https://wa.me/966578450649'), '+966578450649');
   const reply = ask(base.assistant, 'هل لديكم فرع في القاهرة؟');
   assert.ok(new URL(reply.whatsapp).searchParams.get('text').includes('هل لديكم فرع في القاهرة؟'));
 });

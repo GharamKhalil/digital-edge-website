@@ -31,7 +31,7 @@ export default function Footer(){
       <div className="digital-footer-company"><h2>{pick('الشركة','Company')}</h2><nav aria-label={t('site.footer.exploreSite')}>
         {footerContent.explore.map(item=><Link key={item.url} href={href(item.url)}>{pick(item.ar,item.en)}</Link>)}
         <Link href={href(contactNavigation.url)}>{pick(contactNavigation.ar,contactNavigation.en)}</Link>
-        {parentUrl&&<a href={parentUrl} target="_blank" rel="noopener noreferrer">{company.name} <ExternalLink size={13} aria-hidden="true"/></a>}
+        {parentUrl&&<a href={parentUrl} target="_blank" rel="noopener noreferrer">{t('site.footer.parentCompany')} <ExternalLink size={13} aria-hidden="true"/></a>}
       </nav></div>
       <div className="digital-footer-contact"><h2>{t('common.contactUs')}</h2><div className="footer-channels">
         {channels.map(link=><a key={link.id} href={link.href} target={link.external?'_blank':undefined} rel={link.external?'noopener noreferrer':undefined}><ContactIcon name={link.id}/><bdi>{link.id==='whatsapp'?pick('راسلنا على واتساب','Message us on WhatsApp'):link.value}</bdi></a>)}

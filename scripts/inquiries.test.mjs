@@ -16,7 +16,7 @@ const templates = load('lib/email/templates.ts');
 const send = load('lib/email/send.ts');
 const inquiryEmail = load('lib/inquiry-email.ts', {'../shared/site/messages': messagesModule});
 const rateLimit = load('lib/rate-limit.ts');
-const CONFIG = {ok: true, config: {provider: 'resend', apiKey: 're_test_key_123456', from: 'Digital Edge <noreply@example.test>', to: ['gharamf787@gmail.com']}};
+const CONFIG = {ok: true, config: {provider: 'resend', apiKey: 're_test_key_123456', from: 'Digital Edge <noreply@example.test>', to: ['digitaledge.sa2026@gmail.com']}};
 
 function route({rows = [], recent = [], insert = async () => {}, update = async () => {}, bucket, config = CONFIG, provider} = {}) {
   const exports = {};
@@ -76,7 +76,7 @@ test('a project request is saved, then emailed with every answer, and only then 
   assert.equal(email.url, 'https://api.resend.com/emails');
   assert.equal(email.init.headers.Authorization, 'Bearer re_test_key_123456');
   assert.equal(email.init.headers['Idempotency-Key'], 'inquiry/' + ID);
-  assert.deepEqual(email.body.to, ['gharamf787@gmail.com']);
+  assert.deepEqual(email.body.to, ['digitaledge.sa2026@gmail.com']);
   assert.deepEqual(email.body.reply_to, ['sara@example.test']);
   assert.equal(email.body.subject, 'New Project Request - Manufacturing Edge (سارة <QA>)');
   for (const expected of ['مصنع الاختبار', '0501234567', 'إنشاء وتطوير المتاجر الإلكترونية', 'E-commerce Development', 'تطوير مشروع قائم', 'العملاء', 'دفع إلكتروني', 'تقارير', 'أحتاج تقديرًا', 'خلال 3 أشهر', 'Asia/Riyadh', ID])

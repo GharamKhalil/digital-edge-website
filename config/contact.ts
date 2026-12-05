@@ -1,11 +1,13 @@
 // المصدر الوحيد لبيانات التواصل. اترك القيمة فارغة لإخفاء الوسيلة في اللوحة والفوتر.
 // استخدم هاتفًا دوليًا مثل +رمز_الدولة...، وواتساب رقمًا دوليًا فقط أو رابط https://wa.me/...
 // حسابات التواصل: الصق رابط الحساب الرسمي الكامل بـ https، لا رابط الصفحة الرئيسية للمنصة.
+const companyPhone = '+966 57 845 0649';
+const companyPhoneDigits = companyPhone.replace(/\D/g, '');
 export const contact = {
-  email: 'gharamf787@gmail.com',
-  phone: '0571882335', // الرقم الذي يراه الزائر؛ رابط الاتصال الدولي منفصل أدناه.
-  phoneHref: 'tel:+966571882335',
-  whatsapp: 'https://wa.me/966571882335',
+  email: 'digitaledge.sa2026@gmail.com',
+  phone: companyPhone, // يُشتق منه رابطا الاتصال وواتساب أدناه.
+  phoneHref: 'tel:+' + companyPhoneDigits,
+  whatsapp: 'https://wa.me/' + companyPhoneDigits,
   registration: '', // السجل التجاري الموثق فقط؛ الفراغ يخفي الحقل.
   vat: '', // الرقم الضريبي الموثق فقط؛ لا تستخدم رقمًا تجريبيًا.
   qrAsset: '', // مسار أصل فعلي داخل public، مثال الصيغة /assets/اسم-الملف.

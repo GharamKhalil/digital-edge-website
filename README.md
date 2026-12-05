@@ -31,7 +31,7 @@ Names only are listed in [.env.example](.env.example). Email setup step by step:
 | `EMAIL_PROVIDER` | `resend` in production, `log` for local development only |
 | `EMAIL_API_KEY` | Resend API key (`re_...`) — **secret**, server only |
 | `EMAIL_FROM` | Sender, e.g. `Digital Edge <noreply@your-domain.com>` |
-| `EMAIL_TO` | Recipient(s); defaults to the company email in `config/contact.ts` (`gharamf787@gmail.com`) |
+| `EMAIL_TO` | Recipient(s); defaults to the company email in `config/contact.ts` (`digitaledge.sa2026@gmail.com`) |
 | `CHAT_EMAIL_POLICY` | `important` (default), `all` or `off` — when assistant messages are emailed |
 | `SITE_URL`, `ALLOW_OWNER_BOOTSTRAP`, `TRUST_IDENTITY_HEADERS`, `ADMIN_FRAME_ANCESTORS` | Existing hosting/admin settings (see `docs/DEPLOYMENT-GUIDE-AR.md`) |
 

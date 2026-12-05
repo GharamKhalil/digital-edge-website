@@ -1,5 +1,6 @@
 import {expect, test} from '@playwright/test';
 import {contactLinks} from '../../config/contact';
+import {company} from '../../config/company';
 import {SERVICE_IDS} from '../../content/catalog/services';
 
 for (const lang of ['ar', 'en'] as const) {
@@ -11,6 +12,18 @@ for (const lang of ['ar', 'en'] as const) {
       const footer = page.locator('#site-footer');
       await expect(footer).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      await expect(footer.locator('a[href="tel:+966578450649"]')).toContainText('+966 57 845 0649');
+      await expect(footer.locator('a[href="mailto:digitaledge.sa2026@gmail.com"]')).toContainText('digitaledge.sa2026@gmail.com');
+      await expect(footer.locator('a[href="https://wa.me/966578450649"]')).toBeVisible();
+      const robotWidth = await page.locator('.assistant-launcher').evaluate(element => element.getBoundingClientRect().width);
+      expect(robotWidth).toBe(width === 390 ? 72 : 96);
+      expect(robotWidth).toBeGreaterThanOrEqual(44);
+
+      const parentCompany = footer.locator(`a[href="${company.parentUrl}"]`);
+      await expect(parentCompany).toBeVisible();
+      await expect(parentCompany).toContainText(lang === 'ar' ? 'الشركة الأم: مانيوفاكتشرنج إيدج' : 'Parent company: Manufacturing Edge');
+      await expect(parentCompany).toHaveAttribute('target', '_blank');
+      await expect(parentCompany).toHaveAttribute('rel', /noopener/);
 
       const serviceLinks = footer.locator('a[href^="/services/"]');
       await expect(serviceLinks).toHaveCount(SERVICE_IDS.length);

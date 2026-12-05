@@ -66,7 +66,7 @@ assert.ok(kb.ok, 'knowledge base loads');
 const contract = loadModule('features/assistant/contract.ts');
 const templates = loadModule('lib/email/templates.ts');
 const send = loadModule('lib/email/send.ts');
-const CONFIG = {ok: true, config: {provider: 'resend', apiKey: 're_test_key_123456', from: 'Digital Edge <noreply@example.test>', to: ['gharamf787@gmail.com']}};
+const CONFIG = {ok: true, config: {provider: 'resend', apiKey: 're_test_key_123456', from: 'Digital Edge <noreply@example.test>', to: ['digitaledge.sa2026@gmail.com']}};
 
 function chatRoute({policy = 'important', config = CONFIG, provider} = {}) {
   const emails = [];
@@ -120,12 +120,12 @@ test('an unknown question gets the honest fallback, a WhatsApp link with the que
   assert.ok(reply.answer.includes('أرسلتُ سؤالك إلى الفريق'));
   assert.equal(reply.notified, true);
   const link = new URL(reply.whatsapp);
-  assert.equal(link.origin + link.pathname, 'https://wa.me/966571882335');
+  assert.equal(link.origin + link.pathname, 'https://wa.me/966578450649');
   assert.ok(link.searchParams.get('text').includes('هل تبيعون سيارات مستعملة؟'));
   assert.equal(handler.emails.length, 1);
   assert.match(handler.emails[0].subject, /^Unanswered Chatbot Question - Manufacturing Edge/);
   assert.ok(handler.emails[0].text.includes('هل تبيعون سيارات مستعملة؟'));
-  assert.deepEqual(handler.emails[0].to, ['gharamf787@gmail.com']);
+  assert.deepEqual(handler.emails[0].to, ['digitaledge.sa2026@gmail.com']);
 });
 
 test('the fallback never claims the team was notified when email is unavailable', async () => {

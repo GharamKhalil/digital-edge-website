@@ -35,7 +35,7 @@ test('featured work links every illustrative example to its description and What
           await expect(swatches.nth(0)).toHaveAttribute('aria-label',branding.background);
           await expect(swatches.nth(1)).toHaveAttribute('aria-label',branding.accent);
         }
-        await expect(card.locator('.featured-contact')).toHaveAttribute('href','https://wa.me/966571882335');
+        await expect(card.locator('.featured-contact')).toHaveAttribute('href','https://wa.me/966578450649');
         await expect(card.locator('.featured-contact')).toBeVisible();
         await expect(link).toBeVisible();
       }

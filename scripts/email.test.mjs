@@ -18,21 +18,21 @@ test('customer text cannot inject HTML, hidden direction marks or extra headers'
 
 test('email configuration requires real Resend settings in production and allows log only in development', () => {
   const {readEmailConfig} = send;
-  assert.equal(readEmailConfig({}, false, 'gharamf787@gmail.com').reason, 'not_configured');
-  assert.equal(readEmailConfig({EMAIL_PROVIDER: 'log'}, false, 'gharamf787@gmail.com').reason, 'invalid_config');
-  const local = readEmailConfig({EMAIL_PROVIDER: 'log'}, true, 'gharamf787@gmail.com');
+  assert.equal(readEmailConfig({}, false, 'digitaledge.sa2026@gmail.com').reason, 'not_configured');
+  assert.equal(readEmailConfig({EMAIL_PROVIDER: 'log'}, false, 'digitaledge.sa2026@gmail.com').reason, 'invalid_config');
+  const local = readEmailConfig({EMAIL_PROVIDER: 'log'}, true, 'digitaledge.sa2026@gmail.com');
   assert.equal(local.ok, true);
-  assert.deepEqual(local.config.to, ['gharamf787@gmail.com']);
-  assert.equal(readEmailConfig({EMAIL_PROVIDER: 'resend', EMAIL_FROM: 'Digital Edge <noreply@example.test>'}, false, 'gharamf787@gmail.com').reason, 'not_configured');
-  assert.equal(readEmailConfig({EMAIL_API_KEY: 'not-a-key', EMAIL_FROM: 'Digital Edge <noreply@example.test>'}, false, 'gharamf787@gmail.com').reason, 'invalid_config');
-  assert.equal(readEmailConfig({EMAIL_API_KEY: 're_test_key_123456', EMAIL_FROM: 'Digital Edge <noreply@example.test>\r\nBcc: x@y.z'}, false, 'gharamf787@gmail.com').reason, 'invalid_config');
+  assert.deepEqual(local.config.to, ['digitaledge.sa2026@gmail.com']);
+  assert.equal(readEmailConfig({EMAIL_PROVIDER: 'resend', EMAIL_FROM: 'Digital Edge <noreply@example.test>'}, false, 'digitaledge.sa2026@gmail.com').reason, 'not_configured');
+  assert.equal(readEmailConfig({EMAIL_API_KEY: 'not-a-key', EMAIL_FROM: 'Digital Edge <noreply@example.test>'}, false, 'digitaledge.sa2026@gmail.com').reason, 'invalid_config');
+  assert.equal(readEmailConfig({EMAIL_API_KEY: 're_test_key_123456', EMAIL_FROM: 'Digital Edge <noreply@example.test>\r\nBcc: x@y.z'}, false, 'digitaledge.sa2026@gmail.com').reason, 'invalid_config');
   assert.equal(readEmailConfig({EMAIL_API_KEY: 're_test_key_123456', EMAIL_FROM: 'Digital Edge <noreply@example.test>', EMAIL_TO: 'not-an-email'}, false, 'x@example.test').reason, 'invalid_config');
-  const ready = readEmailConfig({EMAIL_API_KEY: 're_test_key_123456', EMAIL_FROM: 'Digital Edge <onboarding@resend.dev>'}, false, 'gharamf787@gmail.com');
-  assert.deepEqual(ready, {ok: true, config: {provider: 'resend', apiKey: 're_test_key_123456', from: 'Digital Edge <onboarding@resend.dev>', to: ['gharamf787@gmail.com']}});
+  const ready = readEmailConfig({EMAIL_API_KEY: 're_test_key_123456', EMAIL_FROM: 'Digital Edge <onboarding@resend.dev>'}, false, 'digitaledge.sa2026@gmail.com');
+  assert.deepEqual(ready, {ok: true, config: {provider: 'resend', apiKey: 're_test_key_123456', from: 'Digital Edge <onboarding@resend.dev>', to: ['digitaledge.sa2026@gmail.com']}});
   assert.deepEqual(readEmailConfig({EMAIL_API_KEY: 're_test_key_123456', EMAIL_FROM: 'noreply@example.test', EMAIL_TO: 'a@example.test, b@example.test'}, false, 'x@example.test').config.to, ['a@example.test', 'b@example.test']);
 });
 
-const CONFIG = {provider: 'resend', apiKey: 're_test_key_123456', from: 'Digital Edge <noreply@example.test>', to: ['gharamf787@gmail.com']};
+const CONFIG = {provider: 'resend', apiKey: 're_test_key_123456', from: 'Digital Edge <noreply@example.test>', to: ['digitaledge.sa2026@gmail.com']};
 const MESSAGE = {subject: 'Subject', html: '<p>x</p>', text: 'x', replyTo: 'client@example.test', idempotencyKey: 'inquiry/1'};
 
 test('sendEmail reports success only when Resend returns an id, and classifies failures', async () => {

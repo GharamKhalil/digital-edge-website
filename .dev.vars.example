@@ -9,7 +9,7 @@ ALLOW_OWNER_BOOTSTRAP=false
 # للتجربة المحلية دون إرسال حقيقي: الرسالة كاملة تُطبع في طرفية الخادم، ويوضح النموذج أنها لم تُرسل.
 # Local testing without sending: the full email is printed in the server terminal.
 EMAIL_PROVIDER=log
-EMAIL_TO=gharamf787@gmail.com
+# EMAIL_TO=
 
 # لإرسال حقيقي محليًا عبر Resend: احذفي السطر EMAIL_PROVIDER=log أعلاه وفعّلي الأسطر التالية بقيمك.
 # For real delivery via Resend, remove EMAIL_PROVIDER=log above and fill these in:

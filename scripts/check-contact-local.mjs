@@ -7,7 +7,7 @@ for(const lang of ['ar','en']){
  const response=await fetch(origin+'/?lang='+lang);assert.equal(response.status,200);const html=await response.text();
  const footer=html.match(/<footer class="digital-footer"[\s\S]*?<\/footer>/)?.[0];assert.ok(footer);
  assert.ok(footer.includes('digital-edge-logo-horizontal-web.webp'));assert.ok(!footer.includes('footer-registration'),'No unconfigured legal/QR card');
- for(const value of ['tel:+966571882335','mailto:gharamf787@gmail.com','https://wa.me/966571882335','0571882335'])assert.ok(footer.includes(value),value);
+ for(const value of ['tel:+966578450649','mailto:digitaledge.sa2026@gmail.com','https://wa.me/966578450649','+966 57 845 0649'])assert.ok(footer.includes(value),value);
  assert.ok(!footer.includes('footer-socials'),'Unconfigured social accounts stay hidden');
  assert.equal((footer.match(/<h2>/g)||[]).length,3,'Identity plus three titled columns');
  assert.equal((footer.match(/href="\/services\//g)||[]).length,5,'Five actual featured service pages');

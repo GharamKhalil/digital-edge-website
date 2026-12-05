@@ -205,7 +205,7 @@ test('the assistant answers from the knowledge base, shows typing, and offers Wh
   const whatsapp = unknown.locator('a.assistant-whatsapp');
   await expect(whatsapp).toHaveText(/تواصل معنا عبر واتساب/);
   const href = new URL(await whatsapp.getAttribute('href') ?? '');
-  expect(href.origin + href.pathname).toBe('https://wa.me/966571882335');
+  expect(href.origin + href.pathname).toBe('https://wa.me/966578450649');
   expect(href.searchParams.get('text')).toContain('هل تبيعون سيارات مستعملة؟');
   await unknown.getByRole('button', {name: 'أرسل سؤالي للفريق'}).click();
   await expect(dialog.locator('.team-message-form textarea')).toHaveValue('هل تبيعون سيارات مستعملة؟');
