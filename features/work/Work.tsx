@@ -7,6 +7,7 @@ import { projectDemosEnabled } from '../../config/demo-access';
 import { normalizeServiceId } from '../../content/catalog/services';
 import { sampleProjects } from '../../content/projects';
 import { projectsForService } from '../../content/portfolio/projects';
+import { socialMediaExamples } from '../../content/portfolio/social-media-examples';
 import { services } from '../../content/services';
 import { filterProjects, sortProjects, visibleWorkProjects } from '../../lib/project-display';
 import type { Project } from '../../lib/types';
@@ -34,6 +35,7 @@ export function Work({ projects }: {
     .map(project => ({ ...project, category: normalizeServiceId(project.category) ?? project.category }));
   const matchingProjects = sortProjects(filterProjects(publishedProjects, category, search), sort);
   const categories = services.filter(service =>
+    (service.slug === 'social-media' && socialMediaExamples.length > 0) ||
     projectsForService(service.slug).length > 0 ||
     portfolioExamplesForService(service.slug).length > 0 ||
     publishedProjects.some(project => project.category === service.slug)

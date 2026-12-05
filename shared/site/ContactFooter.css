@@ -48,3 +48,36 @@
   white-space: nowrap;
   text-align: center;
 }
+
+/* Footer: compact navigation columns with the official mark and contact links. */
+.digital-footer{background:#031924;padding:64px 0 0;color:#fff}
+.digital-footer-grid{grid-template-columns:1.35fr 1.1fr 1fr 1.2fr;gap:clamp(24px,4vw,64px);padding-bottom:58px}
+.digital-footer h2{font-size:15px;margin:0 0 18px}
+.digital-footer h2:after{display:none}
+.digital-footer-logo{width:min(100%,220px);padding:0;background:none;border-radius:0}
+.digital-footer-logo img{display:block;filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+.digital-footer-identity p{max-width:300px;margin:16px 0 0;line-height:1.9}
+.digital-footer nav{gap:2px}
+.digital-footer nav a{width:fit-content;min-height:34px;gap:5px;transition:color .2s ease; text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+.digital-footer nav a:hover,.digital-footer nav a:focus-visible{text-decoration-color:currentColor}
+.footer-socials{gap:7px;margin-top:20px}
+.footer-socials>a{border-radius:50%;background:transparent;transition:color .2s ease,border-color .2s ease,background-color .2s ease}
+.footer-socials>a:hover,.footer-socials>a:focus-visible{color:#fff;border-color:#f96201;background:#f96201}
+.footer-channels{gap:4px}
+.footer-channels>a,.footer-address{align-items:center;min-height:40px;gap:10px}
+.footer-channels>a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer-channels svg,.footer-channels .contact-brand-icon{width:16px;height:16px;margin:0;color:#f96201}
+.footer-registration{display:grid;gap:5px;border:0;border-top:1px solid #ffffff30;border-radius:0;padding:16px 0 0;background:transparent}
+.digital-footer-bottom{padding:18px 0 24px}
+.digital-footer-bottom nav{gap:18px}
+.footer-top-button{margin-inline-start:auto}
+@media(max-width:900px){.digital-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}}
+@media(max-width:600px){
+  .digital-footer{padding-top:40px}
+  .digital-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;padding-bottom:36px}
+  .digital-footer-identity,.digital-footer-contact{grid-column:1/-1}
+  .digital-footer nav a{min-height:40px}
+  .digital-footer-bottom{align-items:flex-start}
+  .footer-top-button{margin-inline-start:0}
+}
+@media(prefers-reduced-motion:reduce){.digital-footer nav a,.footer-socials>a{transition:none}}

@@ -27,7 +27,7 @@ test('gallery changes on hover, keeps three visuals, and supports selection on m
     await rows.nth(index).hover();
     await expect(rows.nth(index)).toHaveAttribute('aria-pressed','true');
     await expect(stage.locator(':scope > .pf-showcase-card')).toHaveCount(3);
-    if(index===1||index===2||index===3||index===4||index===5)await expect(stage.locator('.pf-website-example-frame img')).toHaveCount(3);
+    if(index===1||index===2||index===3||index===4||index===5||index===6)await expect(stage.locator('.pf-website-example-frame img')).toHaveCount(3);
     else await expect(stage.locator('.service-mockup')).toHaveCount(3);
     expect(Math.abs(await stage.evaluate(el=>el.getBoundingClientRect().height)-height)).toBeLessThanOrEqual(1);
   }

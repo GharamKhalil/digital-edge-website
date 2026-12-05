@@ -15,6 +15,7 @@ import { storeExamples } from '../../content/portfolio/store-examples';
 import { systemExamples } from '../../content/portfolio/system-examples';
 import { automationExamples } from '../../content/portfolio/automation-examples';
 import { brandingExamples } from '../../content/portfolio/branding-examples';
+import { socialMediaExamples } from '../../content/portfolio/social-media-examples';
 import { mobileAppExamples } from '../../content/portfolio/mobile-app-examples';
 import type {Project} from '../../lib/types';
 import {RelatedManagedProjects} from './RelatedManagedProjects';
@@ -22,6 +23,7 @@ import type { PortfolioProject, ProjectStatus } from '../../content/portfolio/ty
 import { ProjectPoster } from './ProjectPoster';
 import { Breadcrumbs } from '../../shared/components/Breadcrumbs';
 import { BrandingGallery } from './BrandingGallery';
+import { SocialMediaGallery } from './SocialMediaGallery';
 
 // تسميات الحالة ونوع المشروع في locales تحت portfolio.status وportfolio.projectType.
 
@@ -58,12 +60,12 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
           <p className="pf-tagline">{s.tagline[lang]}</p>
           <p className="lead">{s.intro[lang]}</p>
           <div className="pf-actions">
-            {(s.id === 'design' || (examples ? examples.length > 0 : stack.length > 0)) && <a className="btn" href="#projects">{t('portfolio.pages.exploreWork')}</a>}
+            {(s.id === 'design' || s.id === 'social-media' || (examples ? examples.length > 0 : stack.length > 0)) && <a className="btn" href="#projects">{t('portfolio.pages.exploreWork')}</a>}
             <Link className="btn secondary" href={href('/project-builder?service=' + slug)}>{t('portfolio.pages.requestService')}</Link>
           </div>
         </div>
         <div className="pf-svc-stack" aria-hidden="true">
-          {s.id === 'design' ? brandingExamples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + i}><div className="pf-website-hero-image" style={{background: example.background}}><img src={example.image} alt="" loading="lazy" decoding="async" /></div></div>) : examples ? examples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + (s.id === 'websites' ? 2 - i : i)}><div className={'pf-website-hero-image' + (s.id === 'websites' && example.id === 'jamalak-factory' ? ' pf-hero-jamalak' : '')} style={{background: example.background}}><img src={example.image} alt="" loading="lazy" /></div></div>) : stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
+          {s.id === 'design' || s.id === 'social-media' ? (s.id === 'design' ? brandingExamples : socialMediaExamples).slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + i}><div className="pf-website-hero-image" style={{background: example.background}}><img src={example.image} alt="" loading="lazy" decoding="async" /></div></div>) : examples ? examples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + (s.id === 'websites' ? 2 - i : i)}><div className={'pf-website-hero-image' + (s.id === 'websites' && example.id === 'jamalak-factory' ? ' pf-hero-jamalak' : '')} style={{background: example.background}}><img src={example.image} alt="" loading="lazy" /></div></div>) : stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
         </div>
       </div>
     </section>
@@ -125,7 +127,11 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
       </div>
     </section>
 
-    {s.id !== 'design' && !examples && projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
+    {s.id === 'social-media' && <section id="projects" className="container section">
+      <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t('portfolio.pages.appliedProjects')}</h2><p>{t('portfolio.pages.visualExamplesNote')}</p></div></div>
+      <SocialMediaGallery examples={socialMediaExamples} />
+    </section>}
+    {s.id !== 'design' && s.id !== 'social-media' && !examples && projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
     {s.id === 'design' ? <section id="projects" className="container section">
       <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t('portfolio.pages.appliedProjects')}</h2>
         <p>{t('portfolio.pages.visualExamplesNote')}</p></div></div>
@@ -151,7 +157,7 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
           </div>
         </article>)}
       </div>
-    </section> : projects.length > 0 && <section id="projects" className="container section">
+    </section> : projects.length > 0 && <section id={s.id === 'social-media' ? undefined : 'projects'} className="container section">
       <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t(projectDemosEnabled ? 'portfolio.pages.tryBeforeAsk' : 'portfolio.pages.appliedProjects')}</h2>
         <p>{t('portfolio.pages.conceptsBuiltTeamSample')}</p></div></div>
       <div className="pf-project-rows">
@@ -276,6 +282,10 @@ export function PortfolioIndex({
       )
     );
 
+    const socialExamples = s.id === 'social-media' ? socialMediaExamples.filter(project =>
+      matches(project.name.ar, project.name.en, project.description.ar, project.description.en)
+    ) : [];
+
     const list = source.length > 0
       ? []
       : projectsForService(s.id).filter(p =>
@@ -292,6 +302,7 @@ export function PortfolioIndex({
 
     return {
       service: s,
+      socialExamples: sort === 'latest' ? [...socialExamples].reverse() : socialExamples,
       examples: sort === 'latest'
         ? [...examples].reverse()
         : examples,
@@ -303,7 +314,7 @@ export function PortfolioIndex({
 
   const total = results.reduce(
     (sum, group) =>
-      sum + group.examples.length + group.list.length,
+      sum + group.examples.length + group.socialExamples.length + group.list.length,
     0
   );
 
@@ -336,15 +347,17 @@ export function PortfolioIndex({
       </p>
 
       {/* المشاريع الجديدة */}
-      {results.map(({ service: s, examples, list }) => {
-        if (!examples.length && !list.length) {
+      {results.map(({ service: s, examples, socialExamples, list }) => {
+        if (!examples.length && !socialExamples.length && !list.length) {
           return null;
         }
 
         return (
           <div key={s.slug} className="pf-index-group">
 
-            <div className="pf-project-rows pf-website-project-rows">
+            {socialExamples.length > 0 && <SocialMediaGallery examples={socialExamples} />}
+
+            {(examples.length > 0 || list.length > 0) && <div className="pf-project-rows pf-website-project-rows">
 
               {examples.map((project, i) => (
                 <article
@@ -491,7 +504,7 @@ export function PortfolioIndex({
                 </article>
               ))}
 
-            </div>
+            </div>}
           </div>
         );
       })}
