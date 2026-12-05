@@ -3,6 +3,7 @@
 // a browser frame for sites/stores, a phone for apps, a dashboard for systems, a chat for AI.
 import type { PortfolioProject } from '../../content/portfolio/types';
 import type { CSSProperties } from 'react';
+import {ProjectFrame} from './ProjectFrame';
 
 export function ProjectPoster({ project: p, lang, large = false }: { project: PortfolioProject; lang: 'ar' | 'en'; large?: boolean }) {
   const [c0, c1, c2 = c1, c3 = c2] = p.identity.colors;
@@ -26,7 +27,7 @@ export function ProjectPoster({ project: p, lang, large = false }: { project: Po
   return <div className={'project-poster ' + (large ? 'large ' : '') + 'type-' + p.type} style={style} aria-hidden="true">
     <div className="pp-glow" />
     {isPhone ? <div className="pp-phone"><div className="pp-notch" />{ui}<div className="pp-tabbar">{[0, 1, 2, 3].map(i => <i key={i} />)}</div></div>
-      : <div className="pp-browser"><div className="pp-dots"><i /><i /><i /></div>{ui}</div>}
+      : <ProjectFrame name={p.name[lang]} className="pp-browser">{ui}</ProjectFrame>}
     <span className="pp-number">{String(p.number).padStart(2, '0')}</span>
   </div>;
 }

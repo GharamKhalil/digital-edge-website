@@ -1,0 +1,13 @@
+.project-frame{display:block;min-width:0;width:100%;overflow:hidden;border-radius:9px;background:#fff;box-shadow:0 8px 18px rgba(10,24,36,.22)}
+.project-frame-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px;padding:0 10px;background:#fff;color:#213548;font-size:11px;line-height:1}
+.project-frame-dots{display:flex;gap:4px;flex:none}.project-frame-dots i{display:block;width:6px;height:6px;border-radius:50%}.project-frame-dots i:nth-child(1){background:#FF6059}.project-frame-dots i:nth-child(2){background:#FFBD2E}.project-frame-dots i:nth-child(3){background:#28C840}
+.project-frame-title{display:flex;min-width:0;align-items:center;gap:6px}.project-frame-title b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-frame .project-frame-title img{display:block;width:auto;height:20px;max-width:48px;padding:0;object-fit:contain;transform:none}
+.project-frame>img{display:block;width:100%;height:auto;max-width:none;max-height:none;object-fit:fill}
+/* معاينة جمالك الطويلة تُقص من الأسفل لتتناسق مع بقية نماذج المواقع. */
+:root body .project-frame>img[src$="/assets/portfolio/websites/jamalak-factory.png"]{height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top}
+.project-frame-lightbox{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:54px 64px;border:0;background:transparent;color:#fff;overflow:auto}
+.project-frame-lightbox[open]{display:flex;align-items:safe center;justify-content:center}.project-frame-lightbox::backdrop{background:rgba(3,20,30,.94)}
+.project-frame-lightbox>.project-frame{width:min(1100px,100%);max-height:calc(100dvh - 108px);overflow:auto;flex:none}
+.project-frame-lightbox button{position:fixed;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#172c3a;cursor:pointer}.project-frame-lightbox button:focus-visible{outline:3px solid #f96201;outline-offset:3px}
+.project-frame-close{right:12px;top:10px}.project-frame-prev{left:10px;top:50%}.project-frame-next{right:10px;top:50%}.project-frame-count{position:fixed;bottom:14px;left:0;right:0;text-align:center;pointer-events:none}
+@media(max-width:600px){.project-frame-lightbox{padding:60px 48px}.project-frame-lightbox>.project-frame{max-height:calc(100dvh - 120px)}}

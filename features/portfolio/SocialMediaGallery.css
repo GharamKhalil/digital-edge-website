@@ -22,22 +22,20 @@
 
 .social-media-card-image {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  aspect-ratio: 16 / 10;
-  padding: clamp(10px, 1.5vw, 18px);
+  width: 100%;
+  padding: 0;
+  border: 0;
   border-top: 4px solid var(--social-accent);
   background: var(--social-background);
+  cursor: zoom-in;
 }
 
 .social-media-card-image img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   min-width: 0;
   min-height: 0;
-  object-fit: contain;
 }
 
 .social-media-card-copy { padding: 20px 24px 24px; }

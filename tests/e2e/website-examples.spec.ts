@@ -13,10 +13,12 @@ test('Jamalak fills the foreground of the website service hero',async({page})=>{
     await expect(cards.nth(0)).toHaveCSS('z-index','3');
     const image=cards.nth(0).locator('img');
     await expect(image).toHaveAttribute('src',websiteExamples[0].image);
-    await expect(image).toHaveCSS('object-fit','cover');
-    await expect(image).toHaveCSS('object-position','50% 0%');
+    await expect(image).toHaveCSS('height',/px/);
     const bounds=await image.boundingBox();
-    expect(bounds!.width).toBeGreaterThan(bounds!.height);
+    expect(bounds!.width).toBeGreaterThan(0);
+    await expect.poll(()=>image.evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+    const ratio=await image.evaluate((img:HTMLImageElement)=>[img.clientWidth/img.clientHeight,img.naturalWidth/img.naturalHeight]);
+    expect(Math.abs(ratio[0]-1.5)).toBeLessThan(.02);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     if(lang==='ar'&&(width===390||width===1440))await page.locator('.pf-svc-hero').screenshot({path:`reports/website-hero-foreground-${width}.png`,animations:'disabled'});
   }
@@ -36,19 +38,21 @@ test('the same three illustrative website examples appear in the service page an
     await expect(cards.locator('a')).toHaveCount(0);
     await expect(cards.locator('img')).toHaveCount(3);
     for(let i=0;i<3;i++){
-      await expect(cards.nth(i).locator('.pf-website-example-bar')).toContainText(websiteExamples[i].name[lang]);
+      await expect(cards.nth(i).locator('.project-frame-header')).toContainText(websiteExamples[i].name[lang]);
       await expect(cards.nth(i).locator('.pf-website-example-number')).toHaveText(String(i+1).padStart(2,'0'));
       await expect(cards.nth(i).locator('img')).toHaveAttribute('src',websiteExamples[i].image);
-      await expect(cards.nth(i).locator('img')).toHaveCSS('object-fit','cover');
-      await expect(cards.nth(i).locator('img')).toHaveCSS('object-position','50% 0%');
       await expect.poll(()=>cards.nth(i).locator('img').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+      const ratio=await cards.nth(i).locator('img').evaluate((img:HTMLImageElement)=>[img.clientWidth/img.clientHeight,img.naturalWidth/img.naturalHeight]);
+      expect(Math.abs(ratio[0]-(i===0?1.5:ratio[1]))).toBeLessThan(.02);
     }
     const liveBoxes=await cards.locator('.pf-website-example-image').evaluateAll(items=>items.map(item=>({width:item.getBoundingClientRect().width,height:item.getBoundingClientRect().height})));
     expect(Math.max(...liveBoxes.map(box=>box.width))-Math.min(...liveBoxes.map(box=>box.width))).toBeLessThanOrEqual(1);
-    expect(Math.max(...liveBoxes.map(box=>box.height))-Math.min(...liveBoxes.map(box=>box.height))).toBeLessThanOrEqual(1);
     const liveFrames=await cards.locator('.pf-website-example-frame').evaluateAll(items=>items.map(item=>({width:item.getBoundingClientRect().width,height:item.getBoundingClientRect().height})));
     expect(Math.max(...liveFrames.map(box=>box.width))-Math.min(...liveFrames.map(box=>box.width))).toBeLessThanOrEqual(1);
-    expect(Math.max(...liveFrames.map(box=>box.height))-Math.min(...liveFrames.map(box=>box.height))).toBeLessThanOrEqual(1);
+    await expect.poll(()=>page.locator('.pf-showcase-cards').evaluate(stage=>{
+      const bottom=stage.getBoundingClientRect().bottom;
+      return Math.max(...Array.from(stage.querySelectorAll(':scope > .pf-showcase-card')).map(card=>card.getBoundingClientRect().bottom-bottom));
+    })).toBeLessThanOrEqual(2);
     await expect(page.locator('.pf-showcase-list .pf-service-arrow')).toHaveCount(8);
     expect(await page.locator('.pf-website-caption-list').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
     const positions=await page.evaluate(()=>({caption:document.querySelector('.pf-website-caption-list')!.getBoundingClientRect().bottom,card:document.querySelector('.pf-website-example.c0')!.getBoundingClientRect().top}));
@@ -60,13 +64,13 @@ test('the same three illustrative website examples appear in the service page an
     await expect(section).not.toContainText(lang==='ar'?'ابتسامة':'Smile Clinic');
     for(let i=0;i<3;i++){
       await expect(rows.nth(i)).toContainText(websiteExamples[i].name[lang]);
-      await expect(rows.nth(i).locator('.pf-website-project-frame-header')).toContainText(websiteExamples[i].name[lang]);
+      await expect(rows.nth(i).locator('.project-frame-header')).toContainText(websiteExamples[i].name[lang]);
       await expect(rows.nth(i).locator('.pf-website-project-number')).toHaveText(String(i+1).padStart(2,'0'));
       await expect(rows.nth(i).locator('img')).toHaveAttribute('src',websiteExamples[i].image);
-      await expect(rows.nth(i).locator('img')).toHaveCSS('object-fit','cover');
-      await expect(rows.nth(i).locator('img')).toHaveCSS('object-position','50% 0%');
       await rows.nth(i).locator('img').scrollIntoViewIfNeeded();
       await expect.poll(()=>rows.nth(i).locator('img').evaluate((img:HTMLImageElement)=>img.naturalWidth)).toBeGreaterThan(0);
+      const ratio=await rows.nth(i).locator('img').evaluate((img:HTMLImageElement)=>[img.clientWidth/img.clientHeight,img.naturalWidth/img.naturalHeight]);
+      expect(Math.abs(ratio[0]-(i===0?1.5:ratio[1]))).toBeLessThan(.02);
       await expect(rows.nth(i).locator('.pf-swatches i')).toHaveCount(5);
       await expect(rows.nth(i).locator('.pf-mini-features li')).toHaveCount(5);
       await expect(rows.nth(i).locator('a')).toHaveCount(0);
@@ -74,12 +78,9 @@ test('the same three illustrative website examples appear in the service page an
     await expect(section.locator('.pf-project-row.flip')).toHaveCount(1);
     const boxes=await rows.locator('.pf-row-visual').evaluateAll(items=>items.map(item=>({width:item.getBoundingClientRect().width,height:item.getBoundingClientRect().height})));
     expect(Math.max(...boxes.map(box=>box.width))-Math.min(...boxes.map(box=>box.width))).toBeLessThanOrEqual(1);
-    expect(Math.max(...boxes.map(box=>box.height))-Math.min(...boxes.map(box=>box.height))).toBeLessThanOrEqual(1);
-    for(const box of boxes)expect(box.width/box.height).toBeCloseTo(1.6,1);
-    const frames=await rows.locator('.pf-website-project-frame').evaluateAll(items=>items.map(item=>({width:item.getBoundingClientRect().width,height:item.getBoundingClientRect().height})));
+    const frames=await rows.locator('.project-frame').evaluateAll(items=>items.map(item=>({width:item.getBoundingClientRect().width,height:item.getBoundingClientRect().height})));
     expect(Math.max(...frames.map(box=>box.width))-Math.min(...frames.map(box=>box.width))).toBeLessThanOrEqual(1);
-    expect(Math.max(...frames.map(box=>box.height))-Math.min(...frames.map(box=>box.height))).toBeLessThanOrEqual(1);
-    for(const frame of frames)expect(frame.width).toBeGreaterThan(frame.height);
+    for(const frame of frames)expect(frame.height).toBeGreaterThan(32);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     if(lang==='ar'&&(width===390||width===1440)){
       await section.screenshot({path:`reports/website-examples-${width}.png`,animations:'disabled'});

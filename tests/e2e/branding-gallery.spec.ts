@@ -26,7 +26,7 @@ test('branding concepts load in order and the image viewer works in both languag
     await expect(hero).toHaveCount(3);
     for (let i = 0; i < 3; i++) {
       await expect(hero.nth(i)).toHaveAttribute('src', `/assets/portfolio/branding/${projects[i].image}`);
-      await expect(hero.nth(i)).toHaveCSS('object-fit', 'contain');
+      await expect(hero.nth(i)).toHaveCSS('height', /px/);
     }
 
     for (let i = 0; i < projects.length; i++) {
@@ -36,10 +36,11 @@ test('branding concepts load in order and the image viewer works in both languag
       await expect(card).toHaveClass(i % 2 ? /\bflip\b/ : /\bpf-project-row\b/);
       if (i % 2 === 0) await expect(card).not.toHaveClass(/\bflip\b/);
       await expect(image).toHaveAttribute('src', `/assets/portfolio/branding/${projects[i].image}`);
-      await expect(image).toHaveCSS('object-fit', 'contain');
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(projects[i].width);
       expect(await image.evaluate((img: HTMLImageElement) => img.naturalHeight)).toBe(projects[i].height);
+      const ratio = await image.evaluate((img: HTMLImageElement) => [img.clientWidth / img.clientHeight, img.naturalWidth / img.naturalHeight]);
+      expect(Math.abs(ratio[0] - ratio[1])).toBeLessThan(.02);
     }
     if (lang === 'ar' && width !== 768) await gallery.screenshot({ path: `reports/branding-gallery-${width}.png`, animations: 'disabled' });
 
@@ -50,7 +51,7 @@ test('branding concepts load in order and the image viewer works in both languag
       await page.keyboard.press('Enter');
       await expect(dialog).toBeVisible({ timeout: 2000 });
     }).toPass({ timeout: 30000 });
-    await expect(dialog.locator('.branding-lightbox-image')).toHaveAttribute('src', `/assets/portfolio/branding/${projects[0].image}`);
+    await expect(dialog.locator('.project-frame > img')).toHaveAttribute('src', `/assets/portfolio/branding/${projects[0].image}`);
     await page.keyboard.press('Escape');
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
@@ -82,8 +83,8 @@ test('home design preview uses the identity images and can select all five proje
         const project = projects[(i + offset) % projects.length];
         const image = cards.nth(offset).locator('img');
         await expect(image).toHaveAttribute('src', `/assets/portfolio/branding/${project.image}`);
-        await expect(image).toHaveCSS('object-fit', 'contain');
-        await expect(cards.nth(offset).locator('.pf-website-example-bar')).toContainText(project[lang]);
+        await expect(image).toHaveCSS('height', /px/);
+        await expect(cards.nth(offset).locator('.project-frame-header')).toContainText(project[lang]);
       }
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);

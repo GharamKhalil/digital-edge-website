@@ -37,6 +37,10 @@
   object-position:top;
 }
 .pf-showcase :is(.pf-mobile-example,.pf-system-example,.pf-automation-example,.pf-branding-example,.pf-social-example) .pf-website-example-image img{object-fit:contain;background:#f8f9fa}
+.pf-showcase .pf-website-example-image{display:block;aspect-ratio:auto;padding:0;overflow:visible;border:0;text-align:initial;cursor:zoom-in}
+.pf-showcase .pf-website-example-number{display:block;padding:3px 6px}
+.pf-showcase .pf-website-example-frame{display:block;padding:0;min-height:0}
+.pf-showcase .pf-website-example-image .project-frame>img{display:block;width:100%;height:auto;object-fit:fill}
 .pf-showcase .pf-website-example.c0{top:10%}
 .pf-showcase .pf-website-example.c1{top:24%}
 .pf-showcase .pf-website-example.c2{top:52%}

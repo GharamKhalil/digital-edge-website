@@ -7,6 +7,9 @@
 /* البحث يحتفظ بتخطيط أفقي مريح على الحاسوب دون ضغط الأزرار. */
 .work-tools .search-field{flex-direction:row;flex-shrink:0;max-width:100%}
 .project-card,.project-caption>div{min-width:0}
+.work-managed-projects .project-card .project-visual{height:auto;display:block;overflow:visible}
+.work-managed-projects .project-card .project-visual .project-frame>img{display:block;width:100%;height:auto;padding:0;object-fit:fill;transform:none}
+.work-managed-projects .project-enlarge{margin-top:10px;cursor:zoom-in}
 .project-role{margin-top:12px;font-size:12px!important}
 .project-role strong{color:var(--text)}
 @media(min-width:761px) and (max-width:1100px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-tools{flex-direction:column}.work-tools .search-field{width:min(100%,360px)}}

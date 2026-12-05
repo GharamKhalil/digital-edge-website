@@ -48,7 +48,7 @@ test('contact configuration hides absent data and creates correct, safe protocol
 });
 // اختبار شرائح واجهة البداية القديمة حُذف في المرحلة 06 مع المكوّن؛ الواجهة الجديدة يغطيها scripts/hero.test.mjs وtests/e2e/hero.spec.ts.
 test('project carousel uses keyboard and touch without activating links during a swipe',()=>{
- const h=hooks();const imported=load('features/home/sections/FeaturedCarousel.tsx',{'react':h.api,'react/jsx-runtime':runtime,'next/link':{default:'Link'},'lucide-react':{},'../../demos/demoMeta':{demoMeta:{store:{},inventory:{},booking:{}}},'../../../config/demo-access':demoAccess,'../../../lib/project-display':{projectKindKey:()=>'work.kind.demo'},'../../../shared/site/Site':site});
+ const h=hooks();const imported=load('features/home/sections/FeaturedCarousel.tsx',{'react':h.api,'react/jsx-runtime':runtime,'next/link':{default:'Link'},'lucide-react':{},'../../demos/demoMeta':{demoMeta:{store:{},inventory:{},booking:{}}},'../../../config/demo-access':demoAccess,'../../../lib/project-display':{projectKindKey:()=>'work.kind.demo'},'../../../shared/site/Site':site,'../../portfolio/ProjectFrame':{ProjectFrame:'ProjectFrame',ProjectLightbox:'ProjectLightbox'}});
  assert.deepEqual(Array.from(imported.projectWindow(0,3)),[2,0,1]);const projects=sampleProjects.slice(0,3);h.mount(()=>imported.default({projects}));
  const selected=()=>elements(h.tree).find(node=>node.props.className==='featured-card is-featured');
  assert.ok(elements(selected()).some(node=>node.type==='h3'&&node.props.children===projects[1].title));

@@ -1,14 +1,14 @@
 'use client';
 
 import {useState, type CSSProperties} from 'react';
-import {brandingExamples, type BrandingExample} from '../../content/portfolio/branding-examples';
-import {Dialog} from '../../shared/components';
+import {brandingExamples} from '../../content/portfolio/branding-examples';
+import {ProjectFrame, ProjectLightbox} from './ProjectFrame';
 import {useSite} from '../../shared/site/Site';
 import './BrandingGallery.css';
 
 export function BrandingGallery() {
   const {lang, t} = useSite();
-  const [selected, setSelected] = useState<BrandingExample | null>(null);
+  const [selected, setSelected] = useState(-1);
 
   return <>
     <div className="branding-gallery pf-project-rows pf-website-project-rows">
@@ -20,13 +20,12 @@ export function BrandingGallery() {
           onClick={event => {
             // يضمن إعادة التركيز للزر حتى في المتصفحات التي لا تركّزه عند النقر.
             event.currentTarget.focus();
-            setSelected(project);
+            setSelected(index);
           }}>
           <span className="branding-card-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <span className="branding-card-frame">
-            <span className="branding-card-frame-header"><span className="pf-website-project-frame-dots" aria-hidden="true"><i /><i /><i /></span><span>{project.name[lang]}</span></span>
+          <ProjectFrame name={project.name[lang]}>
             <img src={project.image} alt={project.name[lang]} loading="lazy" decoding="async" />
-          </span>
+          </ProjectFrame>
         </button>
         <div className="branding-card-copy pf-row-body">
           <div className="pf-row-meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{t('portfolio.pages.visualIdentity')}</span><span>{project.sector[lang]}</span></div>
@@ -35,9 +34,6 @@ export function BrandingGallery() {
         </div>
       </article>)}
     </div>
-    <Dialog id="branding-lightbox" open={selected !== null} onClose={() => setSelected(null)}
-      title={t('work.projectGallery.projectImageGallery')} closeLabel={t('work.projectGallery.closeGallery')}>
-      {selected && <img className="branding-lightbox-image" src={selected.image} alt={selected.name[lang]} />}
-    </Dialog>
+    <ProjectLightbox items={brandingExamples} index={selected} onChange={setSelected} />
   </>;
 }

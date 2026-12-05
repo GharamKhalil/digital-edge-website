@@ -9,6 +9,7 @@ import { projectDemosEnabled } from '../../config/demo-access';
 import { services } from '../../content/services';
 import { projectKindKey } from '../../lib/project-display';
 import type { Project } from '../../lib/types';
+import {ProjectFrame} from '../components/ProjectFrame';
 import Header from './Header';
 import { PageTransition } from '../../animations/Interaction';
 import {AssistantProvider} from '../../features/assistant/AssistantProvider';
@@ -168,17 +169,19 @@ export function Faq({ items }: {
   </div>;
 }
 // بطاقة العمل والرابط التجريبي
-export function ProjectCard({ project: p }: {
+export function ProjectCard({ project: p, onEnlarge }: {
   project: Project;
+  onEnlarge?: () => void;
 }) {
   const { lang, t, pick, href } = useSite();
   const canOpen = projectDemosEnabled || p.kind !== 'demo';
   const visual = <><span className="project-badge">{t(projectKindKey(p.kind))}</span>
-    <img width={900} height={600} src={p.cover} alt={lang === 'ar' ? p.title : p.titleEn || p.title} loading="lazy" />
+    <ProjectFrame name={lang === 'ar' ? p.title : p.titleEn || p.title}><img width={900} height={600} src={p.cover} alt={lang === 'ar' ? p.title : p.titleEn || p.title} loading="lazy" /></ProjectFrame>
     {canOpen && <span className="project-open"><Arrow /></span>}</>;
   const visualClass = 'project-visual ' + (p.category === 'mobile-apps' ? 'mobile-visual' : '');
   return <article className="project-card">
     {canOpen ? <Link href={href('/work/' + p.slug)} className={visualClass}>{visual}</Link> : <div className={visualClass}>{visual}</div>}
+    {onEnlarge && <button type="button" className="small-btn project-enlarge" aria-label={t('work.projectGallery.enlargeImage') + (lang === 'ar' ? p.title : p.titleEn || p.title)} onClick={event => {event.currentTarget.focus(); onEnlarge();}}>{t('work.projectGallery.enlargeImage2')}</button>}
     <div className="project-caption">
       <div>
         <small>

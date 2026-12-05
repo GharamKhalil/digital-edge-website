@@ -966,8 +966,8 @@ export const serviceCatalog: readonly ServiceDefinition[] = [
       en: "Content strategy, creative design, publishing and campaigns shaped around your brand and audience."
     },
     intro: {
-      ar: "منصات لإدارة المحتوى والمؤثرين والتصميم، مع معارض لمنشورات وحملات تجريبية تعكس جودة الخدمة.",
-      en: "Platforms for content, influencers and design, with sample post and campaign galleries that show service quality."
+      ar: "نخطط للمحتوى، ونصمم الحملات، وندير حضور العلامة التجارية عبر المنصات، مع متابعة الأداء وتحسينه.",
+      en: "We plan content, design campaigns and manage brand presence across platforms, while monitoring and improving performance."
     },
     problems: {
       ar: [
@@ -1088,8 +1088,8 @@ export const serviceCatalog: readonly ServiceDefinition[] = [
       en: "Product updates, orders, stock and customer service, with clear operational follow-through."
     },
     intro: {
-      ar: "لوحات توحد الطلبات والمخزون والأرباح عبر أمازون ونون وترينديول وسلة ببيانات تجريبية.",
-      en: "Dashboards that unify orders, stock and profit across Amazon, Noon, Trendyol and Salla using sample data."
+      ar: "ندير عمليات المتجر من إدراج المنتجات ومتابعة الطلبات إلى تنسيق المخزون والشحن وتحليل الأداء.",
+      en: "We manage store operations from product listings and order tracking to inventory, shipping and performance analysis."
     },
     problems: {
       ar: [

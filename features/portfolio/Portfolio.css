@@ -27,6 +27,7 @@
 .pp-glow{position:absolute;inset:-30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--p3) 40%,transparent),transparent);animation:ppGlow 9s ease-in-out infinite alternate;z-index:-1}
 @keyframes ppGlow{to{transform:translate(18%,12%) scale(1.1)}}
 .pp-browser{width:84%;height:78%;background:color-mix(in srgb,#fff 88%,var(--p0));border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;animation:ppFloat 7s ease-in-out infinite}
+.project-frame.pp-browser{display:flex;width:84%;height:78%}
 .pp-phone{width:38%;height:90%;background:color-mix(in srgb,#fff 90%,var(--p0));border-radius:22px;border:5px solid var(--p2);overflow:hidden;display:flex;flex-direction:column;animation:ppFloat 7s ease-in-out infinite;position:relative}
 .pp-notch{width:34%;height:9px;background:var(--p2);border-radius:0 0 8px 8px;margin:0 auto}
 @keyframes ppFloat{50%{transform:translateY(-6px)}}
@@ -88,6 +89,12 @@
 .pf-hero-jamalak img{object-fit:cover;object-position:top}
 .pf-index-website-image{display:grid;place-items:center;aspect-ratio:16/11;padding:10px;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(10,24,36,.3)}
 .pf-index-website-image img{width:100%;height:100%;min-height:0;object-fit:contain}
+.pf-sibling .project-frame>.pf-managed-cover{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:fill}
+/* الصور الأصلية تحدد ارتفاع الإطار، دون اقتصاص أو حشو جانبي. */
+.pf-website-project-row .pf-website-example-image{display:block;aspect-ratio:auto;padding:20px 0 0;border:0;cursor:zoom-in}
+.pf-website-project-row .pf-website-example-image .project-frame>img{width:100%;height:auto;max-height:none;object-fit:fill}
+.pf-website-hero-image{display:block;aspect-ratio:auto;padding:0}
+.pf-website-hero-image .project-frame>img{display:block;width:100%;height:auto;object-fit:fill}
 .pf-row-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.pf-row-meta span{font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:4px 9px}
 .pf-row-meta span:first-child{color:var(--svc);border-color:color-mix(in srgb,var(--svc) 40%,transparent);font-family:var(--font-en)}
 .pf-row-body h3{font-size:clamp(26px,2.6vw,36px);margin:6px 0 8px}.pf-row-body h3 small{font-size:.45em;color:var(--muted);font-weight:600;letter-spacing:.08em;margin-inline-start:8px}
@@ -160,9 +167,9 @@
 .pf-service-select .pf-service-number{flex:none;padding-top:4px;font:800 11px var(--font-en);color:var(--accent)}.pf-service-icon{display:grid;place-items:center;flex:none;margin-top:2px;color:var(--pf-service-icon)}.pf-showcase-list .pf-service-copy{display:block;min-width:0;font:inherit;color:inherit}.pf-service-copy b{display:block;font-size:clamp(16px,1.35vw,21px);line-height:1.5;color:var(--pf-service-heading);transition:color .2s}.pf-service-copy small{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:var(--middle-muted,var(--muted))}
 .pf-showcase-list .pf-service-arrow{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1.5px solid var(--pf-service-secondary);border-radius:50%;color:var(--pf-service-secondary);text-decoration:none;transition:color .2s,border-color .2s,background .2s}.pf-service-arrow svg{width:17px;height:17px}.pf-showcase-list li.active .pf-service-arrow{border-color:var(--accent);color:var(--accent);background:transparent}
 .pf-service-select:focus-visible,.pf-service-arrow:focus-visible{outline:3px solid var(--middle-focus,var(--focus));outline-offset:3px}
-.pf-showcase-stage{position:relative;min-width:0;align-self:stretch}.pf-showcase .pf-showcase-sticky{position:absolute;inset:0 0 auto;width:100%;display:grid;gap:12px;justify-items:stretch;transform:translateY(var(--showcase-offset,0px));transition:transform 500ms ease-in-out}.pf-showcase .pf-showcase-cards{width:100%;aspect-ratio:1.15;min-height:0}
+.pf-showcase-stage{position:relative;min-width:0;align-self:stretch}.pf-showcase .pf-showcase-sticky{position:absolute;inset:0 0 auto;width:100%;display:grid;gap:12px;justify-items:stretch;transform:translateY(var(--showcase-offset,0px));transition:transform 500ms ease-in-out}.pf-showcase .pf-showcase-cards{width:100%;aspect-ratio:auto;height:var(--showcase-height,450px);min-height:0}
 @media(max-width:900px){.pf-showcase .pf-showcase-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}.pf-showcase .pf-showcase-content,.pf-showcase .pf-showcase-list,.pf-showcase .pf-showcase-group,.pf-showcase .pf-showcase-group ul{display:contents}.pf-showcase .pf-showcase-content .section-heading{order:0;margin-bottom:0}.home-middle .pf-showcase-group h3{margin-top:20px}.pf-showcase .pf-showcase-stage{order:var(--mobile-stage-order);width:100%;margin-block:18px}.pf-showcase .pf-showcase-sticky{position:static;transform:none;transition:none}.pf-showcase .pf-showcase-cards{max-width:640px;margin-inline:auto}.pf-showcase .pf-showcase-list li{display:flex}}
-@media(max-width:480px){.pf-service-select{padding-block:14px}.pf-service-copy b{font-size:16px}.pf-service-copy small{font-size:11px}.pf-showcase-list .pf-service-arrow{width:38px;height:38px}.pf-showcase .pf-showcase-cards{aspect-ratio:1.12}}
+@media(max-width:480px){.pf-service-select{padding-block:14px}.pf-service-copy b{font-size:16px}.pf-service-copy small{font-size:11px}.pf-showcase-list .pf-service-arrow{width:38px;height:38px}}
 .pf-note{color:var(--muted);font-size:.92rem;margin:0}
 
 /* نطاق الخدمة (المرحلة 10): عمودان على سطح المكتب، عمود واحد على الجوال. */

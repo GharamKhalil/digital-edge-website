@@ -16,6 +16,7 @@ import { systemExamples } from '../../content/portfolio/system-examples';
 import { automationExamples } from '../../content/portfolio/automation-examples';
 import { brandingExamples } from '../../content/portfolio/branding-examples';
 import { socialMediaExamples } from '../../content/portfolio/social-media-examples';
+import { storeOperationExamples } from '../../content/portfolio/store-operation-examples';
 import { mobileAppExamples } from '../../content/portfolio/mobile-app-examples';
 import type {Project} from '../../lib/types';
 import {RelatedManagedProjects} from './RelatedManagedProjects';
@@ -24,6 +25,7 @@ import { ProjectPoster } from './ProjectPoster';
 import { Breadcrumbs } from '../../shared/components/Breadcrumbs';
 import { BrandingGallery } from './BrandingGallery';
 import { SocialMediaGallery } from './SocialMediaGallery';
+import { ProjectFrame, ProjectLightbox } from './ProjectFrame';
 
 // تسميات الحالة ونوع المشروع في locales تحت portfolio.status وportfolio.projectType.
 
@@ -46,6 +48,7 @@ function StatusBadge({ status }: { status: ProjectStatus }) {
 export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: string; managedProjects?:Project[] }) {
   const s = portfolioServiceBySlug(slug)!;
   const { t, lang, href, messages } = useSite();
+  const [selectedImage, setSelectedImage] = useState(-1);
   const projects = projectsForService(s.id);
   const stack = galleryItemsForService(s.id, managedProjects);
   const examples = s.id === 'websites' ? websiteExamples : s.id === 'ecommerce' ? storeExamples : s.id === 'mobile-apps' ? mobileAppExamples : s.id === 'business-systems' ? systemExamples : s.id === 'automation-ai' ? automationExamples : null;
@@ -60,12 +63,12 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
           <p className="pf-tagline">{s.tagline[lang]}</p>
           <p className="lead">{s.intro[lang]}</p>
           <div className="pf-actions">
-            {(s.id === 'design' || s.id === 'social-media' || (examples ? examples.length > 0 : stack.length > 0)) && <a className="btn" href="#projects">{t('portfolio.pages.exploreWork')}</a>}
+            {(s.id === 'design' || s.id === 'social-media' || s.id === 'store-operations' || (examples ? examples.length > 0 : stack.length > 0)) && <a className="btn" href="#projects">{t('portfolio.pages.exploreWork')}</a>}
             <Link className="btn secondary" href={href('/project-builder?service=' + slug)}>{t('portfolio.pages.requestService')}</Link>
           </div>
         </div>
         <div className="pf-svc-stack" aria-hidden="true">
-          {s.id === 'design' || s.id === 'social-media' ? (s.id === 'design' ? brandingExamples : socialMediaExamples).slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + i}><div className="pf-website-hero-image" style={{background: example.background}}><img src={example.image} alt="" loading="lazy" decoding="async" /></div></div>) : examples ? examples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + (s.id === 'websites' ? 2 - i : i)}><div className={'pf-website-hero-image' + (s.id === 'websites' && example.id === 'jamalak-factory' ? ' pf-hero-jamalak' : '')} style={{background: example.background}}><img src={example.image} alt="" loading="lazy" /></div></div>) : stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
+          {s.id === 'design' || s.id === 'social-media' || s.id === 'store-operations' ? (s.id === 'design' ? brandingExamples : s.id === 'social-media' ? socialMediaExamples : storeOperationExamples).slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + i}><div className="pf-website-hero-image" style={{background: example.background}}><ProjectFrame name={example.name[lang]}><img src={example.image} alt="" loading="lazy" decoding="async" /></ProjectFrame></div></div>) : examples ? examples.slice(0, 3).map((example, i) => <div key={example.id} className={'pf-stack-item s' + (s.id === 'websites' ? 2 - i : i)}><div className="pf-website-hero-image" style={{background: example.background}}><ProjectFrame name={example.name[lang]}><img src={example.image} alt="" loading="lazy" /></ProjectFrame></div></div>) : stack.map((item, i) => <div key={item.key} className={'pf-stack-item s' + i}>{item.source === 'concept' ? <ProjectPoster project={item.project} lang={lang} /> : <img className="pf-managed-cover" src={item.project.cover} alt="" width={1600} height={1000} loading="lazy" />}</div>)}
         </div>
       </div>
     </section>
@@ -127,11 +130,11 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
       </div>
     </section>
 
-    {s.id === 'social-media' && <section id="projects" className="container section">
+    {(s.id === 'social-media' || s.id === 'store-operations') && <section id="projects" className="container section">
       <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t('portfolio.pages.appliedProjects')}</h2><p>{t('portfolio.pages.visualExamplesNote')}</p></div></div>
-      <SocialMediaGallery examples={socialMediaExamples} />
+      <SocialMediaGallery examples={s.id === 'social-media' ? socialMediaExamples : storeOperationExamples} />
     </section>}
-    {s.id !== 'design' && s.id !== 'social-media' && !examples && projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
+    {s.id !== 'design' && s.id !== 'social-media' && s.id !== 'store-operations' && !examples && projects.length === 0 && stack.length === 0 && <section id="projects" className="container section"><p className="notice pf-notice"><Info size={18} />{t('portfolio.pages.workServiceBeingPrepared')}</p></section>}
     {s.id === 'design' ? <section id="projects" className="container section">
       <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t('portfolio.pages.appliedProjects')}</h2>
         <p>{t('portfolio.pages.visualExamplesNote')}</p></div></div>
@@ -141,13 +144,12 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
         <p>{t('portfolio.pages.visualExamplesNote')}</p></div></div>
       <div className="pf-project-rows pf-website-project-rows">
         {examples.map((project, i) => <article key={project.id} className={'pf-project-row pf-website-project-row ' + (s.id === 'mobile-apps' ? 'pf-mobile-project-row ' : s.id === 'business-systems' ? 'pf-system-project-row ' : s.id === 'automation-ai' ? 'pf-automation-project-row ' : '') + (i % 2 ? 'flip' : '')}>
-          <div className="pf-row-visual pf-website-example-image" style={{background: project.background}}>
+          <button type="button" className="pf-row-visual pf-website-example-image" style={{background: project.background}} aria-label={t('work.projectGallery.enlargeImage') + project.name[lang]} onClick={event => {event.currentTarget.focus(); setSelectedImage(i);}}>
             <span className="pf-website-project-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <div className="pf-website-project-frame">
-              <div className="pf-website-project-frame-header"><span className="pf-website-project-frame-dots" aria-hidden="true"><i /><i /><i /></span><span>{project.name[lang]}</span></div>
+            <ProjectFrame name={project.name[lang]}>
               <img src={project.image} alt={project.name[lang]} loading="lazy" />
-            </div>
-          </div>
+            </ProjectFrame>
+          </button>
           <div className="pf-row-body">
             <div className="pf-row-meta"><span>{String(i + 1).padStart(2, '0')}</span><span>{messages.portfolio.projectType[s.id === 'ecommerce' ? 'store' : s.id === 'mobile-apps' ? 'mobile-app' : s.id === 'business-systems' ? 'admin-system' : s.id === 'automation-ai' ? 'ai-system' : 'website']}</span><span>{project.sector[lang]}</span></div>
             <h3>{project.name[lang]} <small dir={lang === 'ar' ? 'ltr' : 'rtl'}>{lang === 'ar' ? project.name.en : project.name.ar}</small></h3>
@@ -156,8 +158,8 @@ export function PortfolioServicePage({ slug, managedProjects=[] }: { slug: strin
             <ul className="pf-mini-features">{project.features[lang].map(feature => <li key={feature}>{feature}</li>)}</ul>
           </div>
         </article>)}
-      </div>
-    </section> : projects.length > 0 && <section id={s.id === 'social-media' ? undefined : 'projects'} className="container section">
+      </div><ProjectLightbox items={examples} index={selectedImage} onChange={setSelectedImage} />
+    </section> : projects.length > 0 && <section id={s.id === 'social-media' || s.id === 'store-operations' ? undefined : 'projects'} className="container section">
       <div className="section-heading"><div><Eyebrow>{t('portfolio.pages.appliedConcepts')}</Eyebrow><h2>{t(projectDemosEnabled ? 'portfolio.pages.tryBeforeAsk' : 'portfolio.pages.appliedProjects')}</h2>
         <p>{t('portfolio.pages.conceptsBuiltTeamSample')}</p></div></div>
       <div className="pf-project-rows">
@@ -256,6 +258,7 @@ export function PortfolioIndex({
 }) {
   const { t, lang, href, messages } = useSite();
 
+  const [indexGallery, setIndexGallery] = useState<{items: typeof websiteExamples; index: number}>({items: [], index: -1});
   const groups = portfolioServices.filter(
     s => service === 'all' || s.id === service
   );
@@ -282,9 +285,9 @@ export function PortfolioIndex({
       )
     );
 
-    const socialExamples = s.id === 'social-media' ? socialMediaExamples.filter(project =>
+    const socialExamples = (s.id === 'social-media' ? socialMediaExamples : s.id === 'store-operations' ? storeOperationExamples : []).filter(project =>
       matches(project.name.ar, project.name.en, project.description.ar, project.description.en)
-    ) : [];
+    );
 
     const list = source.length > 0
       ? []
@@ -373,8 +376,10 @@ export function PortfolioIndex({
                 >
 
                   {/* صورة المشروع الأصلية */}
-                  <div
+                  <button type="button"
                     className="pf-row-visual pf-website-example-image"
+                    aria-label={t('work.projectGallery.enlargeImage') + project.name[lang]}
+                    onClick={event => {event.currentTarget.focus(); setIndexGallery({items: examples, index: i});}}
                     style={{
                       background: project.background
                     }}
@@ -386,14 +391,14 @@ export function PortfolioIndex({
                       {String(i + 1).padStart(2, '0')}
                     </span>
 
-                    <div className="pf-website-project-frame">
+                    <ProjectFrame name={project.name[lang]}>
                       <img
                         src={project.image}
                         alt={project.name[lang]}
                         loading="lazy"
                       />
-                    </div>
-                  </div>
+                    </ProjectFrame>
+                  </button>
 
                   {/* تفاصيل المشروع */}
                   <div className="pf-row-body">
@@ -515,6 +520,8 @@ export function PortfolioIndex({
           <h2>{t('work.page.matchingProjects')}</h2>
         </div>
       )}
+
+      <ProjectLightbox items={indexGallery.items} index={indexGallery.index} onChange={index => setIndexGallery(current => ({...current, index}))} />
 
     </section>
   );

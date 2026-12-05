@@ -4,10 +4,10 @@ import { websiteExamples } from '../../content/portfolio/website-examples';
 import { services } from '../../content/services';
 
 const arabicNames = [
-  'تحليل الأداء وقياس النتائج',
+  'تقارير الأداء والتحليلات',
   'إدارة منصات التواصل الاجتماعي',
-  'الاستراتيجيات والخطط التسويقية',
-  'إدارة المحتوى والحملات الرقمية',
+  'الاستراتيجية والتخطيط الإبداعي',
+  'جدولة المحتوى ومتابعة الحملات',
 ];
 
 test('social media concepts use the supplied images throughout the showcase and portfolio', async ({ page, request }) => {
@@ -18,7 +18,7 @@ test('social media concepts use the supplied images throughout the showcase and 
     expect(example.name.en.trim()).not.toBe('');
     expect(example.description.ar.trim()).not.toBe('');
     expect(example.description.en.trim()).not.toBe('');
-    expect(example.image).toBe(`/assets/portfolio/social-media/social-0${i + 1}.png`);
+    expect(example.image).toBe(i === 0 ? '/assets/portfolio/social-media/social-04.png' : `/assets/portfolio/website-updates/image${i + 1}.png`);
     const response = await request.get(example.image);
     expect(response.status(), example.image).toBe(200);
     expect(response.headers()['content-type']).toContain('image/png');
@@ -45,7 +45,7 @@ test('social media concepts use the supplied images throughout the showcase and 
       await choices.nth(i).click();
       await expect(choices.nth(i)).toHaveAttribute('aria-pressed', 'true');
       await expect(cards.first().locator('img')).toHaveAttribute('src', example.image);
-      await expect(cards.first().locator('img')).toHaveCSS('object-fit', 'contain');
+      await expect(cards.first().locator('img')).toHaveCSS('object-fit', 'fill');
     }
 
     await page.goto('/services/social-media?lang=' + lang, { waitUntil: 'domcontentloaded' });
@@ -59,12 +59,12 @@ test('social media concepts use the supplied images throughout the showcase and 
       const image = projects.nth(i).locator('.social-media-card-image img');
       if (i < 3) {
         await expect(hero.nth(i)).toHaveAttribute('src', example.image);
-        await expect(hero.nth(i)).toHaveCSS('object-fit', 'contain');
+        await expect(hero.nth(i)).toHaveCSS('object-fit', 'fill');
       }
       await expect(projects.nth(i).locator('h3')).toContainText(example.name[lang]);
       await expect(projects.nth(i)).toContainText(example.description[lang]);
       await expect(image).toHaveAttribute('src', example.image);
-      await expect(image).toHaveCSS('object-fit', 'contain');
+      await expect(image).toHaveCSS('height', /px/);
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)).toBe(true);
     }

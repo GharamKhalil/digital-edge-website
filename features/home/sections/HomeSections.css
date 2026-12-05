@@ -39,3 +39,6 @@
 .home-featured .featured-actions .featured-contact{background:#087b42;border-color:#087b42;color:#fff;font-weight:700}
 .home-featured .featured-actions :is(.featured-view,.featured-contact):is(:hover,:focus-visible){color:#fff;filter:brightness(.9)}
 @media(max-width:760px){.home-featured .featured-card.is-featured .featured-image.example-image{height:auto}}
+.home-featured .featured-image,.home-featured .featured-card.is-featured .featured-image{display:block;width:auto;height:auto;min-height:0;aspect-ratio:auto;padding:0;overflow:visible}
+.home-featured .featured-image .project-frame>img{display:block;width:100%;height:auto;max-height:none;padding:0;object-fit:fill;transform:none}
+.home-featured .featured-enlarge{margin:10px 20px 0;cursor:zoom-in}

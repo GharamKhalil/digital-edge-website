@@ -3,15 +3,18 @@
 
 import { Search } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import {useState} from 'react';
 import { projectDemosEnabled } from '../../config/demo-access';
 import { normalizeServiceId } from '../../content/catalog/services';
 import { sampleProjects } from '../../content/projects';
 import { projectsForService } from '../../content/portfolio/projects';
 import { socialMediaExamples } from '../../content/portfolio/social-media-examples';
+import { storeOperationExamples } from '../../content/portfolio/store-operation-examples';
 import { services } from '../../content/services';
 import { filterProjects, sortProjects, visibleWorkProjects } from '../../lib/project-display';
 import type { Project } from '../../lib/types';
 import { CTA, PageHero, ProjectCard, useSite } from '../../shared/site/Site';
+import {ProjectLightbox} from '../portfolio/ProjectFrame';
 import {
   PortfolioIndex,
   portfolioExamplesForService
@@ -21,6 +24,7 @@ export function Work({ projects }: {
   projects: Project[];
 }) {
   const { t, pick } = useSite();
+  const [selectedImage, setSelectedImage] = useState(-1);
   const params = useSearchParams();
   const router = useRouter();
 
@@ -36,6 +40,7 @@ export function Work({ projects }: {
   const matchingProjects = sortProjects(filterProjects(publishedProjects, category, search), sort);
   const categories = services.filter(service =>
     (service.slug === 'social-media' && socialMediaExamples.length > 0) ||
+    (service.slug === 'store-operations' && storeOperationExamples.length > 0) ||
     projectsForService(service.slug).length > 0 ||
     portfolioExamplesForService(service.slug).length > 0 ||
     publishedProjects.some(project => project.category === service.slug)
@@ -155,8 +160,9 @@ export function Work({ projects }: {
 
     {matchingProjects.length > 0 && <section className="section container work-managed-projects">
       <div className="projects-grid work-grid">
-        {matchingProjects.map(project => <ProjectCard key={project.id} project={project} />)}
+        {matchingProjects.map((project, index) => <ProjectCard key={project.id} project={project} onEnlarge={() => setSelectedImage(index)} />)}
       </div>
+      <ProjectLightbox items={matchingProjects.map(project => ({image: project.cover, name: {ar: project.title, en: project.titleEn || project.title}}))} index={selectedImage} onChange={setSelectedImage} />
     </section>}
 
     <CTA />
