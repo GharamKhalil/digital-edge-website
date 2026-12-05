@@ -1,6 +1,7 @@
 import {expect, test} from '@playwright/test';
 import {socialMediaExamples} from '../../content/portfolio/social-media-examples';
 import {storeOperationExamples} from '../../content/portfolio/store-operation-examples';
+import {services} from '../../content/services';
 
 test('illustrative service images use natural-width frames and accessible galleries', async ({page}) => {
   for (const lang of ['ar', 'en'] as const) for (const width of [390, 1440]) {
@@ -58,11 +59,14 @@ test('the overlapping home gallery stays within its allocated space', async ({pa
   }
 });
 
-test('store operations examples are searchable in the work page', async ({page}) => {
+test('store operations examples are excluded from the work page', async ({page}) => {
+  await page.goto('/work?lang=en', {waitUntil: 'networkidle'});
+  const work = page.locator('.pf-index');
+  const category = services.find(service => service.slug === 'store-operations')!;
+  await expect(work.getByRole('button', {name: category.en, exact: true})).toHaveCount(0);
+  for (const example of storeOperationExamples) {
+    await expect(work.locator(`#example-${example.id}`)).toHaveCount(0);
+  }
   await page.goto('/work?category=store-operations&lang=en', {waitUntil: 'networkidle'});
-  const gallery = page.locator('.pf-index .social-media-gallery');
-  await expect(gallery.locator('.social-media-card')).toHaveCount(3);
-  await page.locator('.work-tools input[type="search"]').fill('Inventory and shipping');
-  await expect(gallery.locator('.social-media-card')).toHaveCount(1);
-  await expect(gallery.locator('h3')).toHaveText(storeOperationExamples[2].name.en);
+  await expect(page.locator('.pf-index .social-media-card')).toHaveCount(0);
 });

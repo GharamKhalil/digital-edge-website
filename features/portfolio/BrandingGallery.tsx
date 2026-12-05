@@ -1,18 +1,21 @@
 'use client';
 
 import {useState, type CSSProperties} from 'react';
-import {brandingExamples} from '../../content/portfolio/branding-examples';
+import {brandingExamples, type BrandingExample} from '../../content/portfolio/branding-examples';
 import {ProjectFrame, ProjectLightbox} from './ProjectFrame';
 import {useSite} from '../../shared/site/Site';
 import './BrandingGallery.css';
 
-export function BrandingGallery() {
+export function BrandingGallery({examples = brandingExamples, startIndex = 0}: {
+  examples?: readonly BrandingExample[];
+  startIndex?: number;
+}) {
   const {lang, t} = useSite();
   const [selected, setSelected] = useState(-1);
 
   return <>
     <div className="branding-gallery pf-project-rows pf-website-project-rows">
-      {brandingExamples.map((project, index) => <article className={'branding-card pf-project-row pf-website-project-row' + (index % 2 ? ' flip' : '')} key={project.id} style={{
+      {examples.map((project, index) => <article id={'example-' + project.id} className={'branding-card pf-project-row pf-website-project-row' + ((startIndex + index) % 2 ? ' flip' : '')} key={project.id} style={{
         '--brand-background': project.background,
         '--brand-accent': project.accent,
       } as CSSProperties}>
@@ -31,9 +34,12 @@ export function BrandingGallery() {
           <div className="pf-row-meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{t('portfolio.pages.visualIdentity')}</span><span>{project.sector[lang]}</span></div>
           <h3>{project.name[lang]} <small lang={lang === 'ar' ? 'en' : 'ar'}>{project.name[lang === 'ar' ? 'en' : 'ar']}</small></h3>
           <p className="branding-card-description">{project.description[lang]}</p>
+          <div className="pf-swatches" role="group" aria-label={t('portfolio.pages.visualIdentity')}>
+            {[project.background, project.accent].map(color => <i key={color} role="img" aria-label={color} style={{background: color}} />)}
+          </div>
         </div>
       </article>)}
     </div>
-    <ProjectLightbox items={brandingExamples} index={selected} onChange={setSelected} />
+    <ProjectLightbox items={examples} index={selected} onChange={setSelected} />
   </>;
 }

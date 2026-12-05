@@ -1,4 +1,5 @@
 ﻿import { expect, test } from '@playwright/test';
+import { brandingExamples } from '../../content/portfolio/branding-examples';
 
 const projects = [
   { ar: 'ركائز', en: 'RAKAEZ', image: 'rakaez.png', width: 1536, height: 1024 },
@@ -106,4 +107,40 @@ test('branding gallery and viewer remain usable in dark mode on a narrow screen'
   await dialog.getByRole('button', { name: 'إغلاق المعرض' }).click();
   await expect(trigger).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+
+test('work includes the identity projects with their colors and alternating image placement', async ({page}) => {
+  for (const lang of ['ar', 'en'] as const) for (const width of [390, 1440]) {
+    await page.setViewportSize({width, height: 900});
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.goto(`/work?category=design&lang=${lang}`, {waitUntil: 'domcontentloaded'});
+    const gallery = page.locator('.pf-index .branding-gallery');
+    const cards = gallery.locator('.branding-card');
+    await expect(cards).toHaveCount(brandingExamples.length);
+    for (let i = 0; i < brandingExamples.length; i++) {
+      const project = brandingExamples[i];
+      const card = cards.nth(i);
+      await expect(card).toHaveAttribute('id', `example-${project.id}`);
+      await expect(card.locator('h3')).toContainText(project.name[lang]);
+      await expect(card.locator('img')).toHaveAttribute('src', project.image);
+      const colors = card.locator('.pf-swatches [role="img"]');
+      await expect(colors).toHaveCount(2);
+      await expect(colors.nth(0)).toHaveAttribute('aria-label', project.background);
+      await expect(colors.nth(1)).toHaveAttribute('aria-label', project.accent);
+      if (width === 1440) {
+        const image = await card.locator('.pf-row-visual').boundingBox();
+        const copy = await card.locator('.pf-row-body').boundingBox();
+        expect(image).not.toBeNull();
+        expect(copy).not.toBeNull();
+        const imageIsLeft = image!.x < copy!.x;
+        const firstImageIsLeft = lang === 'en';
+        expect(imageIsLeft).toBe(i % 2 === 0 ? firstImageIsLeft : !firstImageIsLeft);
+      }
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    await page.locator('.work-tools input[type="search"]').fill(brandingExamples[0].name[lang]);
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toHaveAttribute('id', `example-${brandingExamples[0].id}`);
+  }
 });

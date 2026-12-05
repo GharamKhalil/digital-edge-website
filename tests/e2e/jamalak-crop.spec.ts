@@ -41,9 +41,8 @@ for (const lang of ['ar', 'en']) for (const width of [390, 1440]) {
     await carousel.locator('.work-controls button').first().click();
     const featured = carousel.locator('.featured-card.is-featured');
     await expectCropped(featured.locator('.featured-image img'));
-    await featured.locator('.featured-enlarge').click();
-    await expectCropped(page.locator('dialog.project-frame-lightbox[open] img'));
-    await page.keyboard.press('Escape');
+    await expect(featured.locator('.featured-enlarge')).toHaveCount(0);
+    await expect(featured.locator('.featured-image')).toHaveAttribute('href', /#example-jamalak-factory$/);
 
     await page.goto(`/services/websites?lang=${lang}`, {waitUntil: 'networkidle'});
     await expectCropped(page.locator(`.pf-svc-stack img[src="${source}"]`));

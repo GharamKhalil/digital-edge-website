@@ -15,6 +15,7 @@ import { storeExamples } from '../../content/portfolio/store-examples';
 import { systemExamples } from '../../content/portfolio/system-examples';
 import { automationExamples } from '../../content/portfolio/automation-examples';
 import { brandingExamples } from '../../content/portfolio/branding-examples';
+import { isVisibleInWork } from '../../content/portfolio/work-visibility';
 import { socialMediaExamples } from '../../content/portfolio/social-media-examples';
 import { storeOperationExamples } from '../../content/portfolio/store-operation-examples';
 import { mobileAppExamples } from '../../content/portfolio/mobile-app-examples';
@@ -260,7 +261,7 @@ export function PortfolioIndex({
 
   const [indexGallery, setIndexGallery] = useState<{items: typeof websiteExamples; index: number}>({items: [], index: -1});
   const groups = portfolioServices.filter(
-    s => service === 'all' || s.id === service
+    s => isVisibleInWork(s.id) && (service === 'all' || s.id === service)
   );
 
   const query = search.trim().toLowerCase();
@@ -285,11 +286,11 @@ export function PortfolioIndex({
       )
     );
 
-    const socialExamples = (s.id === 'social-media' ? socialMediaExamples : s.id === 'store-operations' ? storeOperationExamples : []).filter(project =>
-      matches(project.name.ar, project.name.en, project.description.ar, project.description.en)
-    );
+    const brands = s.id === 'design' ? brandingExamples.filter(project =>
+      matches(project.name.ar, project.name.en, project.description.ar, project.description.en, project.sector.ar, project.sector.en)
+    ) : [];
 
-    const list = source.length > 0
+    const list = source.length > 0 || s.id === 'design'
       ? []
       : projectsForService(s.id).filter(p =>
           matches(
@@ -305,7 +306,7 @@ export function PortfolioIndex({
 
     return {
       service: s,
-      socialExamples: sort === 'latest' ? [...socialExamples].reverse() : socialExamples,
+      brands: sort === 'latest' ? [...brands].reverse() : brands,
       examples: sort === 'latest'
         ? [...examples].reverse()
         : examples,
@@ -317,7 +318,7 @@ export function PortfolioIndex({
 
   const total = results.reduce(
     (sum, group) =>
-      sum + group.examples.length + group.socialExamples.length + group.list.length,
+      sum + group.examples.length + group.brands.length + group.list.length,
     0
   );
 
@@ -350,15 +351,16 @@ export function PortfolioIndex({
       </p>
 
       {/* المشاريع الجديدة */}
-      {results.map(({ service: s, examples, socialExamples, list }) => {
-        if (!examples.length && !socialExamples.length && !list.length) {
+      {results.map(({ service: s, examples, brands, list }, groupIndex) => {
+        if (!examples.length && !brands.length && !list.length) {
           return null;
         }
 
+        const rowOffset = results.slice(0, groupIndex).reduce((sum, group) => sum + group.examples.length + group.brands.length + group.list.length, 0);
         return (
           <div key={s.slug} className="pf-index-group">
 
-            {socialExamples.length > 0 && <SocialMediaGallery examples={socialExamples} />}
+            {brands.length > 0 && <BrandingGallery examples={brands} startIndex={rowOffset} />}
 
             {(examples.length > 0 || list.length > 0) && <div className="pf-project-rows pf-website-project-rows">
 
@@ -371,7 +373,7 @@ export function PortfolioIndex({
                     (s.id === 'mobile-apps'
                       ? 'pf-mobile-project-row '
                       : s.id === 'business-systems' ? 'pf-system-project-row ' : s.id === 'automation-ai' ? 'pf-automation-project-row ' : '') +
-                    (i % 2 ? 'flip' : '')
+                    ((rowOffset + brands.length + i) % 2 ? 'flip' : '')
                   }
                 >
 
@@ -468,7 +470,7 @@ export function PortfolioIndex({
                   key={p.id}
                   className={
                     'pf-project-row ' +
-                    (i % 2 ? 'flip' : '')
+                    ((rowOffset + brands.length + examples.length + i) % 2 ? 'flip' : '')
                   }
                 >
                   <div className="pf-row-visual">

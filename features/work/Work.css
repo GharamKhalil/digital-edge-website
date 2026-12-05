@@ -18,3 +18,12 @@
 /* المرحلة 09: ترتيب الأعمال بجوار البحث. */
 .sort-field select{min-height:46px;padding:10px 14px;border:1px solid var(--border-strong);border-radius:var(--button-radius);background:var(--panel);color:var(--text);font:inherit;font-size:var(--text-small)}
 @media(max-width:760px){.work-tools .sort-field,.work-tools .sort-field select{width:100%}}
+
+/* تبقى الأعمال المنشورة من الإدارة في صفوف متناوبة كمعرض الأعمال. */
+.work-managed-projects .work-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+.work-managed-projects .project-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"visual copy" "enlarge copy";column-gap:48px;align-items:center}
+.work-managed-projects .project-visual{grid-area:visual}
+.work-managed-projects .project-enlarge{grid-area:enlarge;justify-self:start}
+.work-managed-projects .project-caption{grid-area:copy}
+.work-managed-projects .project-card:nth-child(even){grid-template-areas:"copy visual" "copy enlarge"}
+@media(max-width:900px){.work-managed-projects .project-card,.work-managed-projects .project-card:nth-child(even){grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "enlarge" "copy"}}

@@ -73,18 +73,11 @@ test('social media concepts use the supplied images throughout the showcase and 
     await page.goto('/work?lang=' + lang, { waitUntil: 'domcontentloaded' });
     const work = page.locator('.pf-index');
     const serviceLabel = services.find(service => service.slug === 'social-media')![lang];
-    await work.getByRole('button', { name: serviceLabel, exact: true }).click();
-    await expect(page).toHaveURL(/category=social-media/);
+    await expect(work.getByRole('button', { name: serviceLabel, exact: true })).toHaveCount(0);
     for (const example of socialMediaExamples) {
-      const card = work.locator(`#example-${example.id}`);
-      await expect(card.locator('h3')).toContainText(example.name[lang]);
-      await expect(card.locator('img')).toHaveAttribute('src', example.image);
+      await expect(work.locator(`#example-${example.id}`)).toHaveCount(0);
     }
-    await work.locator('input[type="search"]').fill(socialMediaExamples[0].name[lang]);
-    await expect(work).toContainText(socialMediaExamples[0].name[lang]);
-    await expect(work).not.toContainText(socialMediaExamples[1].name[lang]);
 
-    // تبقى نماذج الخدمات الأخرى قابلة للتصفية والبحث كما كانت.
     await page.goto('/work?lang=' + lang + '&category=websites&q=Jamalak', { waitUntil: 'domcontentloaded' });
     await expect(work).toContainText(websiteExamples[0].name[lang]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);

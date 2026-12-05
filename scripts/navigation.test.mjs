@@ -64,8 +64,9 @@ test('industries menu links the four sectors; work menu only lists services with
   assert.deepEqual(sectors.map(link => link.href), sectorCatalog.map(sector => '/industries/' + sector.id));
   assert.equal(navigationMenus.industries.all.href, '/industries');
 
-  const withWork = serviceCatalog.filter(service => projectsForService(service.id).length || sampleProjects.some(project => project.category === service.id && project.published && !project.archived));
+  const withWork = serviceCatalog.filter(service => !['social-media', 'store-operations'].includes(service.id) && (service.id === 'design' || projectsForService(service.id).length || sampleProjects.some(project => project.category === service.id && project.published && !project.archived)));
   assert.ok(withWork.length > 0);
+  assert.ok(withWork.some(service => service.id === 'design'));
   assert.deepEqual(servicesWithPublicWork().map(service => service.id), withWork.map(service => service.id));
   const work = navigationMenus.work.groups.flatMap(group => group.links);
   assert.deepEqual(work.map(link => link.href), withWork.map(service => '/work?category=' + service.id));

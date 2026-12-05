@@ -1,7 +1,8 @@
 import {test,expect} from '@playwright/test';
+import {brandingExamples} from '../../content/portfolio/branding-examples';
 
 test('featured work links every illustrative example to its description and WhatsApp',async({page})=>{
-  const ids=['jamalak-factory','abaad-real-estate','nawa-technology','madar','leen','sufra','sihati','sufrah','wasel','azyaa','rahal'];
+  const ids=['jamalak-factory','abaad-real-estate','nawa-technology','madar','leen','sufra','sihati','sufrah','wasel','azyaa','rahal',...brandingExamples.map(project=>project.id)];
   for(const lang of ['ar','en'] as const)for(const width of [390,1440]){
     await page.setViewportSize({width,height:900});
     await page.emulateMedia({reducedMotion:'reduce'});
@@ -25,7 +26,15 @@ test('featured work links every illustrative example to its description and What
         await expect(card.locator('h3')).not.toBeEmpty();
         await expect(card.locator('.featured-copy p')).not.toBeEmpty();
         await expect(card.locator('.featured-image')).toHaveAttribute('href',target!);
-        await expect(card.locator('.featured-image img')).toHaveCSS('object-fit',id==='jamalak-factory'?'cover':'contain');
+        await expect(card.locator('.featured-image img')).toHaveCSS('object-fit',id==='jamalak-factory'?'cover':'fill');
+        await expect(card.locator('.featured-enlarge')).toHaveCount(0);
+        const swatches=card.locator('.featured-colors [role="img"]');
+        expect(await swatches.count()).toBeGreaterThanOrEqual(2);
+        const branding=brandingExamples.find(project=>project.id===id);
+        if(branding){
+          await expect(swatches.nth(0)).toHaveAttribute('aria-label',branding.background);
+          await expect(swatches.nth(1)).toHaveAttribute('aria-label',branding.accent);
+        }
         await expect(card.locator('.featured-contact')).toHaveAttribute('href','https://wa.me/966571882335');
         await expect(card.locator('.featured-contact')).toBeVisible();
         await expect(link).toBeVisible();

@@ -295,7 +295,7 @@
       "validateFields": "Validate fields",
       "humanApproval": "Human approval",
       "saveResult": "Save result",
-      "illustrativeDemo": "ILLUSTRATIVE DEMO",
+      "illustrativeDemo": "SHOWCASE DEMO",
       "scenario": "Scenario",
       "customerRequest": "Customer request",
       "documentProcessing": "Document processing",
@@ -320,7 +320,7 @@
       "startAgain": "Start again"
     },
     "contentDemo": {
-      "illustrativeExample": "Illustrative example",
+      "illustrativeExample": "Service showcase",
       "platformsInstagramLinkedin": "Platforms: Instagram & LinkedIn",
       "formatFocusedPostConsistent": "Format: A focused post with a consistent visual identity",
       "readyReview": "Ready for review"
@@ -566,6 +566,9 @@
       "questions": "All questions"
     },
     "featuredCarousel": {
+      "projectColors": "Project colors",
+      "viewProject": "View project",
+      "contactUs": "Contact us",
       "projectCarousel": "project carousel",
       "exploreProjects": "Explore projects",
       "selectedProject": "Selected project",
@@ -574,11 +577,12 @@
       "nextProject": "Next project"
     },
     "featuredWork": {
+      "showcaseDescription": "Explore website, store, app and identity showcases, with details for each project.",
       "selectedWork": "SELECTED WORK",
       "exploreWhatBuild": "Explore what we can build",
       "clearContextEachProject": "Clear context for each project, with an interactive demo where available.",
       "selectedWorkAppear": "Selected work will appear here",
-      "exploreIllustrativeConceptsExperience": "Explore illustrative concepts in the experience lab.",
+      "exploreIllustrativeConceptsExperience": "Explore service showcases in the experience lab.",
       "experienceLab": "Experience lab",
       "work": "All our work"
     },
@@ -765,8 +769,9 @@
       "appliedConcepts": "APPLIED CONCEPTS",
       "tryBeforeAsk": "Try before you ask.",
       "conceptsBuiltTeamSample": "Concepts built by our team with sample data — not commissioned client work.",
-      "visualExamplesNote": "Illustrative visual examples, not projects delivered to real clients.",
-      "visualExamplesLabel": "Illustrative examples",
+      "visualExamplesNote": "Service showcases present design concepts, not work commissioned by clients.",
+      "serviceShowcase": "Service showcase",
+      "visualExamplesLabel": "Service showcases",
       "otherServices": "OTHER SERVICES",
       "contactUs": "CONTACT US",
       "describeIdeaTeamReview": "Describe your idea and the team will review it. Please avoid sharing sensitive data.",
@@ -794,7 +799,7 @@
     "showcase": {
       "services": "{length} SERVICES",
       "livingGalleryWhatBuild": "A living gallery of what we build.",
-      "scrollThroughServicesTheir": "Choose a service to explore illustrative concepts and published work.",
+      "scrollThroughServicesTheir": "Choose a service to explore its showcases and published work.",
       "serviceDetails": "Service details",
       "live": "Live",
       "demo": "Demo",
@@ -925,7 +930,7 @@
       "discussSolution": "Discuss your solution",
       "exploreWorkflow": "EXPLORE THE WORKFLOW",
       "scenarioTry": "A scenario you can try.",
-      "illustrativeSampleCompleteReady": "An illustrative sample, not a complete ready-made product."
+      "illustrativeSampleCompleteReady": "A service showcase using sample data, not a complete ready-made product."
     }
   },
   "three": {
@@ -978,7 +983,7 @@
       "behindExperience": "BEHIND THE EXPERIENCE",
       "needExecution": "From need to execution.",
       "technologies": "Technologies",
-      "illustrativeConceptSampleData": "An illustrative concept with sample data, not a client commission or a production-ready product.",
+      "illustrativeConceptSampleData": "A service showcase with sample data, not a client commission or a production-ready product.",
       "exploreExperience": "Explore the experience",
       "tryDemo": "Try the demo",
       "openDemo": "Open demo",

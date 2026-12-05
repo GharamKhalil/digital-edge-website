@@ -4,6 +4,8 @@ import {normalizeServiceId,serviceCatalog} from './catalog/services';
 import {retiredConceptServices} from './catalog/legacy';
 import {portfolioProjects,projectsForService} from './portfolio/projects';
 import {sampleProjects} from './projects';
+import {brandingExamples} from './portfolio/branding-examples';
+import {isVisibleInWork} from './portfolio/work-visibility';
 
 // واجهة قراءة واحدة للسجلات الحالية، دون نقل بيانات أو تعديل مخطط D1.
 export {portfolioServices,portfolioServiceBySlug} from './portfolio/services';
@@ -17,7 +19,7 @@ export type PublicProject =
 /** الخدمات التي لها أعمال منشورة ثابتة (نموذج تطبيقي أو عينة)، بترتيب السجل؛ لقائمة "أعمالنا" في الهيدر.
  * مشاريع لوحة الإدارة لا تُعرف هنا (تُقرأ من D1 في الخادم)، فتظهر عبر "كل الأعمال" وتصنيفات صفحة الأعمال. */
 export function servicesWithPublicWork(){
-  return serviceCatalog.filter(service=>projectsForService(service.id).length>0||sampleProjects.some(project=>project.published&&!project.archived&&normalizeServiceId(project.category)===service.id));
+  return serviceCatalog.filter(service=>isVisibleInWork(service.id)&&((service.id==='design'&&brandingExamples.length>0)||projectsForService(service.id).length>0||sampleProjects.some(project=>project.published&&!project.archived&&normalizeServiceId(project.category)===service.id)));
 }
 
 /** مميز أولًا ثم الترتيب ثم الاسم، ليكون الاختيار ثابتًا بين الطلبات. */

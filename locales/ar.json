@@ -295,7 +295,7 @@
       "validateFields": "التحقق من الحقول",
       "humanApproval": "اعتماد الموظف",
       "saveResult": "حفظ النتيجة",
-      "illustrativeDemo": "تجربة توضيحية",
+      "illustrativeDemo": "تجربة استعراضية",
       "scenario": "السيناريو",
       "customerRequest": "متابعة طلب عميل",
       "documentProcessing": "معالجة مستند",
@@ -320,7 +320,7 @@
       "startAgain": "حجز جديد"
     },
     "contentDemo": {
-      "illustrativeExample": "مثال توضيحي",
+      "illustrativeExample": "عرض خدمة",
       "platformsInstagramLinkedin": "المنصة: إنستغرام ولينكدإن",
       "formatFocusedPostConsistent": "الصيغة: منشور تعريفي مع تصميم بصري متّسق",
       "readyReview": "جاهز للمراجعة"
@@ -566,6 +566,9 @@
       "questions": "جميع الأسئلة"
     },
     "featuredCarousel": {
+      "projectColors": "ألوان المشروع",
+      "viewProject": "عرض المشروع",
+      "contactUs": "تواصل معنا",
       "projectCarousel": "معرض أعمال",
       "exploreProjects": "استكشف المشاريع",
       "selectedProject": "المشروع المحدد",
@@ -574,11 +577,12 @@
       "nextProject": "المشروع التالي"
     },
     "featuredWork": {
+      "showcaseDescription": "عروض خدمات للمواقع والمتاجر والتطبيقات والهويات، مع تفاصيل كل مشروع.",
       "selectedWork": "أعمال مختارة",
       "exploreWhatBuild": "تعرّف على ما يمكن بناؤه",
       "clearContextEachProject": "تفاصيل واضحة لكل عمل، وتجربة تفاعلية حين تتوفر.",
       "selectedWorkAppear": "الأعمال المختارة ستظهر هنا",
-      "exploreIllustrativeConceptsExperience": "يمكنك استكشاف النماذج التوضيحية في مركز التجارب.",
+      "exploreIllustrativeConceptsExperience": "يمكنك استكشاف عروض الخدمات في مركز التجارب.",
       "experienceLab": "مركز التجارب",
       "work": "جميع الأعمال"
     },
@@ -765,8 +769,9 @@
       "appliedConcepts": "نماذج تطبيقية",
       "tryBeforeAsk": "جرّب قبل أن تطلب.",
       "conceptsBuiltTeamSample": "نماذج تطبيقية من تطوير الشركة ببيانات تجريبية، وليست أعمالًا منفذة لعملاء حقيقيين.",
-      "visualExamplesNote": "نماذج بصرية توضيحية، وليست أعمالًا منفذة لعملاء حقيقيين.",
-      "visualExamplesLabel": "نماذج توضيحية",
+      "visualExamplesNote": "عروض الخدمات المعروضة تصورات تصميمية، وليست أعمالًا منفذة لعملاء.",
+      "serviceShowcase": "عرض خدمة",
+      "visualExamplesLabel": "عروض خدمات",
       "otherServices": "خدمات أخرى",
       "contactUs": "تواصل معنا",
       "describeIdeaTeamReview": "اكتب فكرتك وسيراجعها الفريق. لا تُشارك بيانات حساسة.",
@@ -794,7 +799,7 @@
     "showcase": {
       "services": "{length} خدمات",
       "livingGalleryWhatBuild": "معرض حي لما نبنيه.",
-      "scrollThroughServicesTheir": "اختر خدمة لاستكشاف نماذج توضيحية وأعمالها المنشورة.",
+      "scrollThroughServicesTheir": "اختر خدمة لاستكشاف عروضها وأعمالها المنشورة.",
       "serviceDetails": "تفاصيل الخدمة",
       "live": "مباشر",
       "demo": "نموذج",
@@ -925,7 +930,7 @@
       "discussSolution": "ناقش حلًا لنشاطك",
       "exploreWorkflow": "شاهد طريقة العمل",
       "scenarioTry": "سيناريو يمكنك تجربته.",
-      "illustrativeSampleCompleteReady": "نموذج توضيحي ببيانات تجريبية؛ لا يمثل منتجًا جاهزًا بكامل الوظائف."
+      "illustrativeSampleCompleteReady": "عرض خدمة ببيانات تجريبية؛ لا يمثل منتجًا جاهزًا بكامل الوظائف."
     }
   },
   "three": {
@@ -978,7 +983,7 @@
       "behindExperience": "خلف التجربة",
       "needExecution": "من الاحتياج إلى التنفيذ.",
       "technologies": "التقنيات",
-      "illustrativeConceptSampleData": "هذا نموذج توضيحي ببيانات تجريبية، وليس مشروع عميل أو منتجًا جاهزًا للاستخدام الإنتاجي.",
+      "illustrativeConceptSampleData": "عرض خدمة ببيانات تجريبية، وليس مشروع عميل أو منتجًا جاهزًا للاستخدام الإنتاجي.",
       "exploreExperience": "استكشف التجربة",
       "tryDemo": "جرّب المشروع",
       "openDemo": "فتح التجربة",
